@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# <img src='https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/master/inst/logo.png' alt='Logo do pacote daltoolboxdp' align='centre' height='150' width='139'/> DAL Toolbox Deep Python
+# <img src='https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/master/inst/logo.png' alt='Logo do pacote daltoolboxdp' align='centre' height='150' width='139'/> DAL Toolbox Deep ++
 
 <!-- badges: start -->
 
@@ -10,9 +10,9 @@ Stars](https://img.shields.io/github/stars/cefet-rj-dal/daltoolboxdp?logo=Github
 ![CRAN Downloads](https://cranlogs.r-pkg.org/badges/daltoolboxdp)
 <!-- badges: end -->
 
-daltoolboxdp extends `daltoolbox` with Python-backed components, with
-emphasis on deep learning and Python-native modeling. In the package
-name, `dp` stands for **Deep Python**.
+daltoolboxdp provides the **Deep ++** extension layer for `daltoolbox`,
+with emphasis on deep learning and advanced modeling. In the package
+name, `dp` stands for **Deep ++**.
 
 It currently focuses on:
 
@@ -21,10 +21,11 @@ It currently focuses on:
 - Time-series forecasting models backed by Python
 - Integration of Python model objects into the `daltoolbox` architecture
 
-These capabilities rely on the `reticulate` bridge, so the package can
-keep the object and workflow conventions of `daltoolbox` while
-delegating training, encoding, and prediction to Python libraries such
-as `torch` and `scikit-learn`.
+These capabilities rely on the `reticulate` bridge. The algorithms are
+implemented once in the companion Python package `pydaltoolboxdp`; this
+R package preserves the object and workflow conventions of `daltoolbox`
+while delegating training, encoding, and prediction to those public
+Python classes.
 
 The architecture is inspired by the **Experiment Lines** approach, which
 promotes modularity, extensibility, and interoperability across tools.\

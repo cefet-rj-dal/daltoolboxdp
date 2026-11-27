@@ -11,21 +11,22 @@ autoenc_denoise_e(
   decoder_hidden_sizes = NULL,
   activation = c("relu", "leaky_relu", "elu", "gelu", "selu", "tanh"),
   output_activation = c("none", "relu", "sigmoid", "tanh", "softplus"),
-  negative_slope = 0.2,
-  batch_size = 32,
+  batch_size = 1,
   epochs = 100L,
   num_epochs = NULL,
   learning_rate = 0.001,
   noise_factor = 0.3,
   validation_strategy = c("static", "dynamic"),
   stopping_rule = c("none", "patience", "sma", "ema", "h"),
-  val_ratio = 0.3,
-  patience = 100L,
-  min_delta = 1e-04,
-  sma_window = 5L,
+  negative_slope = 0.01,
+  val_ratio = 0.33,
+  patience = 3L,
+  min_delta = 0,
+  sma_window = 30L,
   ema_alpha = 0.2,
   test_window = 30L,
-  p_value = 0.05
+  p_value = 0.05,
+  reshuffle_freq = 1
 )
 }
 \arguments{
@@ -46,7 +47,7 @@ If \code{NULL}, the decoder mirrors \code{encoder_hidden_sizes} in reverse order
 
 \item{negative_slope}{Numeric. Negative slope used when \code{activation = "leaky_relu"}.}
 
-\item{batch_size}{Integer. Mini-batch size used during training. Default is 32.}
+\item{batch_size}{Integer. Mini-batch size used during training. Default is 1.}
 
 \item{epochs}{Integer. Maximum number of training epochs. Default is 100.}
 
@@ -60,19 +61,21 @@ If \code{NULL}, the decoder mirrors \code{encoder_hidden_sizes} in reverse order
 
 \item{stopping_rule}{Character. One of \code{none}, \code{patience}, \code{sma}, \code{ema}, or \code{h}.}
 
-\item{val_ratio}{Numeric. Validation fraction used when validation is enabled. Default is 0.3.}
+\item{val_ratio}{Numeric. Validation fraction used when validation is enabled. Default is 0.33.}
 
-\item{patience}{Integer. Early stopping patience. Default is 100.}
+\item{patience}{Integer. Early stopping patience. Default is 3.}
 
-\item{min_delta}{Numeric. Minimum improvement to reset early stopping. Default is 1e-4.}
+\item{min_delta}{Numeric. Minimum improvement to reset early stopping. Default is 0.}
 
-\item{sma_window}{Integer. Window size used by \code{sma}. Default is 5.}
+\item{sma_window}{Integer. Window size used by \code{sma}. Default is 30.}
 
 \item{ema_alpha}{Numeric. Smoothing factor used by \code{ema}. Default is 0.2.}
 
 \item{test_window}{Integer. Window size used by \code{h}. Default is 30.}
 
 \item{p_value}{Numeric. Significance threshold used by \code{h}. Default is 0.05.}
+
+\item{reshuffle_freq}{Integer. Epoch interval for resampling dynamic validation splits. Default is 1.}
 }
 \value{
 A \code{autoenc_denoise_e} object.
