@@ -56,3 +56,5 @@
   gates legado↔novo e da ponte ficarem verdes.
 - As assinaturas `.Rd` foram alinhadas e os exemplos R/Python 06/16 e 07/17 foram executados
   com arquitetura, seed, épocas, batch e métricas MSE/R² idênticos.
+- A dependência Python 0.3.0 foi publicada no PyPI e reinstalada sem cache; os adaptadores R
+  permaneceram validados por instalação local e pelos gates reticulate.
