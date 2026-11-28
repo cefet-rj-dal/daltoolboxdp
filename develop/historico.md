@@ -74,5 +74,8 @@
   backends legados foram removidos somente depois dessa validação.
 - As assinaturas `.Rd` foram regeneradas, os três exemplos multivariados Deep ++ foram
   transferidos do tspredit e `inst/python` ficou vazio.
-- `R CMD check` terminou com status OK usando a árvore Python local. Não houve publicação,
-  commit ou push deste marco.
+- `R CMD check` terminou com status OK usando a árvore Python local. Após autorização, os
+  três repositórios receberam commit, `pull --rebase` e push para `main`.
+- O pacote foi instalado de `cefet-rj-dal/daltoolboxdp@main` em biblioteca R isolada; o
+  smoke test carregou a versão 1.3.767 e executou `torch_ts_mlp` via reticulate contra o
+  `pydaltoolboxdp==0.5.0` instalado do PyPI, produzindo previsões finitas.

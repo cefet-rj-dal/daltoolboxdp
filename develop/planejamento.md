@@ -6,7 +6,6 @@ embarcado é removido antes dos gates legado↔novo e Python direto↔R ficarem 
 
 ## Pendente
 
-- publicar e integrar os cortes locais somente após autorização explícita;
 - acompanhar a futura migração dos modelos Harbinger Deep, sem reintroduzir backends
   Python embarcados neste pacote.
 
