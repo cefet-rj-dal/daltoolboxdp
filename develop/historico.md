@@ -110,3 +110,5 @@
 - `pydaltoolboxdp==0.6.0` foi publicado no PyPI com autorização explícita e reinstalado sem
   cache a partir do índice público. O worktree R foi integrado após revisão dos exemplos,
   índices, artefatos e documentação de compatibilidade.
+- Removidos do rastreamento Git os artefatos de build `daltoolboxdp_1.3.767.tar.gz` e
+  `daltoolboxdp.Rcheck/`, adicionando `*.tar.gz` e `*.Rcheck/` ao `.gitignore`.

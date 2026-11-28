@@ -5,3 +5,5 @@
 .ipynb_checkpoints
 
 .positai
+*.tar.gz
+*.Rcheck/
