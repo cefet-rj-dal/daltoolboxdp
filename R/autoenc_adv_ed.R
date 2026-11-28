@@ -89,14 +89,12 @@ autoenc_adv_ed <- function(input_size, encoding_size,
 }
 
 #' @exportS3Method fit autoenc_adv_ed
-fit.autoenc_adv_ed <- function(obj, data, ...){
-  if (!exists("autoenc_adv_create"))
-    reticulate::source_python(system.file("python", "autoenc_adv.py", package = "daltoolboxdp"))
-
+fit.autoenc_adv_ed <- function(obj, data, ...) {
+  dp <- .pydaltoolboxdp_module()
   if (is.null(obj$model)) {
-    obj$model <- autoenc_adv_create(
-      obj$input_size,
-      obj$encoding_size,
+    obj$model <- dp$AutoencAdvEd(
+      input_size = as.integer(obj$input_size),
+      encoding_size = as.integer(obj$encoding_size),
       encoder_hidden_sizes = obj$encoder_hidden_sizes,
       decoder_hidden_sizes = obj$decoder_hidden_sizes,
       discriminator_hidden_sizes = obj$discriminator_hidden_sizes,
@@ -107,45 +105,35 @@ fit.autoenc_adv_ed <- function(obj, data, ...){
       lr_decoder = obj$lr_decoder,
       lr_generator = obj$lr_generator,
       lr_discriminator = obj$lr_discriminator,
+      batch_size = as.integer(obj$batch_size),
+      epochs = as.integer(obj$epochs),
+      learning_rate = obj$learning_rate,
       validation_strategy = obj$validation_strategy,
       stopping_rule = obj$stopping_rule,
-      negative_slope = obj$negative_slope
+      negative_slope = obj$negative_slope,
+      val_ratio = obj$val_ratio,
+      patience = as.integer(obj$patience),
+      min_delta = obj$min_delta,
+      sma_window = as.integer(obj$sma_window),
+      ema_alpha = obj$ema_alpha,
+      test_window = as.integer(obj$test_window),
+      p_value = obj$p_value,
+      reshuffle_freq = as.integer(obj$reshuffle_freq)
     )
   }
 
-  result <- autoenc_adv_fit(
-    obj$model,
-    data,
-    batch_size = obj$batch_size,
-    num_epochs = obj$epochs,
-    learning_rate = obj$learning_rate,
-    validation_strategy = obj$validation_strategy,
-    stopping_rule = obj$stopping_rule,
-    val_ratio = obj$val_ratio,
-    patience = obj$patience,
-    min_delta = obj$min_delta,
-    sma_window = obj$sma_window,
-    ema_alpha = obj$ema_alpha,
-    test_window = obj$test_window,
-    p_value = obj$p_value,
-    reshuffle_freq = obj$reshuffle_freq
-  )
-
-  obj$model <- result[[1]]
-  obj$train_loss <- result[[2]]
-  obj$val_loss <- result[[3]]
+  obj$model$fit(data)
+  obj$train_loss <- as.numeric(obj$model$train_loss_)
+  obj$val_loss <- as.numeric(obj$model$val_loss_)
 
   obj
 }
 
 #' @exportS3Method transform autoenc_adv_ed
 transform.autoenc_adv_ed <- function(obj, data, ...) {
-  if (!exists("autoenc_adv_create"))
-    reticulate::source_python(system.file("python", "autoenc_adv.py", package = "daltoolboxdp"))
-
   result <- NULL
   if (!is.null(obj$model)) {
-    result <- autoenc_adv_encode_decode(obj$model, data)
+    result <- obj$model$transform(data)
   }
 
   result

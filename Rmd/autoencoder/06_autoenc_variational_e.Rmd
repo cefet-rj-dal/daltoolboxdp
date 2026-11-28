@@ -56,11 +56,18 @@ test  <- as.data.frame(samp$test)
 
 ```{r}
 # Creating the VAE: reduce from 5 -> 3 dimensions (p -> k)
-# - the default number of epochs is used
-auto <- autoenc_variational_e(5, 3)
+auto <- autoenc_variational_e(
+  5, 3,
+  encoder_hidden_sizes = c(8L, 4L),
+  decoder_hidden_sizes = c(4L, 8L),
+  output_activation = "sigmoid",
+  reconstruction_loss = "bce",
+  epochs = 15L,
+  batch_size = 8L
+)
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -75,6 +82,7 @@ Architecture variations
 - Deeper VAEs can be built with larger stacks such as `c(128L, 64L, 32L)`.
 - `reconstruction_loss = "bce"` works well with normalized inputs and `output_activation = "sigmoid"`.
 - `reconstruction_loss = "mse"` is often preferable for unconstrained real-valued windows.
+- The explicit architecture, batch size, epochs, and seed match the companion Python example.
 
 ```{r}
 # Learning curves

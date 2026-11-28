@@ -11,25 +11,27 @@ autoenc_adv_ed(
   decoder_hidden_sizes = c(60L, 60L),
   discriminator_hidden_sizes = c(60L, 60L),
   activation = c("relu", "leaky_relu", "elu", "gelu", "tanh"),
-  dropout = 0.4,
+  dropout = 0.5,
   latent_prior_scale = 5,
   lr_encoder = NULL,
   lr_decoder = NULL,
   lr_generator = NULL,
   lr_discriminator = NULL,
-  batch_size = 350,
+  batch_size = 1,
   epochs = 100L,
   num_epochs = NULL,
   learning_rate = 0.001,
   validation_strategy = c("static", "dynamic"),
   stopping_rule = c("none", "patience", "sma", "ema", "h"),
-  val_ratio = 0.3,
-  patience = 100L,
-  min_delta = 1e-04,
-  sma_window = 5L,
+  negative_slope = 0.01,
+  val_ratio = 0.33,
+  patience = 3L,
+  min_delta = 0,
+  sma_window = 30L,
   ema_alpha = 0.2,
   test_window = 30L,
-  p_value = 0.05
+  p_value = 0.05,
+  reshuffle_freq = 1
 )
 }
 \arguments{
@@ -59,7 +61,7 @@ Default is \code{c(60L, 60L)}.}
 
 \item{lr_discriminator}{Optional numeric. Learning rate of the discriminator optimizer.}
 
-\item{batch_size}{Integer. Mini-batch size used during training. Default is 350.}
+\item{batch_size}{Integer. Mini-batch size used during training. Default is 1.}
 
 \item{epochs}{Integer. Maximum number of training epochs. Default is 100.}
 
@@ -71,19 +73,23 @@ Default is \code{c(60L, 60L)}.}
 
 \item{stopping_rule}{Character. One of \code{none}, \code{patience}, \code{sma}, \code{ema}, or \code{h}.}
 
-\item{val_ratio}{Numeric. Validation fraction used when validation is enabled. Default is 0.3.}
+\item{negative_slope}{Numeric. Negative slope used when \code{activation = "leaky_relu"}.}
 
-\item{patience}{Integer. Early stopping patience. Default is 100.}
+\item{val_ratio}{Numeric. Validation fraction used when validation is enabled. Default is 0.33.}
 
-\item{min_delta}{Numeric. Minimum improvement to reset early stopping. Default is 1e-4.}
+\item{patience}{Integer. Early stopping patience. Default is 3.}
 
-\item{sma_window}{Integer. Window size used by \code{sma}. Default is 5.}
+\item{min_delta}{Numeric. Minimum improvement to reset early stopping. Default is 0.}
+
+\item{sma_window}{Integer. Window size used by \code{sma}. Default is 30.}
 
 \item{ema_alpha}{Numeric. Smoothing factor used by \code{ema}. Default is 0.2.}
 
 \item{test_window}{Integer. Window size used by \code{h}. Default is 30.}
 
 \item{p_value}{Numeric. Significance threshold used by \code{h}. Default is 0.05.}
+
+\item{reshuffle_freq}{Integer. Epoch interval for resampling dynamic validation splits. Default is 1.}
 }
 \value{
 A \code{autoenc_adv_ed} object.

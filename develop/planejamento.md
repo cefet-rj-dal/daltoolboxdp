@@ -6,15 +6,15 @@ embarcado é removido antes dos gates legado↔novo e Python direto↔R ficarem 
 
 ## Pendente
 
-- migrar `autoenc_stacked_e/ed` como próximo corte;
-- migrar os demais autoencoders, modelos tabulares e temporais;
+- migrar os modelos tabulares de classificação e regressão;
+- depois migrar os modelos temporais;
 - remover as APIs scikit redundantes já existentes em daltoolbox/pydaltoolbox;
 - terminar com `inst/python` vazio e removido.
 
 Os exemplos concretos Deep ++ ficam em `daltoolboxdp` e `pydaltoolboxdp`. Se forem encontrados
 em daltoolbox, tspredit ou harbinger, serão transferidos no marco da respectiva família.
 
-Cada família deve corrigir sua própria documentação `.Rd` durante a migração, sem uma
+Cada família corrige sua própria documentação `.Rd` durante a migração, sem uma
 alteração global antecipada que misture escopos.
 
 Não publicar, commitar ou fazer push sem autorização explícita do Eduardo.

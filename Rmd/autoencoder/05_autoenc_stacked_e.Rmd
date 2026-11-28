@@ -36,7 +36,7 @@ ts_head(ts)
 ```{r}
 # Normalization (min-max by group)
 preproc <- ts_norm_gminmax()
-set_example_seed()
+set_example_seed(42L)
 preproc <- fit(preproc, ts)
 ts <- transform(preproc, ts)
 
@@ -52,10 +52,17 @@ test  <- as.data.frame(samp$test)
 
 ```{r}
 # Creating the stacked autoencoder: reduce from 5 -> 3 dimensions (p -> k)
-auto <- autoenc_stacked_e(5, 3)
+auto <- autoenc_stacked_e(
+  5, 3,
+  encoding_sizes = c(4L, 3L),
+  encoder_hidden_sizes = 8L,
+  decoder_hidden_sizes = 8L,
+  epochs = 15L,
+  batch_size = 8L
+)
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -68,6 +75,7 @@ Constructor configuration
 Architecture variations
 - `encoding_sizes = c(16L, 8L, 4L)` creates progressively smaller latent stages.
 - `encoder_hidden_sizes` can be a single vector shared by all stages or a list with one layout per stage.
+- The explicit architecture, batch size, epochs, and seed match the companion Python example.
 
 ```{r}
 # Learning curves

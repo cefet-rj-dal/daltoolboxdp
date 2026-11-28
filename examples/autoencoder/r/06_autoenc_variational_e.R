@@ -31,11 +31,18 @@ train <- as.data.frame(samp$train)
 test  <- as.data.frame(samp$test)
 
 # Creating the VAE: reduce from 5 -> 3 dimensions (p -> k)
-# - the default number of epochs is used
-auto <- autoenc_variational_e(5, 3)
+auto <- autoenc_variational_e(
+  5, 3,
+  encoder_hidden_sizes = c(8L, 4L),
+  decoder_hidden_sizes = c(4L, 8L),
+  output_activation = "sigmoid",
+  reconstruction_loss = "bce",
+  epochs = 15L,
+  batch_size = 8L
+)
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 
 # Learning curves

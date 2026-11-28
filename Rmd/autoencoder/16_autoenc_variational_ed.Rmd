@@ -52,10 +52,18 @@ test  <- as.data.frame(samp$test)
 
 ```{r}
 # Creating the VAE (encode-decode): 5 -> 3 -> 5 dimensions
-auto <- autoenc_variational_ed(5, 3)
+auto <- autoenc_variational_ed(
+  5, 3,
+  encoder_hidden_sizes = c(8L, 4L),
+  decoder_hidden_sizes = c(4L, 8L),
+  output_activation = "sigmoid",
+  reconstruction_loss = "bce",
+  epochs = 15L,
+  batch_size = 8L
+)
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -68,6 +76,7 @@ Constructor configuration
 Architecture variations
 - Decoder behavior is controlled by `decoder_hidden_sizes` and `output_activation`.
 - Reconstruction scale and ELBO behavior can change substantially between `"bce"` and `"mse"`.
+- The explicit architecture, batch size, epochs, seed, and metrics match the companion Python example.
 
 ```{r}
 # Learning curves
@@ -92,19 +101,14 @@ print(head(result))
 ```
 
 ```{r}
-# Reconstruction metrics per column: R2 and MAPE
+# Reconstruction metrics per column: MSE and R2
 result <- as.data.frame(result)
 names(result) <- names(test)
-r2 <- c()
-mape <- c()
-for (col in names(test)){
-  r2_col <- cor(test[col], result[col])^2
-  r2 <- append(r2, r2_col)
-  mape_col <- mean((abs((result[col] - test[col]))/test[col])[[col]])
-  mape <- append(mape, mape_col)
-  print(paste(col, 'R2 test:', r2_col, 'MAPE:', mape_col))
-}
-print(paste('Means R2 test:', mean(r2), 'MAPE:', mean(mape)))
+metrics <- data.frame(
+  mse = vapply(names(test), function(col) mean((test[[col]] - result[[col]])^2), numeric(1)),
+  R2 = vapply(names(test), function(col) cor(test[[col]], result[[col]])^2, numeric(1))
+)
+print(metrics)
 ```
 
 References

@@ -84,12 +84,19 @@ test  <- as.data.frame(samp$test)
 
 ``` r
 # Creating the adversarial autoencoder: reduce from 5 -> 3 dimensions (p -> k)
-# - batch_size: training batch size per step
-# - the default number of epochs is used
-auto <- autoenc_adv_e(5, 3, batch_size = 3)
+auto <- autoenc_adv_e(
+  5, 3,
+  encoder_hidden_sizes = 8L,
+  decoder_hidden_sizes = 8L,
+  discriminator_hidden_sizes = 8L,
+  dropout = 0.1,
+  latent_prior_scale = 1.5,
+  epochs = 15L,
+  batch_size = 8L
+)
 
 # Training the model on the train set
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -103,6 +110,7 @@ Architecture variations
 - `encoder_hidden_sizes`, `decoder_hidden_sizes`, and `discriminator_hidden_sizes` let you decouple the three adversarial sub-networks.
 - `latent_prior_scale` controls how spread out the target latent prior is.
 - `lr_encoder`, `lr_decoder`, `lr_generator`, and `lr_discriminator` can override the base `learning_rate` when the adversarial game becomes unstable.
+- The explicit architecture, batch size, epochs, and seed match the companion Python example.
 
 
 ``` r
@@ -144,13 +152,13 @@ print(head(result))
 ```
 
 ```
-##             [,1]      [,2]      [,3]
-## [1,]  0.02454942 -11.77865 0.1871932
-## [2,]  0.09018467 -12.56923 0.6421943
-## [3,]  0.10440657 -12.96888 0.8768760
-## [4,]  0.06435239 -12.95104 0.8650023
-## [5,] -0.02893493 -12.51836 0.6016306
-## [6,] -0.16888341 -11.69846 0.1076967
+##           [,1]      [,2]      [,3]
+## [1,] 0.2507796 0.2169897 0.7732779
+## [2,] 0.2600918 0.2461363 0.8502917
+## [3,] 0.2674180 0.2629074 0.8988448
+## [4,] 0.2723027 0.2662601 0.9159184
+## [5,] 0.2744423 0.2559864 0.9004510
+## [6,] 0.2737036 0.2327248 0.8534046
 ```
 
 References

@@ -24,9 +24,27 @@ source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/exa
 ``` r
 # Loading required packages
 library(daltoolbox)
+```
+
+```
+##
+## Attaching package: 'daltoolbox'
+```
+
+```
+## The following object is masked from 'package:base':
+##
+##     transform
+```
+
+``` r
 library(tspredit)
 library(daltoolboxdp)
 library(ggplot2)
+```
+
+```
+## Warning: package 'ggplot2' was built under R version 4.5.3
 ```
 
 
@@ -82,11 +100,18 @@ test  <- as.data.frame(samp$test)
 
 ``` r
 # Creating the VAE: reduce from 5 -> 3 dimensions (p -> k)
-# - the default number of epochs is used
-auto <- autoenc_variational_e(5, 3)
+auto <- autoenc_variational_e(
+  5, 3,
+  encoder_hidden_sizes = c(8L, 4L),
+  decoder_hidden_sizes = c(4L, 8L),
+  output_activation = "sigmoid",
+  reconstruction_loss = "bce",
+  epochs = 15L,
+  batch_size = 8L
+)
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -101,6 +126,7 @@ Architecture variations
 - Deeper VAEs can be built with larger stacks such as `c(128L, 64L, 32L)`.
 - `reconstruction_loss = "bce"` works well with normalized inputs and `output_activation = "sigmoid"`.
 - `reconstruction_loss = "mse"` is often preferable for unconstrained real-valued windows.
+- The explicit architecture, batch size, epochs, and seed match the companion Python example.
 
 
 ``` r
@@ -142,13 +168,13 @@ print(head(result))
 ```
 
 ```
-##            [,1]       [,2]       [,3]        [,4]          [,5]          [,6]
-## [1,] -0.1587287 -0.2147984 -0.2149044 -0.02928344 -1.133420e-03  0.0001546256
-## [2,] -0.1840510 -0.2540534 -0.2568787 -0.03164933  3.829911e-03 -0.0018734634
-## [3,] -0.1951965 -0.2730957 -0.2802375 -0.03364404  6.409667e-03 -0.0035988595
-## [4,] -0.1882526 -0.2688529 -0.2819935 -0.03513510  5.773678e-03 -0.0045520756
-## [5,] -0.1660521 -0.2429923 -0.2612343 -0.03403335  3.712982e-03 -0.0059001483
-## [6,] -0.1323544 -0.1988099 -0.2207219 -0.03155528  4.784018e-05 -0.0069676861
+##           [,1]        [,2]       [,3]       [,4]       [,5]       [,6]
+## [1,] 0.4263546 -0.07703389 -0.1511099 0.04259915 0.06401311 -0.4724798
+## [2,] 0.4262418 -0.07030212 -0.1476898 0.03678151 0.05916461 -0.4849056
+## [3,] 0.4266762 -0.06544879 -0.1460751 0.03301198 0.05509337 -0.4938795
+## [4,] 0.4276306 -0.06277564 -0.1463663 0.03152487 0.05205254 -0.4988438
+## [5,] 0.4290458 -0.06244888 -0.1485453 0.03241270 0.05023117 -0.4994896
+## [6,] 0.4308338 -0.06448884 -0.1524765 0.03562024 0.04974252 -0.4957770
 ```
 
 References

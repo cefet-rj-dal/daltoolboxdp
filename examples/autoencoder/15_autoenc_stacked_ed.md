@@ -50,7 +50,7 @@ ts_head(ts)
 ``` r
 # Normalization (min-max by group)
 preproc <- ts_norm_gminmax()
-set_example_seed()
+set_example_seed(42L)
 preproc <- fit(preproc, ts)
 ts <- transform(preproc, ts)
 
@@ -78,10 +78,17 @@ test  <- as.data.frame(samp$test)
 
 ``` r
 # Creating the stacked autoencoder (encode-decode): 5 -> 3 -> 5 dimensions
-auto <- autoenc_stacked_ed(5, 3)
+auto <- autoenc_stacked_ed(
+  5, 3,
+  encoding_sizes = c(4L, 3L),
+  encoder_hidden_sizes = 8L,
+  decoder_hidden_sizes = 8L,
+  epochs = 15L,
+  batch_size = 8L
+)
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -93,6 +100,7 @@ Constructor configuration
 
 Architecture variations
 - Stage-specific latent sizes and stage-specific dense blocks now make `k` a real architecture parameter instead of only a repetition count.
+- The explicit architecture, batch size, epochs, and seed match the companion Python example.
 
 
 ``` r
@@ -134,45 +142,34 @@ print(head(result))
 ```
 
 ```
-##           [,1]      [,2]      [,3]      [,4]      [,5]
-## [1,] 0.8598589 0.8638104 0.8994235 0.9100981 0.8920855
-## [2,] 0.9027163 0.8945441 0.9446789 0.9557024 0.9336347
-## [3,] 0.9222773 0.9079520 0.9645247 0.9766768 0.9519387
-## [4,] 0.9217167 0.9075681 0.9639575 0.9760751 0.9514167
-## [5,] 0.9022981 0.8942573 0.9442539 0.9552545 0.9332423
-## [6,] 0.8582255 0.8626094 0.8976598 0.9083683 0.8904704
+##           [,1]        [,2]        [,3]      [,4]      [,5]
+## [1,] 0.1975255 -0.01742633 -0.05526060 0.3729374 0.1784974
+## [2,] 0.1974878 -0.01738688 -0.05538010 0.3727530 0.1783886
+## [3,] 0.1974520 -0.01737517 -0.05548372 0.3725943 0.1783149
+## [4,] 0.1974203 -0.01739195 -0.05556502 0.3724711 0.1782807
+## [5,] 0.1973946 -0.01743614 -0.05561895 0.3723911 0.1782882
+## [6,] 0.1973767 -0.01750503 -0.05564215 0.3723592 0.1783370
 ```
 
 
 ``` r
-# Reconstruction metrics per column: R2 and MAPE
+# Reconstruction metrics per column: MSE and R2
 result <- as.data.frame(result)
 names(result) <- names(test)
-r2 <- c()
-mape <- c()
-for (col in names(test)){
-  r2_col <- cor(test[col], result[col])^2
-  r2 <- append(r2, r2_col)
-  mape_col <- mean((abs((result[col] - test[col]))/test[col])[[col]])
-  mape <- append(mape, mape_col)
-  print(paste(col, 'R2 test:', r2_col, 'MAPE:', mape_col))
-}
+metrics <- data.frame(
+  mse = vapply(names(test), function(col) mean((test[[col]] - result[[col]])^2), numeric(1)),
+  R2 = vapply(names(test), function(col) cor(test[[col]], result[[col]])^2, numeric(1))
+)
+print(metrics)
 ```
 
 ```
-## [1] "t4 R2 test: 0.354316081669464 MAPE: 0.16866626918599"
-## [1] "t3 R2 test: 0.90394541088751 MAPE: 0.0896876745587903"
-## [1] "t2 R2 test: 0.988035889361302 MAPE: 0.0260720282684553"
-## [1] "t1 R2 test: 0.929155090416577 MAPE: 0.135716317400846"
-## [1] "t0 R2 test: 0.852420349562958 MAPE: 0.316112987685454"
-```
-
-``` r
-print(paste('Means R2 test:', mean(r2), 'MAPE:', mean(mape)))
-```
-
-```
-## [1] "Means R2 test: 0.805574564379562 MAPE: 0.147251055419907"
+##          mse         R2
+## t4 0.4786392 0.24043360
+## t3 0.8001817 0.79791473
+## t2 0.8173984 0.09332018
+## t1 0.2125496 0.05809964
+## t0 0.3436552 0.53068099
 ```
 
 References

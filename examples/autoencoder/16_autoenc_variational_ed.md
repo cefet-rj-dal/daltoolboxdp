@@ -78,10 +78,18 @@ test  <- as.data.frame(samp$test)
 
 ``` r
 # Creating the VAE (encode-decode): 5 -> 3 -> 5 dimensions
-auto <- autoenc_variational_ed(5, 3)
+auto <- autoenc_variational_ed(
+  5, 3,
+  encoder_hidden_sizes = c(8L, 4L),
+  decoder_hidden_sizes = c(4L, 8L),
+  output_activation = "sigmoid",
+  reconstruction_loss = "bce",
+  epochs = 15L,
+  batch_size = 8L
+)
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -94,6 +102,7 @@ Constructor configuration
 Architecture variations
 - Decoder behavior is controlled by `decoder_hidden_sizes` and `output_activation`.
 - Reconstruction scale and ELBO behavior can change substantially between `"bce"` and `"mse"`.
+- The explicit architecture, batch size, epochs, seed, and metrics match the companion Python example.
 
 
 ``` r
@@ -136,44 +145,33 @@ print(head(result))
 
 ```
 ##           [,1]      [,2]      [,3]      [,4]      [,5]
-## [1,] 0.8361146 0.8678831 0.8898737 0.8962840 0.8810740
-## [2,] 0.8751203 0.9023057 0.9209335 0.9260809 0.9127672
-## [3,] 0.8638426 0.8919942 0.9111780 0.9174908 0.9023609
-## [4,] 0.8788490 0.9052813 0.9234102 0.9287359 0.9150946
-## [5,] 0.8437570 0.8740610 0.8951190 0.9022860 0.8858017
-## [6,] 0.8282056 0.8608513 0.8832158 0.8897986 0.8744712
+## [1,] 0.5335022 0.5369169 0.4342091 0.4529158 0.4608759
+## [2,] 0.5338184 0.5363030 0.4336198 0.4536550 0.4608690
+## [3,] 0.5337779 0.5363972 0.4337088 0.4535424 0.4608852
+## [4,] 0.5335741 0.5368115 0.4341046 0.4530447 0.4609062
+## [5,] 0.5334279 0.5370094 0.4342502 0.4528634 0.4608981
+## [6,] 0.5335456 0.5369048 0.4341920 0.4529328 0.4609512
 ```
 
 
 ``` r
-# Reconstruction metrics per column: R2 and MAPE
+# Reconstruction metrics per column: MSE and R2
 result <- as.data.frame(result)
 names(result) <- names(test)
-r2 <- c()
-mape <- c()
-for (col in names(test)){
-  r2_col <- cor(test[col], result[col])^2
-  r2 <- append(r2, r2_col)
-  mape_col <- mean((abs((result[col] - test[col]))/test[col])[[col]])
-  mape <- append(mape, mape_col)
-  print(paste(col, 'R2 test:', r2_col, 'MAPE:', mape_col))
-}
+metrics <- data.frame(
+  mse = vapply(names(test), function(col) mean((test[[col]] - result[[col]])^2), numeric(1)),
+  R2 = vapply(names(test), function(col) cor(test[[col]], result[[col]])^2, numeric(1))
+)
+print(metrics)
 ```
 
 ```
-## [1] "t4 R2 test: 0.323041230586438 MAPE: 0.184624552842777"
-## [1] "t3 R2 test: 0.877024191523189 MAPE: 0.107305879037912"
-## [1] "t2 R2 test: 0.954397377796044 MAPE: 0.0463696776965238"
-## [1] "t1 R2 test: 0.894677765299157 MAPE: 0.146209630806807"
-## [1] "t0 R2 test: 0.835773427632447 MAPE: 0.345443868341311"
-```
-
-``` r
-print(paste('Means R2 test:', mean(r2), 'MAPE:', mean(mape)))
-```
-
-```
-## [1] "Means R2 test: 0.776982798567455 MAPE: 0.165990721745066"
+##          mse         R2
+## t4 0.1315480 0.11244229
+## t3 0.1260732 0.07052590
+## t2 0.1890699 0.05357717
+## t1 0.1543359 0.05255151
+## t0 0.1289414 0.47831435
 ```
 
 References

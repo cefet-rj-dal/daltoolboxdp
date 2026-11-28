@@ -39,3 +39,20 @@
   encode-decode; `inst/python/autoenc_lstm.py` foi removido somente depois dos gates.
 - As assinaturas `.Rd` da família foram alinhadas e os exemplos R/Python 04/14 foram
   executados com arquitetura, seed, épocas, batch e métricas idênticos.
+
+## Stacked (2026-11-27)
+
+- `autoenc_stacked_e/ed` passaram a usar `AutoencStackedE/Ed` do pacote Python público.
+- O gate legado↔novo foi bit a bit e o gate Python↔R foi exato a `1e-7` para encode e
+  encode-decode; `inst/python/autoenc_stacked.py` foi removido somente depois dos gates.
+- As assinaturas `.Rd` foram alinhadas e os exemplos R/Python 05/15 foram executados com
+  arquitetura, seed, épocas, batch e métricas idênticos.
+
+## VAE e AAE — autoencoders concluídos (2026-11-27)
+
+- `autoenc_variational_e/ed` e `autoenc_adv_e/ed` passaram a usar as quatro classes públicas
+  de `pydaltoolboxdp`; os gates Python↔R foram exatos a `1e-7`.
+- Os backends `autoenc_variational.py` e `autoenc_adv.py` foram removidos somente após os
+  gates legado↔novo e da ponte ficarem verdes.
+- As assinaturas `.Rd` foram alinhadas e os exemplos R/Python 06/16 e 07/17 foram executados
+  com arquitetura, seed, épocas, batch e métricas MSE/R² idênticos.

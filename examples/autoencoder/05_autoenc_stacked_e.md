@@ -20,9 +20,27 @@ source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/exa
 ``` r
 # Loading required packages
 library(daltoolbox)
+```
+
+```
+##
+## Attaching package: 'daltoolbox'
+```
+
+```
+## The following object is masked from 'package:base':
+##
+##     transform
+```
+
+``` r
 library(tspredit)
 library(daltoolboxdp)
 library(ggplot2)
+```
+
+```
+## Warning: package 'ggplot2' was built under R version 4.5.3
 ```
 
 
@@ -50,7 +68,7 @@ ts_head(ts)
 ``` r
 # Normalization (min-max by group)
 preproc <- ts_norm_gminmax()
-set_example_seed()
+set_example_seed(42L)
 preproc <- fit(preproc, ts)
 ts <- transform(preproc, ts)
 
@@ -78,10 +96,17 @@ test  <- as.data.frame(samp$test)
 
 ``` r
 # Creating the stacked autoencoder: reduce from 5 -> 3 dimensions (p -> k)
-auto <- autoenc_stacked_e(5, 3)
+auto <- autoenc_stacked_e(
+  5, 3,
+  encoding_sizes = c(4L, 3L),
+  encoder_hidden_sizes = 8L,
+  decoder_hidden_sizes = 8L,
+  epochs = 15L,
+  batch_size = 8L
+)
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -94,6 +119,7 @@ Constructor configuration
 Architecture variations
 - `encoding_sizes = c(16L, 8L, 4L)` creates progressively smaller latent stages.
 - `encoder_hidden_sizes` can be a single vector shared by all stages or a list with one layout per stage.
+- The explicit architecture, batch size, epochs, and seed match the companion Python example.
 
 
 ``` r
@@ -135,13 +161,13 @@ print(head(result))
 ```
 
 ```
-##            [,1]      [,2]      [,3]
-## [1,] -0.2930435 0.8482231 0.4212879
-## [2,] -0.3307444 0.9131165 0.4447812
-## [3,] -0.3476301 0.9421132 0.4557045
-## [4,] -0.3471685 0.9412640 0.4554250
-## [5,] -0.3303329 0.9124998 0.4447338
-## [6,] -0.2912646 0.8457237 0.4214774
+##           [,1]      [,2]      [,3]
+## [1,] 0.6092838 0.3825472 0.4547798
+## [2,] 0.6107605 0.3809527 0.4579422
+## [3,] 0.6107491 0.3792179 0.4588961
+## [4,] 0.6092504 0.3774505 0.4575824
+## [5,] 0.6063574 0.3757606 0.4540825
+## [6,] 0.6022501 0.3742530 0.4486143
 ```
 
 References

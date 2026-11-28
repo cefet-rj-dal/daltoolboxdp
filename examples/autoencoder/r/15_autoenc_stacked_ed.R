@@ -19,7 +19,7 @@ ts_head(ts)
 
 # Normalization (min-max by group)
 preproc <- ts_norm_gminmax()
-set_example_seed()
+set_example_seed(42L)
 preproc <- fit(preproc, ts)
 ts <- transform(preproc, ts)
 
@@ -31,10 +31,17 @@ train <- as.data.frame(samp$train)
 test  <- as.data.frame(samp$test)
 
 # Creating the stacked autoencoder (encode-decode): 5 -> 3 -> 5 dimensions
-auto <- autoenc_stacked_ed(5, 3)
+auto <- autoenc_stacked_ed(
+  5, 3,
+  encoding_sizes = c(4L, 3L),
+  encoder_hidden_sizes = 8L,
+  decoder_hidden_sizes = 8L,
+  epochs = 15L,
+  batch_size = 8L
+)
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 
 # Learning curves
@@ -55,16 +62,11 @@ print(head(test))
 result <- transform(auto, test)
 print(head(result))
 
-# Reconstruction metrics per column: R2 and MAPE
+# Reconstruction metrics per column: MSE and R2
 result <- as.data.frame(result)
 names(result) <- names(test)
-r2 <- c()
-mape <- c()
-for (col in names(test)){
-  r2_col <- cor(test[col], result[col])^2
-  r2 <- append(r2, r2_col)
-  mape_col <- mean((abs((result[col] - test[col]))/test[col])[[col]])
-  mape <- append(mape, mape_col)
-  print(paste(col, 'R2 test:', r2_col, 'MAPE:', mape_col))
-}
-print(paste('Means R2 test:', mean(r2), 'MAPE:', mean(mape)))
+metrics <- data.frame(
+  mse = vapply(names(test), function(col) mean((test[[col]] - result[[col]])^2), numeric(1)),
+  R2 = vapply(names(test), function(col) cor(test[[col]], result[[col]])^2, numeric(1))
+)
+print(metrics)

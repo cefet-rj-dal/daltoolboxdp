@@ -32,12 +32,19 @@ train <- as.data.frame(samp$train)
 test  <- as.data.frame(samp$test)
 
 # Creating the adversarial autoencoder: reduce from 5 -> 3 dimensions (p -> k)
-# - batch_size: training batch size per step
-# - the default number of epochs is used
-auto <- autoenc_adv_e(5, 3, batch_size = 3)
+auto <- autoenc_adv_e(
+  5, 3,
+  encoder_hidden_sizes = 8L,
+  decoder_hidden_sizes = 8L,
+  discriminator_hidden_sizes = 8L,
+  dropout = 0.1,
+  latent_prior_scale = 1.5,
+  epochs = 15L,
+  batch_size = 8L
+)
 
 # Training the model on the train set
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 
 # Learning curves

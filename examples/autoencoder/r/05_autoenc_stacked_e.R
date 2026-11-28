@@ -19,7 +19,7 @@ ts_head(ts)
 
 # Normalization (min-max by group)
 preproc <- ts_norm_gminmax()
-set_example_seed()
+set_example_seed(42L)
 preproc <- fit(preproc, ts)
 ts <- transform(preproc, ts)
 
@@ -31,10 +31,17 @@ train <- as.data.frame(samp$train)
 test  <- as.data.frame(samp$test)
 
 # Creating the stacked autoencoder: reduce from 5 -> 3 dimensions (p -> k)
-auto <- autoenc_stacked_e(5, 3)
+auto <- autoenc_stacked_e(
+  5, 3,
+  encoding_sizes = c(4L, 3L),
+  encoder_hidden_sizes = 8L,
+  decoder_hidden_sizes = 8L,
+  epochs = 15L,
+  batch_size = 8L
+)
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 
 # Learning curves

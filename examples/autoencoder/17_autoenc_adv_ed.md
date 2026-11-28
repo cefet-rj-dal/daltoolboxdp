@@ -82,10 +82,19 @@ test  <- as.data.frame(samp$test)
 
 ``` r
 # Creating the adversarial autoencoder (encode-decode): 5 -> 3 -> 5 dimensions
-auto <- autoenc_adv_ed(5, 3, batch_size = 3)
+auto <- autoenc_adv_ed(
+  5, 3,
+  encoder_hidden_sizes = 8L,
+  decoder_hidden_sizes = 8L,
+  discriminator_hidden_sizes = 8L,
+  dropout = 0.1,
+  latent_prior_scale = 1.5,
+  epochs = 15L,
+  batch_size = 8L
+)
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -97,6 +106,7 @@ Constructor configuration
 
 Architecture variations
 - Reconstruction quality is affected by both decoder width and discriminator strength, so vary them together during tuning.
+- The explicit architecture, batch size, epochs, seed, and metrics match the companion Python example.
 
 
 ``` r
@@ -139,45 +149,33 @@ print(head(result))
 
 ```
 ##           [,1]      [,2]      [,3]      [,4]      [,5]
-## [1,] 0.8562023 0.8797798 0.8969775 0.9046128 0.8631716
-## [2,] 0.8777942 0.9007906 0.9167032 0.9225532 0.8863820
-## [3,] 0.8879850 0.9102891 0.9256060 0.9307374 0.8970959
-## [4,] 0.8875417 0.9098719 0.9251912 0.9303111 0.8965375
-## [5,] 0.8763182 0.8993945 0.9152974 0.9211066 0.8845124
-## [6,] 0.8541295 0.8773417 0.8946657 0.9023692 0.8601568
+## [1,] 0.6118799 0.5705469 0.4661075 0.4979382 0.4961678
+## [2,] 0.6159748 0.5702393 0.4682361 0.4959187 0.4986046
+## [3,] 0.6186329 0.5700345 0.4696043 0.4946145 0.5001980
+## [4,] 0.6197003 0.5699453 0.4701265 0.4941066 0.5008489
+## [5,] 0.6191159 0.5699773 0.4697695 0.4944266 0.5005168
+## [6,] 0.6169130 0.5701285 0.4685561 0.4955546 0.4992224
 ```
 
 
 ``` r
-# Reconstruction metrics per column: R2 and MAPE
-# Note: MAPE can be sensitive to values close to zero.
+# Reconstruction metrics per column: MSE and R2
 result <- as.data.frame(result)
 names(result) <- names(test)
-r2 <- c()
-mape <- c()
-for (col in names(test)){
-  r2_col <- cor(test[col], result[col])^2
-  r2 <- append(r2, r2_col)
-  mape_col <- mean((abs((result[col] - test[col]))/test[col])[[col]])
-  mape <- append(mape, mape_col)
-  print(paste(col, 'R2 test:', r2_col, 'MAPE:', mape_col))
-}
+metrics <- data.frame(
+  mse = vapply(names(test), function(col) mean((test[[col]] - result[[col]])^2), numeric(1)),
+  R2 = vapply(names(test), function(col) cor(test[[col]], result[[col]])^2, numeric(1))
+)
+print(metrics)
 ```
 
 ```
-## [1] "t4 R2 test: 0.375911528881646 MAPE: 0.129504914212416"
-## [1] "t3 R2 test: 0.888947315745117 MAPE: 0.0751364344142231"
-## [1] "t2 R2 test: 0.923756874271274 MAPE: 0.0859862979626249"
-## [1] "t1 R2 test: 0.819433837539229 MAPE: 0.208802527212727"
-## [1] "t0 R2 test: 0.799873512433951 MAPE: 0.377494765388803"
-```
-
-``` r
-print(paste('Means R2 test:', mean(r2), 'MAPE:', mean(mape)))
-```
-
-```
-## [1] "Means R2 test: 0.761584613774243 MAPE: 0.175384987838159"
+##           mse        R2
+## t4 0.08220646 0.5203852
+## t3 0.10497905 0.6692413
+## t2 0.16325736 0.9541988
+## t1 0.12933581 0.8398445
+## t0 0.11105971 0.7223843
 ```
 
 References
