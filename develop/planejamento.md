@@ -6,8 +6,8 @@ embarcado é removido antes dos gates legado↔novo e Python direto↔R ficarem 
 
 ## Pendente
 
-- acompanhar a futura migração dos modelos Harbinger Deep, sem reintroduzir backends
-  Python embarcados neste pacote.
+- integrar/publicar o marco Harbinger Deep somente após autorização explícita; os exemplos
+  concretos já vivem neste pacote e as classes Python em pydaltoolboxdp.
 
 Os exemplos concretos Deep ++ ficam em `daltoolboxdp` e `pydaltoolboxdp`. Se forem encontrados
 em daltoolbox, tspredit ou harbinger, serão transferidos no marco da respectiva família.

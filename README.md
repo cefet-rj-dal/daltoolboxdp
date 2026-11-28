@@ -50,6 +50,8 @@ The current topics are organized around these questions:
   prediction?
 - How do the time-series examples cover both representation learning and
   direct forecasting?
+- How do Deep ++ predictors and autoencoders detect anomalies and regime
+  changes?
 
 Rendered examples are available in the
 [examples](https://github.com/cefet-rj-dal/daltoolboxdp/tree/main/examples/)
@@ -64,6 +66,10 @@ collection, with thematic subcollections:
   including the PyTorch MLP regressor.
 - Time Series - time-series examples for encoding, reconstruction, and
   direct forecasting with PyTorch models.
+- Anomalies - LSTM/Conv1D residual detectors and seven autoencoder
+  reconstruction variants.
+- Change Points - adaptive Waypoint with dense, LSTM, and convolutional
+  autoencoders.
 
 ------------------------------------------------------------------------
 

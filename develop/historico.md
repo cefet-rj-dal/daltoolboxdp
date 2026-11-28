@@ -79,3 +79,13 @@
 - O pacote foi instalado de `cefet-rj-dal/daltoolboxdp@main` em biblioteca R isolada; o
   smoke test carregou a versão 1.3.767 e executou `torch_ts_mlp` via reticulate contra o
   `pydaltoolboxdp==0.5.0` instalado do PyPI, produzindo previsões finitas.
+
+## Exemplos Harbinger Deep (2026-11-28)
+
+- Recebidos do harbinger 12 exemplos concretos Deep ++: dois `hanr_ml` com LSTM/Conv1D,
+  sete variantes de `han_autoencoder` e três variantes de `hcp_waypoint`.
+- Foram preservados Rmd, Markdown renderizado, scripts R e figuras; as URLs de seed passaram
+  a apontar para este repositório. `harbinger` permaneceu como dependência sugerida.
+- Os contratos genéricos `han_autoencoder()` e `hcp_waypoint()` continuam no harbinger;
+  os autoencoders concretos permanecem nos adaptadores deste pacote e a implementação das
+  duas orquestrações Python passou a viver em `pydaltoolboxdp>=0.6.0`.
