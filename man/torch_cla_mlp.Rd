@@ -11,7 +11,7 @@ torch_cla_mlp(
   input_size,
   hidden_sizes,
   num_classes = length(slevels),
-  dropout = 0,
+  dropout = 0.5,
   activation = c("relu", "leaky_relu", "elu", "gelu", "tanh"),
   normalization = c("none", "batch", "layer"),
   init_method = c("default", "xavier_uniform", "xavier_normal", "kaiming_uniform",
@@ -20,15 +20,17 @@ torch_cla_mlp(
   lr = 0.001,
   validation_strategy = c("static", "dynamic"),
   stopping_rule = c("none", "patience", "sma", "ema", "h"),
-  val_ratio = 0.2,
-  batch_size = 64L,
-  patience = 100L,
-  min_delta = 1e-04,
-  sma_window = 5L,
+  negative_slope = 0.01,
+  val_ratio = 0.33,
+  batch_size = 1L,
+  patience = 3L,
+  min_delta = 0,
+  sma_window = 30L,
   ema_alpha = 0.2,
   test_window = 30L,
   p_value = 0.05,
-  weight_decay = 0
+  weight_decay = 0,
+  reshuffle_freq = 1
 )
 }
 \arguments{
@@ -44,7 +46,7 @@ torch_cla_mlp(
 
 \item{num_classes}{Integer. Number of classes. Defaults to \code{length(slevels)}.}
 
-\item{dropout}{Numeric. Dropout rate.}
+\item{dropout}{Numeric. Dropout rate. Default is \code{0.5}}
 
 \item{activation}{Character. Hidden activation function. One of
 \code{"relu"}, \code{"leaky_relu"}, \code{"elu"}, \code{"gelu"}, or \code{"tanh"}.}
@@ -63,6 +65,8 @@ One of \code{"none"}, \code{"batch"}, or \code{"layer"}.}
 
 \item{stopping_rule}{Character. One of \code{none}, \code{patience}, \code{sma}, \code{ema}, or \code{h}.}
 
+\item{negative_slope}{Numeric. Negative slope used when \code{activation = "leaky_relu"}.}
+
 \item{val_ratio}{Numeric. Validation fraction used when validation is enabled.}
 
 \item{batch_size}{Integer. Mini-batch size.}
@@ -80,6 +84,8 @@ One of \code{"none"}, \code{"batch"}, or \code{"layer"}.}
 \item{p_value}{Numeric. Significance threshold used by \code{h}.}
 
 \item{weight_decay}{Numeric. L2 regularization.}
+
+\item{reshuffle_freq}{Integer. Epoch interval for resampling dynamic validation splits. Default is 1.}
 }
 \description{
 Classification model backed by a configurable PyTorch MLP with unified training strategies.

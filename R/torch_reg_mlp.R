@@ -123,8 +123,7 @@ torch_reg_prepare_features <- function(obj, data, fit_preprocess = FALSE) {
 
 #' @exportS3Method fit torch_reg_mlp
 fit.torch_reg_mlp <- function(obj, data, ...) {
-  if (!exists("torch_reg_mlp_create"))
-    reticulate::source_python(system.file("python", "torch_reg_mlp.py", package = "daltoolboxdp"))
+  dp <- .pydaltoolboxdp_module()
 
   prepared_fit <- daltoolbox::predictor_prepare_fit(obj, data)
   obj <- prepared_fit$obj
@@ -145,9 +144,10 @@ fit.torch_reg_mlp <- function(obj, data, ...) {
   }
 
   if (is.null(obj$model)) {
-    obj$model <- torch_reg_mlp_create(
-      obj$input_size,
-      obj$hidden_sizes,
+    obj$model <- dp$TorchRegMlp(
+      attribute = obj$attribute,
+      input_size = obj$input_size,
+      hidden_sizes = obj$hidden_sizes,
       dropout = obj$dropout,
       activation = obj$activation,
       output_activation = obj$output_activation,
@@ -155,29 +155,23 @@ fit.torch_reg_mlp <- function(obj, data, ...) {
       init_method = obj$init_method,
       validation_strategy = obj$validation_strategy,
       stopping_rule = obj$stopping_rule,
-      negative_slope = obj$negative_slope
+      negative_slope = obj$negative_slope,
+      epochs = obj$epochs,
+      lr = obj$lr,
+      val_ratio = obj$val_ratio,
+      batch_size = obj$batch_size,
+      patience = obj$patience,
+      min_delta = obj$min_delta,
+      sma_window = obj$sma_window,
+      ema_alpha = obj$ema_alpha,
+      test_window = obj$test_window,
+      p_value = obj$p_value,
+      reshuffle_freq = obj$reshuffle_freq
     )
   }
 
   train_data <- cbind(x_train, df_train[, obj$attribute, drop = FALSE])
-  obj$model <- torch_reg_mlp_fit(
-    obj$model,
-    train_data,
-    target_col = obj$attribute,
-    epochs = obj$epochs,
-    lr = obj$lr,
-    validation_strategy = obj$validation_strategy,
-    stopping_rule = obj$stopping_rule,
-    val_ratio = obj$val_ratio,
-    batch_size = obj$batch_size,
-    patience = obj$patience,
-    min_delta = obj$min_delta,
-    sma_window = obj$sma_window,
-    ema_alpha = obj$ema_alpha,
-    test_window = obj$test_window,
-    p_value = obj$p_value,
-    reshuffle_freq = obj$reshuffle_freq
-  )
+  obj$model$fit(train_data)
 
   obj$train_loss_hist <- obj$model$train_loss_hist
   obj$val_loss_hist <- obj$model$val_loss_hist
@@ -187,13 +181,10 @@ fit.torch_reg_mlp <- function(obj, data, ...) {
 
 #' @export
 predict.torch_reg_mlp <- function(object, x, ...) {
-  if (!exists("torch_reg_mlp_predict"))
-    reticulate::source_python(system.file("python", "torch_reg_mlp.py", package = "daltoolboxdp"))
-
   df_test <- adjust_data.frame(x)
   df_test <- df_test[, object$x, drop = FALSE]
   prepared <- torch_reg_prepare_features(object, df_test, fit_preprocess = FALSE)
   object <- prepared$obj
   df_test <- prepared$x
-  as.numeric(torch_reg_mlp_predict(object$model, df_test, target_col = object$attribute))
+  as.numeric(object$model$predict(df_test))
 }

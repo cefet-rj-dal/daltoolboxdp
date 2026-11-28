@@ -39,7 +39,6 @@ Config/testthat/edition: 3
 Config/reticulate:
   list(
     packages = list(
-      list(package = "pydaltoolboxdp")
+      list(package = "pydaltoolboxdp", version = ">=0.4.0")
     )
   )  
-

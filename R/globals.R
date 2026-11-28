@@ -11,19 +11,5 @@ utils::globalVariables(c(
   "autoenc_lstm_create", "autoenc_lstm_fit", "autoenc_lstm_encode", "autoenc_lstm_encode_decode",
   "autoenc_stacked_create", "autoenc_stacked_fit", "autoenc_stacked_encode", "autoenc_stacked_encode_decode",
   "autoenc_variational_create", "autoenc_variational_fit", "autoenc_variational_encode", "autoenc_variational_encode_decode",
-  "torch_reg_mlp_create", "torch_reg_mlp_fit", "torch_reg_mlp_predict",
-  "torch_cla_mlp_create", "torch_cla_mlp_fit", "torch_cla_mlp_predict", "torch_cla_mlp_predict_scores",
-  "torch_ts_mlp_create", "torch_ts_mlp_fit", "torch_ts_mlp_predict",
-  "skcla_gb_create", "skcla_gb_fit", "skcla_gb_predict",
-  "skcla_gb_predict_proba",
-  "skcla_knn_create", "skcla_knn_fit", "skcla_knn_predict",
-  "skcla_knn_predict_proba",
-  "skcla_rf_create", "skcla_rf_fit", "skcla_rf_predict",
-  "skcla_rf_predict_proba",
-  "skcla_mlp_create", "skcla_mlp_fit", "skcla_mlp_predict",
-  "skcla_mlp_predict_proba",
-  "skcla_nb_create", "skcla_nb_fit", "skcla_nb_predict",
-  "skcla_nb_predict_proba",
-  "skcla_svc_create", "skcla_svc_fit", "skcla_svc_predict",
-  "skcla_svc_predict_proba"
+  "torch_ts_mlp_create", "torch_ts_mlp_fit", "torch_ts_mlp_predict"
 ))

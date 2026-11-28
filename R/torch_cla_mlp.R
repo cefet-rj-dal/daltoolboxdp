@@ -110,21 +110,34 @@ torch_cla_mlp <- function(attribute,
 
 #' @exportS3Method fit torch_cla_mlp
 fit.torch_cla_mlp <- function(obj, data, ...) {
-  if (!exists("torch_cla_mlp_create"))
-    reticulate::source_python(system.file("python", "torch_cla_mlp.py", package = "daltoolboxdp"))
+  dp <- .pydaltoolboxdp_module()
 
   if (is.null(obj$model)) {
-    obj$model <- torch_cla_mlp_create(
-      obj$input_size,
-      obj$hidden_sizes,
-      obj$num_classes,
+    obj$model <- dp$TorchClaMlp(
+      attribute = obj$attribute,
+      slevels = obj$slevels,
+      input_size = obj$input_size,
+      hidden_sizes = obj$hidden_sizes,
+      num_classes = obj$num_classes,
       dropout = obj$dropout,
       activation = obj$activation,
       normalization = obj$normalization,
       init_method = obj$init_method,
       validation_strategy = obj$validation_strategy,
       stopping_rule = obj$stopping_rule,
-      negative_slope = obj$negative_slope
+      negative_slope = obj$negative_slope,
+      epochs = obj$epochs,
+      lr = obj$lr,
+      batch_size = obj$batch_size,
+      val_ratio = obj$val_ratio,
+      patience = obj$patience,
+      min_delta = obj$min_delta,
+      sma_window = obj$sma_window,
+      ema_alpha = obj$ema_alpha,
+      test_window = obj$test_window,
+      p_value = obj$p_value,
+      weight_decay = obj$weight_decay,
+      reshuffle_freq = obj$reshuffle_freq
     )
   }
 
@@ -132,26 +145,7 @@ fit.torch_cla_mlp <- function(obj, data, ...) {
   df_train[, obj$attribute] <- adjust_factor(df_train[, obj$attribute], obj$ilevels, obj$slevels)
   obj$x <- setdiff(colnames(df_train), obj$attribute)
 
-  obj$model <- torch_cla_mlp_fit(
-    obj$model,
-    df_train,
-    target_column = obj$attribute,
-    epochs = obj$epochs,
-    lr = obj$lr,
-    validation_strategy = obj$validation_strategy,
-    stopping_rule = obj$stopping_rule,
-    batch_size = obj$batch_size,
-    val_ratio = obj$val_ratio,
-    patience = obj$patience,
-    min_delta = obj$min_delta,
-    sma_window = obj$sma_window,
-    ema_alpha = obj$ema_alpha,
-    test_window = obj$test_window,
-    p_value = obj$p_value,
-    weight_decay = obj$weight_decay,
-    reshuffle_freq = obj$reshuffle_freq,
-    classes_ = obj$slevels
-  )
+  obj$model$fit(df_train)
 
   obj$classes_ <- obj$model$classes_
   obj$train_loss_hist <- obj$model$train_loss_hist
@@ -162,14 +156,7 @@ fit.torch_cla_mlp <- function(obj, data, ...) {
 
 #' @export
 predict.torch_cla_mlp <- function(object, x, ...) {
-  if (!exists("torch_cla_mlp_predict_scores"))
-    reticulate::source_python(system.file("python", "torch_cla_mlp.py", package = "daltoolboxdp"))
-
   x <- adjust_data.frame(x)
   x <- x[, object$x, drop = FALSE]
-  prediction <- torch_cla_mlp_predict_scores(object$model, as.data.frame(x), object$classes_)
-  prediction <- do.call(rbind, prediction)
-  prediction <- as.data.frame(prediction)
-  colnames(prediction) <- object$slevels
-  prediction
+  as.data.frame(object$model$predict(as.data.frame(x)))
 }

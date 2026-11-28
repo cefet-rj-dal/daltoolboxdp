@@ -60,14 +60,11 @@ skcla_gb <- function(attribute, slevels,
 #' @import reticulate
 #' @exportS3Method fit skcla_gb
 fit.skcla_gb <- function(obj, data, ...) {
-  python_path <- system.file("python/skcla_gb.py", package = "daltoolboxdp")
-  if (!file.exists(python_path)) {
-    stop("Python source file not found. Please check package installation.")
-  }
-  reticulate::source_python(python_path)
-
+  dp <- .pydaltoolboxdp_module()
   if (is.null(obj$model)) {
-    obj$model <- skcla_gb_create(
+    obj$model <- dp$SkclaGb(
+      attribute = obj$attribute,
+      slevels = obj$slevels,
       n_estimators = obj$n_estimators,
       learning_rate = obj$learning_rate,
       max_depth = obj$max_depth,
@@ -81,7 +78,7 @@ fit.skcla_gb <- function(obj, data, ...) {
   prepared <- prepare_skcla_fit(obj, data)
   obj <- prepared$obj
   data <- prepared$data
-  obj$model <- skcla_gb_fit(obj$model, data, obj$attribute, obj$slevels)
+  obj$model$fit(data)
 
   obj
 }
@@ -90,18 +87,6 @@ fit.skcla_gb <- function(obj, data, ...) {
 #' @import reticulate
 #' @exportS3Method predict skcla_gb
 predict.skcla_gb  <- function(object, x, ...) {
-  if (!exists("skcla_gb_predict_proba")) {
-    python_path <- system.file("python/skcla_gb.py", package = "daltoolboxdp")
-    if (!file.exists(python_path)) {
-      stop("Python source file not found. Please check package installation.")
-    }
-    reticulate::source_python(python_path)
-  }
-
   x <- prepare_skcla_predict_data(object, x)
-
-  prediction <- skcla_gb_predict_proba(object$model, x)
-  prediction <- skcla_as_probability(prediction, object$slevels, object$model$classes_)
-
-  prediction
+  as.data.frame(object$model$predict(x))
 }
