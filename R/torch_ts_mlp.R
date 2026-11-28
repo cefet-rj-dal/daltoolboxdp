@@ -110,13 +110,12 @@ torch_ts_mlp <- function(preprocess = NA,
 #' @importFrom tspredit do_fit
 #' @exportS3Method do_fit torch_ts_mlp
 do_fit.torch_ts_mlp <- function(obj, x, y) {
-  if (!exists("torch_ts_mlp_create"))
-    reticulate::source_python(system.file("python", "torch_ts_mlp.py", package = "daltoolboxdp"))
+  dp <- .pydaltoolboxdp_module()
 
   if (is.null(obj$model)) {
-    obj$model <- torch_ts_mlp_create(
-      obj$input_size,
-      obj$hidden_sizes,
+    obj$model <- dp$TorchTsMlp(
+      input_size = obj$input_size,
+      hidden_sizes = obj$hidden_sizes,
       dropout = obj$dropout,
       activation = obj$activation,
       output_activation = obj$output_activation,
@@ -124,31 +123,22 @@ do_fit.torch_ts_mlp <- function(obj, x, y) {
       init_method = obj$init_method,
       validation_strategy = obj$validation_strategy,
       stopping_rule = obj$stopping_rule,
-      negative_slope = obj$negative_slope
+      negative_slope = obj$negative_slope,
+      epochs = obj$epochs,
+      lr = obj$lr,
+      val_ratio = obj$val_ratio,
+      batch_size = obj$batch_size,
+      patience = obj$patience,
+      min_delta = obj$min_delta,
+      sma_window = obj$sma_window,
+      ema_alpha = obj$ema_alpha,
+      test_window = obj$test_window,
+      p_value = obj$p_value,
+      reshuffle_freq = obj$reshuffle_freq
     )
   }
 
-  df_train <- as.data.frame(x)
-  # Keep the target column as a plain vector for the Python backend.
-  df_train$t0 <- as.vector(y)
-
-  obj$model <- torch_ts_mlp_fit(
-    obj$model,
-    df_train,
-    epochs = obj$epochs,
-    lr = obj$lr,
-    validation_strategy = obj$validation_strategy,
-    stopping_rule = obj$stopping_rule,
-    val_ratio = obj$val_ratio,
-    batch_size = obj$batch_size,
-    patience = obj$patience,
-    min_delta = obj$min_delta,
-    sma_window = obj$sma_window,
-    ema_alpha = obj$ema_alpha,
-    test_window = obj$test_window,
-    p_value = obj$p_value,
-    reshuffle_freq = obj$reshuffle_freq
-  )
+  obj$model$fit(as.data.frame(x), as.vector(y))
 
   obj$train_loss_hist <- obj$model$train_loss_hist
   obj$val_loss_hist <- obj$model$val_loss_hist
@@ -159,12 +149,5 @@ do_fit.torch_ts_mlp <- function(obj, x, y) {
 #' @importFrom tspredit do_predict
 #' @exportS3Method do_predict torch_ts_mlp
 do_predict.torch_ts_mlp <- function(obj, x) {
-  if (!exists("torch_ts_mlp_predict"))
-    reticulate::source_python(system.file("python", "torch_ts_mlp.py", package = "daltoolboxdp"))
-
-  x_values <- as.data.frame(x)
-  x_values$t0 <- 0
-  # Return only the numeric forecast path expected by tspredit and downstream
-  # wrappers such as harbinger.
-  as.vector(torch_ts_mlp_predict(obj$model, x_values, batch_size = obj$batch_size))
+  as.vector(obj$model$predict(as.data.frame(x)))
 }

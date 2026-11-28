@@ -117,13 +117,12 @@ ts_lstm <- function(preprocess = NA,
 #' @importFrom tspredit do_fit
 #' @exportS3Method do_fit ts_lstm
 do_fit.ts_lstm <- function(obj, x, y) {
-  if (!exists("ts_lstm_create"))
-    reticulate::source_python(system.file("python", "ts_lstm.py", package = "daltoolboxdp"))
+  dp <- .pydaltoolboxdp_module()
 
   if (is.null(obj$model)) {
-    obj$model <- ts_lstm_create(
-      obj$hidden_size,
-      obj$input_size,
+    obj$model <- dp$TsLstm(
+      hidden_size = obj$hidden_size,
+      input_size = obj$input_size,
       sequence_length = obj$sequence_length,
       num_layers = obj$num_layers,
       dropout = obj$dropout,
@@ -132,31 +131,22 @@ do_fit.ts_lstm <- function(obj, x, y) {
       activation = obj$activation,
       validation_strategy = obj$validation_strategy,
       stopping_rule = obj$stopping_rule,
-      negative_slope = obj$negative_slope
+      negative_slope = obj$negative_slope,
+      epochs = obj$epochs,
+      lr = obj$lr,
+      val_ratio = obj$val_ratio,
+      batch_size = obj$batch_size,
+      patience = obj$patience,
+      min_delta = obj$min_delta,
+      sma_window = obj$sma_window,
+      ema_alpha = obj$ema_alpha,
+      test_window = obj$test_window,
+      p_value = obj$p_value,
+      reshuffle_freq = obj$reshuffle_freq
     )
   }
 
-  df_train <- as.data.frame(x)
-  # Keep the target column as a plain vector for the Python backend.
-  df_train$t0 <- as.vector(y)
-
-  obj$model <- ts_lstm_fit(
-    obj$model,
-    df_train,
-    n_epochs = obj$epochs,
-    lr = obj$lr,
-    validation_strategy = obj$validation_strategy,
-    stopping_rule = obj$stopping_rule,
-    val_ratio = obj$val_ratio,
-    batch_size = obj$batch_size,
-    patience = obj$patience,
-    min_delta = obj$min_delta,
-    sma_window = obj$sma_window,
-    ema_alpha = obj$ema_alpha,
-    test_window = obj$test_window,
-    p_value = obj$p_value,
-    reshuffle_freq = obj$reshuffle_freq
-  )
+  obj$model$fit(as.data.frame(x), as.vector(y))
 
   obj$train_loss_hist <- obj$model$train_loss_hist
   obj$val_loss_hist <- obj$model$val_loss_hist
@@ -167,12 +157,5 @@ do_fit.ts_lstm <- function(obj, x, y) {
 #' @importFrom tspredit do_predict
 #' @exportS3Method do_predict ts_lstm
 do_predict.ts_lstm <- function(obj, x) {
-  if (!exists("ts_lstm_predict"))
-    reticulate::source_python(system.file("python", "ts_lstm.py", package = "daltoolboxdp"))
-
-  x_values <- as.data.frame(x)
-  x_values$t0 <- 0
-  # Return only the numeric forecast path expected by tspredit and downstream
-  # wrappers such as harbinger.
-  as.vector(ts_lstm_predict(obj$model, x_values, batch_size = obj$batch_size))
+  as.vector(obj$model$predict(as.data.frame(x)))
 }

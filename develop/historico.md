@@ -58,3 +58,21 @@
   com arquitetura, seed, épocas, batch e métricas MSE/R² idênticos.
 - A dependência Python 0.3.1 foi publicada no PyPI e reinstalada sem cache; os adaptadores R
   permaneceram validados por instalação local e pelos gates reticulate.
+
+## Classificação e regressão (2026-11-27)
+
+- `skcla_gb`, `torch_cla_mlp` e `torch_reg_mlp` passaram a delegar às classes públicas de
+  `pydaltoolboxdp`; os gates reticulate foram exatos a `1e-7` e os backends foram removidos.
+- As APIs scikit redundantes e os scripts `skimb_*` órfãos também foram removidos, deixando
+  seus equivalentes nos pacotes-base.
+
+## Séries temporais e fim de `inst/python` (2026-11-28)
+
+- `torch_ts_mlp`, `ts_conv1d` e `ts_lstm` passaram a construir `TorchTsMlp`, `TsConv1D` e
+  `TsLstm` do `pydaltoolboxdp>=0.5.0`.
+- O gate conjunto cobriu loss, previsão one-step e multi-step e foi exato a `1e-7`; os três
+  backends legados foram removidos somente depois dessa validação.
+- As assinaturas `.Rd` foram regeneradas, os três exemplos multivariados Deep ++ foram
+  transferidos do tspredit e `inst/python` ficou vazio.
+- `R CMD check` terminou com status OK usando a árvore Python local. Não houve publicação,
+  commit ou push deste marco.

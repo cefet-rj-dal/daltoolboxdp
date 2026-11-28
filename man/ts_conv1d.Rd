@@ -21,14 +21,16 @@ ts_conv1d(
   lr = 0.001,
   validation_strategy = c("static", "dynamic"),
   stopping_rule = c("none", "patience", "sma", "ema", "h"),
-  val_ratio = 0.2,
-  batch_size = 8L,
-  patience = 100L,
-  min_delta = 1e-04,
-  sma_window = 5L,
+  negative_slope = 0.01,
+  val_ratio = 0.33,
+  batch_size = 1L,
+  patience = 3L,
+  min_delta = 0,
+  sma_window = 30L,
   ema_alpha = 0.2,
   test_window = 30L,
-  p_value = 0.05
+  p_value = 0.05,
+  reshuffle_freq = 1
 )
 }
 \arguments{
@@ -70,6 +72,8 @@ as \code{input_size / in_channels}.}
 
 \item{stopping_rule}{Character. One of \code{none}, \code{patience}, \code{sma}, \code{ema}, or \code{h}.}
 
+\item{negative_slope}{Numeric. Negative slope used when \code{activation = "leaky_relu"}.}
+
 \item{val_ratio}{Numeric. Validation fraction used when validation is enabled.}
 
 \item{batch_size}{Integer. Mini-batch size.}
@@ -85,6 +89,8 @@ as \code{input_size / in_channels}.}
 \item{test_window}{Integer. Window size used by \code{h}.}
 
 \item{p_value}{Numeric. Significance threshold used by \code{h}.}
+
+\item{reshuffle_freq}{Integer. Epoch interval for resampling dynamic validation splits. Default is 1.}
 }
 \value{
 A \code{ts_conv1d} object.

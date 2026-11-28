@@ -6,15 +6,14 @@ embarcado é removido antes dos gates legado↔novo e Python direto↔R ficarem 
 
 ## Pendente
 
-- migrar os modelos tabulares de classificação e regressão;
-- depois migrar os modelos temporais;
-- remover as APIs scikit redundantes já existentes em daltoolbox/pydaltoolbox;
-- terminar com `inst/python` vazio e removido.
+- publicar e integrar os cortes locais somente após autorização explícita;
+- acompanhar a futura migração dos modelos Harbinger Deep, sem reintroduzir backends
+  Python embarcados neste pacote.
 
 Os exemplos concretos Deep ++ ficam em `daltoolboxdp` e `pydaltoolboxdp`. Se forem encontrados
 em daltoolbox, tspredit ou harbinger, serão transferidos no marco da respectiva família.
 
-Cada família corrige sua própria documentação `.Rd` durante a migração, sem uma
-alteração global antecipada que misture escopos.
+As famílias previstas foram migradas e `inst/python` ficou vazio. Novas implementações
+Python devem nascer em `pydaltoolboxdp`, mantendo aqui somente adaptadores reticulate.
 
 Não publicar, commitar ou fazer push sem autorização explícita do Eduardo.
