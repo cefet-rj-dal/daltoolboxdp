@@ -89,3 +89,24 @@
 - Os contratos genéricos `han_autoencoder()` e `hcp_waypoint()` continuam no harbinger;
   os autoencoders concretos permanecem nos adaptadores deste pacote e a implementação das
   duas orquestrações Python passou a viver em `pydaltoolboxdp>=0.6.0`.
+
+## Reestruturação de notebooks e validação final (2026-11-28)
+
+- As 54 fontes foram consolidadas de `Rmd/` para `notebooks/` sem perda; referências e
+  índices foram atualizados, e `notebooks/conversor.R` regenerou Markdown, scripts R e
+  figuras sob `examples/`.
+- A inspeção estrita encontrou e corrigiu argumentos inteiros nos notebooks temporais; a
+  regeneração final ficou sem blocos `## Error`, traceback ou links quebrados.
+- Os 45 exemplos concretos R foram mapeados aos 36 notebooks Python. Nos eventos, os três
+  notebooks Python agregam explicitamente as mesmas 12 configurações dos 12 exemplos R.
+- Foram removidos 41 `.docx` obsoletos das seis árvores `examples/**/doc`, depois de
+  confirmar que o conversor e os índices não os consomem. Os arquivos são recuperáveis
+  pelo Git.
+- A auditoria confirmou zero `source_python`, `system.file(..., "python", ...)` e arquivos
+  sob `inst/python`. A implementação continua exclusivamente no pacote Python público.
+- O pacote foi construído novamente do estado final e passou em `R CMD check --no-manual`
+  com status OK numa biblioteca isolada, usando a wheel 0.6.0 em venv CPU. Todos os gates
+  reticulate passaram a `1e-7`.
+- `pydaltoolboxdp==0.6.0` foi publicado no PyPI com autorização explícita e reinstalado sem
+  cache a partir do índice público. O worktree R foi integrado após revisão dos exemplos,
+  índices, artefatos e documentação de compatibilidade.

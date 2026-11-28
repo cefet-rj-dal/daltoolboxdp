@@ -6,13 +6,13 @@ embarcado é removido antes dos gates legado↔novo e Python direto↔R ficarem 
 
 ## Pendente
 
-- integrar/publicar o marco Harbinger Deep somente após autorização explícita; os exemplos
-  concretos já vivem neste pacote e as classes Python em pydaltoolboxdp.
+- definir o escopo do próximo marco; a migração Deep ++ e a reestruturação dos notebooks
+  estão concluídas, e `pydaltoolboxdp==0.6.0` está publicado.
 
 Os exemplos concretos Deep ++ ficam em `daltoolboxdp` e `pydaltoolboxdp`. Se forem encontrados
 em daltoolbox, tspredit ou harbinger, serão transferidos no marco da respectiva família.
 
-As famílias previstas foram migradas e `inst/python` ficou vazio. Novas implementações
+As famílias previstas foram migradas e `inst/python` foi removido. Novas implementações
 Python devem nascer em `pydaltoolboxdp`, mantendo aqui somente adaptadores reticulate.
 
 Não publicar, commitar ou fazer push sem autorização explícita do Eduardo.

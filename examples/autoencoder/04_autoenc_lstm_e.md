@@ -24,27 +24,9 @@ source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/exa
 ``` r
 # Loading required packages
 library(daltoolbox)
-```
-
-```
-##
-## Attaching package: 'daltoolbox'
-```
-
-```
-## The following object is masked from 'package:base':
-##
-##     transform
-```
-
-``` r
 library(tspredit)
 library(daltoolboxdp)
 library(ggplot2)
-```
-
-```
-## Warning: package 'ggplot2' was built under R version 4.5.3
 ```
 
 
@@ -168,10 +150,10 @@ print(head(result))
 
 ```
 ##           [,1]      [,2]      [,3]
-## [1,] 0.4868984 0.1050578 0.2199861
+## [1,] 0.4868985 0.1050579 0.2199861
 ## [2,] 0.4916154 0.1044613 0.2189383
 ## [3,] 0.4919339 0.1051999 0.2183874
-## [4,] 0.4878403 0.1072531 0.2183827
+## [4,] 0.4878403 0.1072532 0.2183827
 ## [5,] 0.4794818 0.1104934 0.2190092
 ## [6,] 0.4671912 0.1146844 0.2203585
 ```

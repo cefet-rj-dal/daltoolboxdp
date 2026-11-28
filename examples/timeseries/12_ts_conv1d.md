@@ -39,10 +39,14 @@ ts_head(ts, 3)
 ```
 
 ```
-##             t9        t8        t7        t6        t5        t4        t3        t2        t1        t0
-## [1,] 0.0000000 0.2474040 0.4794255 0.6816388 0.8414710 0.9489846 0.9974950 0.9839859 0.9092974 0.7780732
-## [2,] 0.2474040 0.4794255 0.6816388 0.8414710 0.9489846 0.9974950 0.9839859 0.9092974 0.7780732 0.5984721
-## [3,] 0.4794255 0.6816388 0.8414710 0.9489846 0.9974950 0.9839859 0.9092974 0.7780732 0.5984721 0.3816610
+##             t9        t8        t7        t6        t5        t4        t3
+## [1,] 0.0000000 0.2474040 0.4794255 0.6816388 0.8414710 0.9489846 0.9974950
+## [2,] 0.2474040 0.4794255 0.6816388 0.8414710 0.9489846 0.9974950 0.9839859
+## [3,] 0.4794255 0.6816388 0.8414710 0.9489846 0.9974950 0.9839859 0.9092974
+##             t2        t1        t0
+## [1,] 0.9839859 0.9092974 0.7780732
+## [2,] 0.9092974 0.7780732 0.5984721
+## [3,] 0.7780732 0.5984721 0.3816610
 ```
 
 Before moving on, we visualize the series so the effect of the next transformation can be compared against the original signal.
@@ -76,7 +80,7 @@ This step trains the Conv1D model.
 ``` r
 # Training the Conv1D model
 
-model <- ts_conv1d(ts_norm_gminmax(), input_size = 4)
+model <- ts_conv1d(ts_norm_gminmax(), input_size = 4L)
 set_example_seed()
 model <- fit(model, x = io_train$input, y = io_train$output)
 ```
@@ -106,7 +110,7 @@ ev_adjust$mse
 ```
 
 ```
-## [1] 0.0001007105
+## [1] 0.005827178
 ```
 
 We now forecast the test set and compare the predicted values with the observed ones.
@@ -127,20 +131,20 @@ ev_test
 ## [1]  0.41211849  0.17388949 -0.07515112 -0.31951919 -0.54402111
 ## 
 ## $prediction
-## [1]  0.43476895  0.21081667 -0.02554476 -0.26861314 -0.48919506
+## [1]  0.42817262  0.18801488 -0.07697212 -0.32479389 -0.52696013
 ## 
 ## $smape
-## [1] 0.3019952
+## [1] 0.03768941
 ## 
 ## $mse
-## [1] 0.001986955
+## [1] 0.0001558955
 ## 
 ## $R2
-## [1] 0.9828386
+## [1] 0.9986535
 ## 
 ## $metrics
-##           mse     smape        R2
-## 1 0.001986955 0.3019952 0.9828386
+##            mse      smape        R2
+## 1 0.0001558955 0.03768941 0.9986535
 ```
 
 This final plot summarizes the result of the transformation so the effect can be interpreted visually.

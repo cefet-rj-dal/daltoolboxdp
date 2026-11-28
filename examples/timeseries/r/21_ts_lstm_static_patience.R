@@ -30,7 +30,7 @@ io_test <- ts_projection(samp$test)
 
 model <- ts_lstm(
   ts_norm_gminmax(),
-  input_size = 9,
+  input_size = 9L,
   sequence_length = 3L,
   hidden_size = 16L,
   epochs = 300L,

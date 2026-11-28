@@ -20,7 +20,7 @@ har_plot(harbinger(), dataset$serie)
 
 # Configure Waypoint with a convolutional autoencoder
 model <- hcp_waypoint(
-  input_size = 12,
+  input_size = 12L,
   encode_size = 4,
   warmup = 60,
   retrain_size = 30,

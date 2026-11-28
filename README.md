@@ -37,14 +37,14 @@ al. (2009)](https://doi.org/10.1007/978-3-642-02279-1_20).
 # Examples
 
 The example set is organized by topic and generated from the source
-files under `Rmd/`. If you are exploring the package for the first time,
-start from the rendered indexes under `examples/`.
+files under `notebooks/`. If you are exploring the package for the first
+time, start from the rendered indexes under `examples/`.
 
 The current topics are organized around these questions:
 
 - Which Python-backed autoencoder should I use to compress time-series
   windows?
-- Which scikit-learn classifier wrappers are available in the
+- How do gradient boosting and PyTorch classification fit the
   `daltoolbox` architecture?
 - Which Python-backed regression wrappers are available for numeric
   prediction?
@@ -87,6 +87,22 @@ To install the development version from GitHub:
 library(devtools)
 devtools::install_github("cefet-rj-dal/daltoolboxdp", force = TRUE, dependencies = FALSE, upgrade = "never")
 ```
+
+`daltoolboxdp` does not embed a Python backend. The environment selected
+by `reticulate` must also contain a compatible `pydaltoolboxdp`
+installation:
+
+``` r
+reticulate::py_install("pydaltoolboxdp", pip = TRUE)
+```
+
+| `pydaltoolboxdp` | Compatible R layer | Deep ++ coverage |
+|----|----|----|
+| 0.5.x | `daltoolboxdp` 1.3.767 from `main` | autoencoders, tabular models, and time-series forecasting |
+| 0.6.x | `daltoolboxdp` 1.3.767 from `main` | adds deep anomaly and Waypoint change-point detection |
+
+`pydaltoolboxdp` 0.6.0 is available from PyPI and supplies the Python
+implementation used by the R adapters through `reticulate`.
 
 ------------------------------------------------------------------------
 

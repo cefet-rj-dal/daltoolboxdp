@@ -29,7 +29,7 @@ io_test <- ts_projection(samp$test)
 
 model <- torch_ts_mlp(
   ts_norm_gminmax(),
-  input_size = 4,
+  input_size = 4L,
   hidden_sizes = c(64L, 32L, 16L),
   epochs = 1000L,
   batch_size = 16L

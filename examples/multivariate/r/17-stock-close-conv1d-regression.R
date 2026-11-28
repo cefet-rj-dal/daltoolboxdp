@@ -33,24 +33,24 @@ output <- tail(samp$test$close, 5)
 
 model <- ts_regsw_mv(
   model_y = ts_mv_spec(
-    ts_conv1d(ts_norm_gminmax(), input_size = 4, epochs = 10),
+    ts_conv1d(ts_norm_gminmax(), input_size = 4L, epochs = 10),
     variables = c("close", "open", "high", "low")
   ),
   models_x = list(
     open = ts_mv_spec(
-      ts_conv1d(ts_norm_gminmax(), input_size = 3, epochs = 10),
+      ts_conv1d(ts_norm_gminmax(), input_size = 3L, epochs = 10),
       variables = c("open", "close", "high")
     ),
     high = ts_mv_spec(
-      ts_conv1d(ts_norm_gminmax(), input_size = 3, epochs = 10),
+      ts_conv1d(ts_norm_gminmax(), input_size = 3L, epochs = 10),
       variables = c("high", "close", "open")
     ),
     low = ts_mv_spec(
-      ts_conv1d(ts_norm_gminmax(), input_size = 3, epochs = 10),
+      ts_conv1d(ts_norm_gminmax(), input_size = 3L, epochs = 10),
       variables = c("low", "close", "open")
     ),
     volume = ts_mv_spec(
-      ts_conv1d(ts_norm_gminmax(), input_size = 3, epochs = 10),
+      ts_conv1d(ts_norm_gminmax(), input_size = 3L, epochs = 10),
       variables = c("volume", "close", "open")
     )
   ),
@@ -71,4 +71,3 @@ ev_test <- evaluate(model, output, pred_5)
 ev_test$metrics
 
 plot_ts_pred_mv(samp$train, samp$test, pred_5, variable = "close")
-

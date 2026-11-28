@@ -107,7 +107,7 @@ local patterns in the input window.
 ``` r
 # Configure Waypoint with a convolutional autoencoder
 model <- hcp_waypoint(
-  input_size = 12,
+  input_size = 12L,
   encode_size = 4,
   warmup = 60,
   retrain_size = 30,
@@ -151,10 +151,11 @@ print(detection |> dplyr::filter(event == TRUE))
 ```
 ##   idx event        type
 ## 1 114  TRUE changepoint
-## 2 201  TRUE changepoint
-## 3 303  TRUE changepoint
-## 4 356  TRUE changepoint
-## 5 413  TRUE changepoint
+## 2 174  TRUE changepoint
+## 3 232  TRUE changepoint
+## 4 301  TRUE changepoint
+## 5 355  TRUE changepoint
+## 6 411  TRUE changepoint
 ```
 
 ### Evaluate What Was Found
@@ -171,10 +172,10 @@ print(evaluation$confMatrix)
 ```
 
 ```
-##           event      
+##           event
 ## detection TRUE  FALSE
-## TRUE      0     5    
-## FALSE     4     491
+## TRUE      0     6
+## FALSE     4     490
 ```
 
 ### Interpret the Result Visually
@@ -199,15 +200,18 @@ har_plot(model, attr(detection, "res"), detection, dataset$event, yline = attr(d
 ```
 
 ```
-## Warning: Removed 60 rows containing missing values or values outside the scale range (`geom_point()`).
+## Warning: Removed 60 rows containing missing values or values outside the scale range
+## (`geom_point()`).
 ```
 
 ```
-## Warning: Removed 60 rows containing missing values or values outside the scale range (`geom_line()`).
+## Warning: Removed 60 rows containing missing values or values outside the scale range
+## (`geom_line()`).
 ```
 
 ```
-## Warning: Removed 5 rows containing missing values or values outside the scale range (`geom_segment()`).
+## Warning: Removed 6 rows containing missing values or values outside the scale range
+## (`geom_segment()`).
 ```
 
 ![plot of chunk unnamed-chunk-12](fig/13-waypoint-hcp_waypoint_conv/unnamed-chunk-12-1.png)

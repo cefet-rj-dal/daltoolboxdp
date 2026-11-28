@@ -24,13 +24,22 @@ Load Boston dataset (MASS) and inspect types.
 # Dataset for regression analysis
 
 library(MASS)
+```
+
+```
+## Warning: pacote 'MASS' foi compilado no R versão 4.5.3
+```
+
+``` r
 data(Boston)
 print(t(sapply(Boston, class)))
 ```
 
 ```
-##      crim      zn        indus     chas      nox       rm        age       dis       rad       tax       ptratio   black     lstat     medv     
-## [1,] "numeric" "numeric" "numeric" "integer" "numeric" "numeric" "numeric" "numeric" "integer" "numeric" "numeric" "numeric" "numeric" "numeric"
+##      crim      zn        indus     chas      nox       rm        age
+## [1,] "numeric" "numeric" "numeric" "integer" "numeric" "numeric" "numeric"
+##      dis       rad       tax       ptratio   black     lstat     medv
+## [1,] "numeric" "integer" "numeric" "numeric" "numeric" "numeric" "numeric"
 ```
 
 ``` r
@@ -38,13 +47,20 @@ head(Boston)
 ```
 
 ```
-##      crim zn indus chas   nox    rm  age    dis rad tax ptratio  black lstat medv
-## 1 0.00632 18  2.31    0 0.538 6.575 65.2 4.0900   1 296    15.3 396.90  4.98 24.0
-## 2 0.02731  0  7.07    0 0.469 6.421 78.9 4.9671   2 242    17.8 396.90  9.14 21.6
-## 3 0.02729  0  7.07    0 0.469 7.185 61.1 4.9671   2 242    17.8 392.83  4.03 34.7
-## 4 0.03237  0  2.18    0 0.458 6.998 45.8 6.0622   3 222    18.7 394.63  2.94 33.4
-## 5 0.06905  0  2.18    0 0.458 7.147 54.2 6.0622   3 222    18.7 396.90  5.33 36.2
-## 6 0.02985  0  2.18    0 0.458 6.430 58.7 6.0622   3 222    18.7 394.12  5.21 28.7
+##      crim zn indus chas   nox    rm  age    dis rad tax ptratio  black lstat
+## 1 0.00632 18  2.31    0 0.538 6.575 65.2 4.0900   1 296    15.3 396.90  4.98
+## 2 0.02731  0  7.07    0 0.469 6.421 78.9 4.9671   2 242    17.8 396.90  9.14
+## 3 0.02729  0  7.07    0 0.469 7.185 61.1 4.9671   2 242    17.8 392.83  4.03
+## 4 0.03237  0  2.18    0 0.458 6.998 45.8 6.0622   3 222    18.7 394.63  2.94
+## 5 0.06905  0  2.18    0 0.458 7.147 54.2 6.0622   3 222    18.7 396.90  5.33
+## 6 0.02985  0  2.18    0 0.458 6.430 58.7 6.0622   3 222    18.7 394.12  5.21
+##   medv
+## 1 24.0
+## 2 21.6
+## 3 34.7
+## 4 33.4
+## 5 36.2
+## 6 28.7
 ```
 
 Optional conversion to matrix.
@@ -74,7 +90,7 @@ model <- torch_reg_mlp(
   attribute = "medv",
   input_size = sum(colnames(boston_train) != "medv"),
   hidden_sizes = c(16L, 8L),
-  epochs = 1000L  
+  epochs = 1000L
 )
 set_example_seed()
 model <- fit(model, boston_train)
@@ -107,8 +123,8 @@ print(train_eval$metrics)
 ```
 
 ```
-##        mse    smape       R2
-## 1 12.71051 0.122361 0.858785
+##        mse     smape        R2
+## 1 35.74935 0.2052291 0.6028213
 ```
 
 Test evaluation.
@@ -124,7 +140,7 @@ print(test_eval$metrics)
 
 ```
 ##        mse     smape        R2
-## 1 24.09665 0.1437476 0.5995598
+## 1 33.04122 0.2056351 0.4509183
 ```
 
 Training curves.

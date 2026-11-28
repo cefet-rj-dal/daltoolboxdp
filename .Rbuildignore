@@ -10,7 +10,7 @@
 ^autoencoder$
 ^examples$
 ^timeseries$
-^Rmd$
+^notebooks$
 package.R
 ^\.positai$
 ^\.claude$

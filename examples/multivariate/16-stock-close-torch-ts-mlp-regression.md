@@ -53,7 +53,7 @@ model <- ts_regsw_mv(
   model_y = ts_mv_spec(
     torch_ts_mlp(
       ts_norm_gminmax(),
-      input_size = 4,
+      input_size = 4L,
       hidden_sizes = c(8L, 4L),
       epochs = 10L,
       batch_size = 16L
@@ -64,7 +64,7 @@ model <- ts_regsw_mv(
     open = ts_mv_spec(
       torch_ts_mlp(
         ts_norm_gminmax(),
-        input_size = 3,
+        input_size = 3L,
         hidden_sizes = c(8L, 4L),
         epochs = 10L,
         batch_size = 16L
@@ -74,7 +74,7 @@ model <- ts_regsw_mv(
     high = ts_mv_spec(
       torch_ts_mlp(
         ts_norm_gminmax(),
-        input_size = 3,
+        input_size = 3L,
         hidden_sizes = c(8L, 4L),
         epochs = 10L,
         batch_size = 16L
@@ -84,7 +84,7 @@ model <- ts_regsw_mv(
     low = ts_mv_spec(
       torch_ts_mlp(
         ts_norm_gminmax(),
-        input_size = 3,
+        input_size = 3L,
         hidden_sizes = c(8L, 4L),
         epochs = 10L,
         batch_size = 16L
@@ -94,7 +94,7 @@ model <- ts_regsw_mv(
     volume = ts_mv_spec(
       torch_ts_mlp(
         ts_norm_gminmax(),
-        input_size = 3,
+        input_size = 3L,
         hidden_sizes = c(8L, 4L),
         epochs = 10L,
         batch_size = 16L
@@ -110,49 +110,78 @@ model <- ts_regsw_mv(
 ``` r
 set_example_seed()
 model <- fit(model, samp$train)
-```
-
-```
-## Error in `py_run_file_impl()`:
-## ! ModuleNotFoundError: No module named 'pandas'
-## Run `reticulate::py_last_error()` for details.
-```
-
-``` r
 pred_1 <- predict(model, steps_ahead = 1)
-```
-
-```
-## Error in `predict.ts_regsw_mv()`:
-## ! This multivariate model has no stored history. Fit the model or provide x.
-```
-
-``` r
 pred_1
 ```
 
 ```
-## Error:
-## ! objeto 'pred_1' não encontrado
+## [1] 58.30467
+## attr(,"y_name")
+## [1] "close"
+## attr(,"x_names")
+## [1] "open"   "high"   "low"    "volume"
+## attr(,"variables")
+## [1] "close"  "open"   "high"   "low"    "volume"
+## attr(,"steps_ahead")
+## [1] 1
+## attr(,"prediction_x")
+## attr(,"prediction_x")$open
+## [1] 64.85309
+##
+## attr(,"prediction_x")$high
+## [1] 65.15943
+##
+## attr(,"prediction_x")$low
+## [1] 60.69888
+##
+## attr(,"prediction_x")$volume
+## [1] 14965380
+##
+## attr(,"system")
+##      close     open     high      low   volume
+## 1 58.30467 64.85309 65.15943 60.69888 14965380
+## attr(,"class")
+## [1] "ts_mv_prediction" "numeric"
 ```
 
 
 ``` r
 pred_5 <- predict(model, steps_ahead = 5)
-```
-
-```
-## Error in `predict.ts_regsw_mv()`:
-## ! This multivariate model has no stored history. Fit the model or provide x.
-```
-
-``` r
 pred_5
 ```
 
 ```
-## Error:
-## ! objeto 'pred_5' não encontrado
+## [1] 58.30467 55.48064 54.84539 52.78414 51.65137
+## attr(,"y_name")
+## [1] "close"
+## attr(,"x_names")
+## [1] "open"   "high"   "low"    "volume"
+## attr(,"variables")
+## [1] "close"  "open"   "high"   "low"    "volume"
+## attr(,"steps_ahead")
+## [1] 5
+## attr(,"prediction_x")
+## attr(,"prediction_x")$open
+## [1] 64.85309 64.51955 62.61875 59.04196 59.15737
+##
+## attr(,"prediction_x")$high
+## [1] 65.15943 63.84009 59.38117 58.62451 58.07489
+##
+## attr(,"prediction_x")$low
+## [1] 60.69888 60.11022 59.56538 59.30127 58.86342
+##
+## attr(,"prediction_x")$volume
+## [1] 14965380 13270841 11399303  9747213  8921232
+##
+## attr(,"system")
+##      close     open     high      low   volume
+## 1 58.30467 64.85309 65.15943 60.69888 14965380
+## 2 55.48064 64.51955 63.84009 60.11022 13270841
+## 3 54.84539 62.61875 59.38117 59.56538 11399303
+## 4 52.78414 59.04196 58.62451 59.30127  9747213
+## 5 51.65137 59.15737 58.07489 58.86342  8921232
+## attr(,"class")
+## [1] "ts_mv_prediction" "numeric"
 ```
 
 
@@ -161,27 +190,23 @@ attr(pred_5, "system")
 ```
 
 ```
-## Error:
-## ! objeto 'pred_5' não encontrado
+##      close     open     high      low   volume
+## 1 58.30467 64.85309 65.15943 60.69888 14965380
+## 2 55.48064 64.51955 63.84009 60.11022 13270841
+## 3 54.84539 62.61875 59.38117 59.56538 11399303
+## 4 52.78414 59.04196 58.62451 59.30127  9747213
+## 5 51.65137 59.15737 58.07489 58.86342  8921232
 ```
 
 
 ``` r
 ev_test <- evaluate(model, output, pred_5)
-```
-
-```
-## Error:
-## ! objeto 'pred_5' não encontrado
-```
-
-``` r
 ev_test$metrics
 ```
 
 ```
-## Error:
-## ! objeto 'ev_test' não encontrado
+##        mse     smape        R2
+## 1 1088.678 0.4640765 -514.4092
 ```
 
 
@@ -189,10 +214,7 @@ ev_test$metrics
 plot_ts_pred_mv(samp$train, samp$test, pred_5, variable = "close")
 ```
 
-```
-## Error:
-## ! objeto 'pred_5' não encontrado
-```
+![plot of chunk unnamed-chunk-9](fig/16-stock-close-torch-ts-mlp-regression/unnamed-chunk-9-1.png)
 
 What this example shows
 - `torch_ts_mlp()` can be reused directly as the target learner inside `ts_regsw_mv()`.

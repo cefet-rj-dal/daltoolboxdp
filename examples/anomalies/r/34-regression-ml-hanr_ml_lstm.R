@@ -20,7 +20,7 @@ har_plot(harbinger(), dataset$serie)
 
 # Define LSTM-based regressor (hanr_ml + ts_lstm)
 # - input_size: window length; epochs: training iterations
-model <- hanr_ml(ts_lstm(ts_norm_gminmax(), input_size = 4, epochs = 100))
+model <- hanr_ml(ts_lstm(ts_norm_gminmax(), input_size = 4L, epochs = 100))
 
 # Fit the model
 set_example_seed()

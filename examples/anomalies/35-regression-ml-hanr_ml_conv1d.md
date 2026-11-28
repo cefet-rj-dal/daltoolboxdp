@@ -107,7 +107,7 @@ The choices below turn the central modeling idea into concrete parameters. They 
 ``` r
 # Define Conv1D-based regressor (hanr_ml + ts_conv1d)
 # - input_size: window length; epochs: training iterations
-model <- hanr_ml(ts_conv1d(ts_norm_gminmax(), input_size = 4, epochs = 100))
+model <- hanr_ml(ts_conv1d(ts_norm_gminmax(), input_size = 4L, epochs = 100))
 ```
 
 

@@ -41,8 +41,43 @@ source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/exa
 ``` r
 # Load required packages
 library(daltoolbox)
-library(harbinger) 
+```
+
+```
+##
+## Anexando pacote: 'daltoolbox'
+```
+
+```
+## O seguinte objeto é mascarado por 'package:base':
+##
+##     transform
+```
+
+``` r
+library(harbinger)
+```
+
+```
+## Warning: pacote 'harbinger' foi compilado no R versão 4.5.3
+```
+
+``` r
 library(tspredit)
+```
+
+```
+##
+## Anexando pacote: 'tspredit'
+```
+
+```
+## O seguinte objeto é mascarado por 'package:harbinger':
+##
+##     loadfulldata
+```
+
+``` r
 library(daltoolboxdp)
 ```
 
@@ -107,7 +142,7 @@ The choices below turn the central modeling idea into concrete parameters. They 
 ``` r
 # Define LSTM-based regressor (hanr_ml + ts_lstm)
 # - input_size: window length; epochs: training iterations
-model <- hanr_ml(ts_lstm(ts_norm_gminmax(), input_size = 4, epochs = 100))
+model <- hanr_ml(ts_lstm(ts_norm_gminmax(), input_size = 4L, epochs = 100))
 ```
 
 
@@ -166,9 +201,9 @@ The evaluation asks whether the anomaly flags produced by `hanr_ml + ts_lstm` ma
 ```
 
 ```
-##           event      
+##           event
 ## detection TRUE  FALSE
-## TRUE      1     0    
+## TRUE      1     0
 ## FALSE     0     100
 ```
 
@@ -196,6 +231,17 @@ This visual check puts the model output back on top of the original signal. What
 ``` r
 # Plot residual scores and threshold
   har_plot(model, attr(detection, "res"), detection, dataset$event, yline = attr(detection, "threshold"))
+```
+
+```
+## Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+## ℹ Please use `linewidth` instead.
+## ℹ The deprecated feature was likely used in the harbinger package.
+##   Please report the issue at
+##   <https://github.com/cefet-rj-dal/harbinger/issues>.
+## This warning is displayed once per session.
+## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+## generated.
 ```
 
 ![plot of chunk unnamed-chunk-12](fig/34-regression-ml-hanr_ml_lstm/unnamed-chunk-12-1.png)

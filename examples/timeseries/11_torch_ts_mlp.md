@@ -26,6 +26,10 @@ library(tspredit)
 library(ggplot2)
 ```
 
+```
+## Warning: pacote 'ggplot2' foi compilado no R versão 4.5.3
+```
+
 We load the example series that will be used throughout the demonstration.
 
 
@@ -38,10 +42,14 @@ ts_head(ts, 3)
 ```
 
 ```
-##             t9        t8        t7        t6        t5        t4        t3        t2        t1        t0
-## [1,] 0.0000000 0.2474040 0.4794255 0.6816388 0.8414710 0.9489846 0.9974950 0.9839859 0.9092974 0.7780732
-## [2,] 0.2474040 0.4794255 0.6816388 0.8414710 0.9489846 0.9974950 0.9839859 0.9092974 0.7780732 0.5984721
-## [3,] 0.4794255 0.6816388 0.8414710 0.9489846 0.9974950 0.9839859 0.9092974 0.7780732 0.5984721 0.3816610
+##             t9        t8        t7        t6        t5        t4        t3
+## [1,] 0.0000000 0.2474040 0.4794255 0.6816388 0.8414710 0.9489846 0.9974950
+## [2,] 0.2474040 0.4794255 0.6816388 0.8414710 0.9489846 0.9974950 0.9839859
+## [3,] 0.4794255 0.6816388 0.8414710 0.9489846 0.9974950 0.9839859 0.9092974
+##             t2        t1        t0
+## [1,] 0.9839859 0.9092974 0.7780732
+## [2,] 0.9092974 0.7780732 0.5984721
+## [3,] 0.7780732 0.5984721 0.3816610
 ```
 
 Before moving on, we visualize the series so the effect of the next transformation can be compared against the original signal.
@@ -77,7 +85,7 @@ We now train the MLP forecaster on the prepared training data.
 
 model <- torch_ts_mlp(
   ts_norm_gminmax(),
-  input_size = 4,
+  input_size = 4L,
   hidden_sizes = c(64L, 32L, 16L),
   epochs = 1000L,
   batch_size = 16L
@@ -112,7 +120,7 @@ ev_adjust$mse
 ```
 
 ```
-## [1] 1.39582e-06
+## [1] 0.02928757
 ```
 
 We now forecast the test set and compare the predicted values with the observed ones.
@@ -133,7 +141,7 @@ print(sprintf("%.2f, %.2f", output, prediction))
 ```
 
 ```
-## [1] "0.41, 0.41"   "0.17, 0.18"   "-0.08, -0.07" "-0.32, -0.32" "-0.54, -0.54"
+## [1] "0.41, 0.39"   "0.17, 0.17"   "-0.08, -0.16" "-0.32, -0.37" "-0.54, -0.47"
 ```
 
 This chunk evaluates the custom component on the held-out test segment.
@@ -147,8 +155,8 @@ print(head(ev_test$metrics))
 ```
 
 ```
-##            mse      smape        R2
-## 1 3.767571e-06 0.00759567 0.9999675
+##           mse     smape        R2
+## 1 0.003269918 0.2199378 0.9717576
 ```
 
 ``` r
@@ -156,7 +164,7 @@ print(sprintf("smape: %.2f", 100 * ev_test$metrics$smape))
 ```
 
 ```
-## [1] "smape: 0.76"
+## [1] "smape: 21.99"
 ```
 
 This final plot summarizes the result of the transformation so the effect can be interpreted visually.

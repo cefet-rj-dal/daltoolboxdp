@@ -109,7 +109,7 @@ retraining behavior, and the bilateral CUSUM thresholds.
 ``` r
 # Configure Waypoint with a feed-forward autoencoder
 model <- hcp_waypoint(
-  input_size = 12,
+  input_size = 12L,
   encode_size = 4,
   warmup = 60,
   retrain_size = 30,
@@ -152,11 +152,11 @@ print(detection |> dplyr::filter(event == TRUE))
 
 ```
 ##   idx event        type
-## 1 116  TRUE changepoint
-## 2 188  TRUE changepoint
+## 1 117  TRUE changepoint
+## 2 201  TRUE changepoint
 ## 3 303  TRUE changepoint
 ## 4 356  TRUE changepoint
-## 5 413  TRUE changepoint
+## 5 412  TRUE changepoint
 ```
 
 ### Evaluate What Was Found
@@ -201,15 +201,18 @@ har_plot(model, attr(detection, "res"), detection, dataset$event, yline = attr(d
 ```
 
 ```
-## Warning: Removed 60 rows containing missing values or values outside the scale range (`geom_point()`).
+## Warning: Removed 60 rows containing missing values or values outside the scale range
+## (`geom_point()`).
 ```
 
 ```
-## Warning: Removed 60 rows containing missing values or values outside the scale range (`geom_line()`).
+## Warning: Removed 60 rows containing missing values or values outside the scale range
+## (`geom_line()`).
 ```
 
 ```
-## Warning: Removed 5 rows containing missing values or values outside the scale range (`geom_segment()`).
+## Warning: Removed 5 rows containing missing values or values outside the scale range
+## (`geom_segment()`).
 ```
 
 ![plot of chunk unnamed-chunk-12](fig/11-waypoint-hcp_waypoint_ed/unnamed-chunk-12-1.png)

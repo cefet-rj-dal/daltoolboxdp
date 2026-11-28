@@ -35,7 +35,7 @@ model <- ts_regsw_mv(
   model_y = ts_mv_spec(
     torch_ts_mlp(
       ts_norm_gminmax(),
-      input_size = 4,
+      input_size = 4L,
       hidden_sizes = c(8L, 4L),
       epochs = 10L,
       batch_size = 16L
@@ -46,7 +46,7 @@ model <- ts_regsw_mv(
     open = ts_mv_spec(
       torch_ts_mlp(
         ts_norm_gminmax(),
-        input_size = 3,
+        input_size = 3L,
         hidden_sizes = c(8L, 4L),
         epochs = 10L,
         batch_size = 16L
@@ -56,7 +56,7 @@ model <- ts_regsw_mv(
     high = ts_mv_spec(
       torch_ts_mlp(
         ts_norm_gminmax(),
-        input_size = 3,
+        input_size = 3L,
         hidden_sizes = c(8L, 4L),
         epochs = 10L,
         batch_size = 16L
@@ -66,7 +66,7 @@ model <- ts_regsw_mv(
     low = ts_mv_spec(
       torch_ts_mlp(
         ts_norm_gminmax(),
-        input_size = 3,
+        input_size = 3L,
         hidden_sizes = c(8L, 4L),
         epochs = 10L,
         batch_size = 16L
@@ -76,7 +76,7 @@ model <- ts_regsw_mv(
     volume = ts_mv_spec(
       torch_ts_mlp(
         ts_norm_gminmax(),
-        input_size = 3,
+        input_size = 3L,
         hidden_sizes = c(8L, 4L),
         epochs = 10L,
         batch_size = 16L
@@ -101,4 +101,3 @@ ev_test <- evaluate(model, output, pred_5)
 ev_test$metrics
 
 plot_ts_pred_mv(samp$train, samp$test, pred_5, variable = "close")
-
