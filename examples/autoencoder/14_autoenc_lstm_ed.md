@@ -48,7 +48,7 @@ ts_head(ts)
 ``` r
 # Normalization (min-max by group)
 preproc <- ts_norm_gminmax()
-set_example_seed()
+set_example_seed(42L)
 preproc <- fit(preproc, ts)
 ts <- transform(preproc, ts)
 
@@ -76,16 +76,16 @@ test  <- as.data.frame(samp$test)
 
 ``` r
 # Creating the LSTM autoencoder (encode-decode): 5 -> 3 -> 5 dimensions
-# - this example intentionally increases the number of epochs above the library default
 auto <- autoenc_lstm_ed(
   5, 3,
   sequence_length = 5L,
-  lstm_hidden_size = 16L,
-  epochs = 200L
+  lstm_hidden_size = 8L,
+  epochs = 15L,
+  batch_size = 8L
 )
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -97,6 +97,7 @@ Constructor configuration
 
 Architecture variations
 - The encode-decode LSTM variant uses the same recurrent controls as `autoenc_lstm_e`, but reconstruction quality becomes especially sensitive to `sequence_length`.
+- The explicit architecture, batch size, epochs, and seed match the companion Python example.
 
 
 ``` r
@@ -138,45 +139,34 @@ print(head(result))
 ```
 
 ```
-##           [,1]      [,2]      [,3]      [,4]      [,5]
-## [1,] 0.8020369 0.8732355 0.8866003 0.8934108 0.8966115
-## [2,] 0.8457412 0.9154114 0.9294263 0.9367943 0.9402944
-## [3,] 0.8684114 0.9372982 0.9516782 0.9593308 0.9629780
-## [4,] 0.8730984 0.9418222 0.9562809 0.9639927 0.9676696
-## [5,] 0.8602504 0.9294081 0.9436603 0.9512156 0.9548118
-## [6,] 0.8273532 0.8976525 0.9113972 0.9185417 0.9219207
+##              [,1]       [,2]      [,3]      [,4]      [,5]
+## [1,] -0.002474219 0.07686763 0.1264018 0.1570342 0.1762022
+## [2,] -0.002405956 0.07698250 0.1265369 0.1571752 0.1763438
+## [3,] -0.002421737 0.07695548 0.1265044 0.1571402 0.1763077
+## [4,] -0.002520658 0.07678811 0.1263058 0.1569309 0.1760958
+## [5,] -0.002698891 0.07648663 0.1259483 0.1565539 0.1757143
+## [6,] -0.002949305 0.07606292 0.1254447 0.1560220 0.1751748
 ```
 
 
 ``` r
-# Reconstruction metrics per column: R2 and MAPE
+# Reconstruction metrics per column: MSE and R2
 result <- as.data.frame(result)
 names(result) <- names(test)
-r2 <- c()
-mape <- c()
-for (col in names(test)){
-  r2_col <- cor(test[col], result[col])^2
-  r2 <- append(r2, r2_col)
-  mape_col <- mean((abs((result[col] - test[col]))/test[col])[[col]])
-  mape <- append(mape, mape_col)
-  print(paste(col, 'R2 test:', r2_col, 'MAPE:', mape_col))
-}
+metrics <- data.frame(
+  mse = vapply(names(test), function(col) mean((test[[col]] - result[[col]])^2), numeric(1)),
+  R2 = vapply(names(test), function(col) cor(test[[col]], result[[col]])^2, numeric(1))
+)
+print(metrics)
 ```
 
 ```
-## [1] "t4 R2 test: 0.405757440553139 MAPE: 0.179024423267749"
-## [1] "t3 R2 test: 0.930811756892304 MAPE: 0.0718385680693624"
-## [1] "t2 R2 test: 0.975238746657783 MAPE: 0.0473822719008916"
-## [1] "t1 R2 test: 0.899126731940698 MAPE: 0.174430298840541"
-## [1] "t0 R2 test: 0.814744931528733 MAPE: 0.393381932389785"
-```
-
-``` r
-print(paste('Means R2 test:', mean(r2), 'MAPE:', mean(mape)))
-```
-
-```
-## [1] "Means R2 test: 0.805135921514531 MAPE: 0.173211498893666"
+##          mse        R2
+## t4 0.7929922 0.1473325
+## t3 0.6433166 0.7338480
+## t2 0.5291859 0.9636985
+## t1 0.4329161 0.9995689
+## t0 0.3465184 0.9812822
 ```
 
 ### Method

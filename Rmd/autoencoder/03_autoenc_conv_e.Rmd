@@ -47,7 +47,7 @@ ts_head(ts)
 ```{r}
 # Normalization (min-max by group)
 preproc <- ts_norm_gminmax()
-set_example_seed()
+set_example_seed(42L)
 preproc <- fit(preproc, ts)
 ts <- transform(preproc, ts)
 
@@ -63,8 +63,15 @@ test <- as.data.frame(samp$test)
 
 ```{r}
 # Training autoencoder (reduce 5 -> 3)
-auto <- autoenc_conv_e(5, 3, epochs = 200L)
-set_example_seed()
+auto <- autoenc_conv_e(
+  5, 3,
+  hidden_channels = 8L,
+  bottleneck_channels = 12L,
+  kernel_size = 3L,
+  epochs = 15L,
+  batch_size = 8L
+)
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -73,7 +80,7 @@ Constructor configuration
 - Static early stopping: keep `validation_strategy = "static"` and choose `stopping_rule = "patience"`, `"sma"`, `"ema"`, or `"h"`.
 - Dynamic early stopping: switch `validation_strategy = "dynamic"` and reuse the same stopping rules.
 - The loss plot below always shows `train_loss`; it adds `val_loss` when validation is active.
-- This example intentionally raises `epochs` to `200L`, because the convolutional autoencoder was still improving noticeably at the 100-epoch default.
+- The explicit architecture, batch size, epochs, and seed match the companion Python example.
 
 ```{r}
 fit_loss <- data.frame(x = seq_along(auto$train_loss), train_loss = auto$train_loss)

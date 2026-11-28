@@ -11,7 +11,7 @@ Prerequisites
 Quick notes
 - Reconstruction: compare input and output to verify local patterns are preserved.
 - Internal shape: each row is reshaped to `(n, 1, input_size)`, so the convolution runs across time with a single channel by default.
-- Metrics: R2 and MAPE per column help measure quality across window steps.
+- Metrics: MSE and R2 per column measure reconstruction quality across window steps.
 
 
 ``` r
@@ -61,7 +61,7 @@ ts_head(ts)
 ``` r
 # Normalization (min-max by group)
 preproc <- ts_norm_gminmax()
-set_example_seed()
+set_example_seed(42L)
 preproc <- fit(preproc, ts)
 ts <- transform(preproc, ts)
 
@@ -89,8 +89,15 @@ test <- as.data.frame(samp$test)
 
 ``` r
 # Training autoencoder (reduce 5 -> 3)
-auto <- autoenc_conv_ed(5, 3, epochs = 200L)
-set_example_seed()
+auto <- autoenc_conv_ed(
+  5, 3,
+  hidden_channels = 8L,
+  bottleneck_channels = 12L,
+  kernel_size = 3L,
+  epochs = 15L,
+  batch_size = 8L
+)
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -99,7 +106,7 @@ Constructor configuration
 - Static early stopping: keep `validation_strategy = "static"` and choose `stopping_rule = "patience"`, `"sma"`, `"ema"`, or `"h"`.
 - Dynamic early stopping: switch `validation_strategy = "dynamic"` and reuse the same stopping rules.
 - The loss plot below always shows `train_loss`; it adds `val_loss` when validation is active.
-- This example intentionally raises `epochs` to `200L`, because the convolutional autoencoder was still improving noticeably at the 100-epoch default.
+- The explicit architecture, batch size, epochs, and seed match the companion Python example.
 
 
 ``` r
@@ -139,49 +146,33 @@ print(head(result))
 
 ```
 ##           [,1]      [,2]      [,3]      [,4]      [,5]
-## [1,] 0.7675393 0.8442311 0.9049753 0.9399502 0.9586520
-## [2,] 0.8733207 0.9051117 0.9348595 0.9527295 0.9586366
-## [3,] 0.9271804 0.9349725 0.9471807 0.9526994 0.9472846
-## [4,] 0.9504798 0.9464869 0.9461447 0.9397725 0.9174905
-## [5,] 0.9586455 0.9462921 0.9321071 0.9049073 0.8490803
-## [6,] 0.9551764 0.9334952 0.8995199 0.8336232 0.7286905
+## [1,] 0.5648953 0.6195406 0.5569896 0.5708084 0.5857902
+## [2,] 0.5653833 0.6253046 0.5603314 0.5718804 0.5885860
+## [3,] 0.5667254 0.6280961 0.5606771 0.5718799 0.5903507
+## [4,] 0.5671585 0.6284953 0.5606120 0.5718966 0.5909244
+## [5,] 0.5665176 0.6265512 0.5605065 0.5721169 0.5903020
+## [6,] 0.5654681 0.6223659 0.5591278 0.5718306 0.5886449
 ```
 
 
 ``` r
-# Reconstruction metrics per column: R2 and MAPE
+# Reconstruction metrics per column: MSE and R2
 result <- as.data.frame(result)
 names(result) <- names(test)
-r2 <- c()
-mape <- c()
-for (col in names(test)){
-  r2_col <- cor(test[col], result[col])^2
-  r2 <- append(r2, r2_col)
-  mape_col <- mean((abs((result[col] - test[col]))/test[col])[[col]])
-  mape <- append(mape, mape_col)
-  print(paste(col, 'R2 test:', r2_col, 'MAPE:', mape_col))
-}
+metrics <- data.frame(
+  mse = vapply(names(test), function(col) mean((test[[col]] - result[[col]])^2), numeric(1)),
+  R2 = vapply(names(test), function(col) cor(test[[col]], result[[col]])^2, numeric(1))
+)
+print(metrics)
 ```
 
 ```
-## [1] "t4 R2 test: 0.941725071850143 MAPE: 0.027747679607674"
-## [1] "t3 R2 test: 0.973282114271035 MAPE: 0.025243020948253"
-## [1] "t2 R2 test: 0.984835312575371 MAPE: 0.0262457335626681"
-## [1] "t1 R2 test: 0.98978831033974 MAPE: 0.030964676250159"
-## [1] "t0 R2 test: 0.991829795105284 MAPE: 0.0311974303491397"
-```
-
-``` r
-print(paste('Means R2 test:', mean(r2), 'MAPE:', mean(mape)))
-```
-
-```
-## [1] "Means R2 test: 0.976292120828315 MAPE: 0.0282797081435787"
-```
-
-
-``` r
-# Note: beware of divisions by values near zero when computing MAPE.
+##           mse        R2
+## t4 0.11111948 0.4680432
+## t3 0.07864519 0.9124718
+## t2 0.10514309 0.9678980
+## t1 0.09044142 0.7765033
+## t0 0.08030215 0.7208539
 ```
 
 References

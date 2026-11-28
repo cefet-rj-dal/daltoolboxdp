@@ -19,7 +19,7 @@ ts_head(ts)
 
 # Normalization (min-max by group)
 preproc <- ts_norm_gminmax()
-set_example_seed()
+set_example_seed(42L)
 preproc <- fit(preproc, ts)
 ts <- transform(preproc, ts)
 
@@ -31,17 +31,17 @@ train <- as.data.frame(samp$train)
 test  <- as.data.frame(samp$test)
 
 # Creating the LSTM autoencoder: reduce from 5 -> 3 dimensions (p -> k)
-# - this example intentionally increases the number of epochs above the library default
-# - use the full window as a sequence and a larger recurrent hidden state
+# - use the full window as a sequence and a separate recurrent hidden state
 auto <- autoenc_lstm_e(
   5, 3,
   sequence_length = 5L,
-  lstm_hidden_size = 16L,
-  epochs = 200L
+  lstm_hidden_size = 8L,
+  epochs = 15L,
+  batch_size = 8L
 )
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 
 # Learning curves

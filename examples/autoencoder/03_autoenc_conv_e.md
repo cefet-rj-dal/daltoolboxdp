@@ -31,9 +31,27 @@ source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/exa
 ``` r
 # Loading packages
 library(daltoolbox)
+```
+
+```
+##
+## Attaching package: 'daltoolbox'
+```
+
+```
+## The following object is masked from 'package:base':
+##
+##     transform
+```
+
+``` r
 library(tspredit)
 library(daltoolboxdp)
 library(ggplot2)
+```
+
+```
+## Warning: package 'ggplot2' was built under R version 4.5.3
 ```
 
 
@@ -61,7 +79,7 @@ ts_head(ts)
 ``` r
 # Normalization (min-max by group)
 preproc <- ts_norm_gminmax()
-set_example_seed()
+set_example_seed(42L)
 preproc <- fit(preproc, ts)
 ts <- transform(preproc, ts)
 
@@ -89,8 +107,15 @@ test <- as.data.frame(samp$test)
 
 ``` r
 # Training autoencoder (reduce 5 -> 3)
-auto <- autoenc_conv_e(5, 3, epochs = 200L)
-set_example_seed()
+auto <- autoenc_conv_e(
+  5, 3,
+  hidden_channels = 8L,
+  bottleneck_channels = 12L,
+  kernel_size = 3L,
+  epochs = 15L,
+  batch_size = 8L
+)
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -99,7 +124,7 @@ Constructor configuration
 - Static early stopping: keep `validation_strategy = "static"` and choose `stopping_rule = "patience"`, `"sma"`, `"ema"`, or `"h"`.
 - Dynamic early stopping: switch `validation_strategy = "dynamic"` and reuse the same stopping rules.
 - The loss plot below always shows `train_loss`; it adds `val_loss` when validation is active.
-- This example intentionally raises `epochs` to `200L`, because the convolutional autoencoder was still improving noticeably at the 100-epoch default.
+- The explicit architecture, batch size, epochs, and seed match the companion Python example.
 
 
 ``` r
@@ -144,12 +169,12 @@ print(head(result))
 
 ```
 ##           [,1]      [,2]      [,3]
-## [1,] -2.109773 -2.746512 -2.939006
-## [2,] -2.413306 -3.118038 -3.073845
-## [3,] -2.615445 -3.390947 -3.072492
-## [4,] -2.697662 -3.541925 -2.934079
-## [5,] -2.655684 -3.563801 -2.661686
-## [6,] -2.487556 -3.435991 -2.306067
+## [1,] 0.2574992 0.2267974 0.1391700
+## [2,] 0.2839214 0.2702022 0.1829659
+## [3,] 0.2946677 0.2982430 0.2069534
+## [4,] 0.2943429 0.3070593 0.2133981
+## [5,] 0.2831755 0.2965120 0.2025917
+## [6,] 0.2629234 0.2664581 0.1768436
 ```
 
 References

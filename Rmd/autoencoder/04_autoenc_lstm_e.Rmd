@@ -40,7 +40,7 @@ ts_head(ts)
 ```{r}
 # Normalization (min-max by group)
 preproc <- ts_norm_gminmax()
-set_example_seed()
+set_example_seed(42L)
 preproc <- fit(preproc, ts)
 ts <- transform(preproc, ts)
 
@@ -56,17 +56,17 @@ test  <- as.data.frame(samp$test)
 
 ```{r}
 # Creating the LSTM autoencoder: reduce from 5 -> 3 dimensions (p -> k)
-# - this example intentionally increases the number of epochs above the library default
-# - use the full window as a sequence and a larger recurrent hidden state
+# - use the full window as a sequence and a separate recurrent hidden state
 auto <- autoenc_lstm_e(
   5, 3,
   sequence_length = 5L,
-  lstm_hidden_size = 16L,
-  epochs = 200L
+  lstm_hidden_size = 8L,
+  epochs = 15L,
+  batch_size = 8L
 )
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -81,6 +81,7 @@ Architecture variations
 - `lstm_hidden_size` decouples recurrent capacity from the latent bottleneck `encoding_size`.
 - `num_layers` and `dropout` enable deeper recurrent autoencoders.
 - For this example, `sequence_length = 5L` makes each window a true 5-step sequence; this is also the default interpretation when `input_size = 5`.
+- The explicit architecture, batch size, epochs, and seed match the companion Python example.
 
 ```{r}
 # Learning curves

@@ -75,35 +75,44 @@ autoenc_conv_e <- function(input_size, encoding_size, batch_size = 1, epochs = 1
 }
 
 #'@exportS3Method fit autoenc_conv_e
-fit.autoenc_conv_e <- function(obj, data, return_loss=FALSE, ...) {
-  if (!exists("autoenc_conv_create"))
-    reticulate::source_python(system.file("python", "autoenc_conv.py", package = "daltoolboxdp"))
+fit.autoenc_conv_e <- function(obj, data, return_loss = FALSE, ...) {
+  dp <- .pydaltoolboxdp_module()
+  if (is.null(obj$model)) {
+    obj$model <- dp$AutoencConvE(
+      input_size = as.integer(obj$input_size),
+      encoding_size = as.integer(obj$encoding_size),
+      hidden_channels = as.integer(obj$hidden_channels),
+      bottleneck_channels = as.integer(obj$bottleneck_channels),
+      kernel_size = as.integer(obj$kernel_size),
+      batch_size = as.integer(obj$batch_size),
+      epochs = as.integer(obj$epochs),
+      learning_rate = obj$learning_rate,
+      validation_strategy = obj$validation_strategy,
+      stopping_rule = obj$stopping_rule,
+      negative_slope = obj$negative_slope,
+      val_ratio = obj$val_ratio,
+      patience = as.integer(obj$patience),
+      min_delta = obj$min_delta,
+      sma_window = as.integer(obj$sma_window),
+      ema_alpha = obj$ema_alpha,
+      test_window = as.integer(obj$test_window),
+      p_value = obj$p_value,
+      reshuffle_freq = as.integer(obj$reshuffle_freq)
+    )
+  }
 
-  if (is.null(obj$model))
-    obj$model <- autoenc_conv_create(input_size = obj$input_size, encoding_size = obj$encoding_size, hidden_channels = obj$hidden_channels, 
-                                    bottleneck_channels = obj$bottleneck_channels, kernel_size = obj$kernel_size, 
-                                    validation_strategy = obj$validation_strategy, stopping_rule = obj$stopping_rule, negative_slope = obj$negative_slope)
-
-  result <- autoenc_conv_fit(obj$model, data, batch_size = obj$batch_size, num_epochs = obj$epochs, learning_rate = obj$learning_rate,
-                             validation_strategy = obj$validation_strategy, stopping_rule = obj$stopping_rule, val_ratio = obj$val_ratio,
-                             patience = obj$patience, min_delta = obj$min_delta, sma_window = obj$sma_window, ema_alpha = obj$ema_alpha,
-                             test_window = obj$test_window, p_value = obj$p_value, reshuffle_freq = obj$reshuffle_freq)
-
-  obj$model <- result[[1]]
-  obj$train_loss <- result[[2]]
-  obj$val_loss <- result[[3]]
+  obj$model$fit(data)
+  obj$train_loss <- as.numeric(obj$model$train_loss_)
+  obj$val_loss <- as.numeric(obj$model$val_loss_)
 
   return(obj)
 }
 
 #'@exportS3Method transform autoenc_conv_e
 transform.autoenc_conv_e <- function(obj, data, ...) {
-  if (!exists("autoenc_conv_create"))
-    reticulate::source_python(system.file("python", "autoenc_conv.py", package = "daltoolboxdp"))
-
   result <- NULL
   if (!is.null(obj$model)) {
-    result <- autoenc_conv_encode(obj$model, data)
+    result <- obj$model$transform(data)
   }
 
   return(result)

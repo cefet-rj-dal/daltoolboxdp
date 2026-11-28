@@ -24,9 +24,27 @@ source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/exa
 ``` r
 # Loading required packages
 library(daltoolbox)
+```
+
+```
+##
+## Attaching package: 'daltoolbox'
+```
+
+```
+## The following object is masked from 'package:base':
+##
+##     transform
+```
+
+``` r
 library(tspredit)
 library(daltoolboxdp)
 library(ggplot2)
+```
+
+```
+## Warning: package 'ggplot2' was built under R version 4.5.3
 ```
 
 
@@ -54,7 +72,7 @@ ts_head(ts)
 ``` r
 # Normalization (min-max by group)
 preproc <- ts_norm_gminmax()
-set_example_seed()
+set_example_seed(42L)
 preproc <- fit(preproc, ts)
 ts <- transform(preproc, ts)
 
@@ -82,17 +100,17 @@ test  <- as.data.frame(samp$test)
 
 ``` r
 # Creating the LSTM autoencoder: reduce from 5 -> 3 dimensions (p -> k)
-# - this example intentionally increases the number of epochs above the library default
-# - use the full window as a sequence and a larger recurrent hidden state
+# - use the full window as a sequence and a separate recurrent hidden state
 auto <- autoenc_lstm_e(
   5, 3,
   sequence_length = 5L,
-  lstm_hidden_size = 16L,
-  epochs = 200L
+  lstm_hidden_size = 8L,
+  epochs = 15L,
+  batch_size = 8L
 )
 
 # Training the model
-set_example_seed()
+set_example_seed(42L)
 auto <- fit(auto, train)
 ```
 
@@ -107,6 +125,7 @@ Architecture variations
 - `lstm_hidden_size` decouples recurrent capacity from the latent bottleneck `encoding_size`.
 - `num_layers` and `dropout` enable deeper recurrent autoencoders.
 - For this example, `sequence_length = 5L` makes each window a true 5-step sequence; this is also the default interpretation when `input_size = 5`.
+- The explicit architecture, batch size, epochs, and seed match the companion Python example.
 
 
 ``` r
@@ -148,13 +167,13 @@ print(head(result))
 ```
 
 ```
-##          [,1]     [,2]       [,3]
-## [1,] 1.623646 1.132362 -0.5565819
-## [2,] 1.720915 1.196988 -0.5996022
-## [3,] 1.773435 1.231892 -0.6222906
-## [4,] 1.784624 1.239586 -0.6262597
-## [5,] 1.754847 1.220451 -0.6114599
-## [6,] 1.680419 1.172078 -0.5757307
+##           [,1]      [,2]      [,3]
+## [1,] 0.4868984 0.1050578 0.2199861
+## [2,] 0.4916154 0.1044613 0.2189383
+## [3,] 0.4919339 0.1051999 0.2183874
+## [4,] 0.4878403 0.1072531 0.2183827
+## [5,] 0.4794818 0.1104934 0.2190092
+## [6,] 0.4671912 0.1146844 0.2203585
 ```
 
 References

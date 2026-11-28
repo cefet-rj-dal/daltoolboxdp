@@ -7,19 +7,24 @@
 autoenc_conv_ed(
   input_size,
   encoding_size,
-  batch_size = 32,
+  batch_size = 1,
   epochs = 100L,
   num_epochs = NULL,
   learning_rate = 0.001,
+  hidden_channels = 16,
+  bottleneck_channels = 32,
+  kernel_size = 3,
   validation_strategy = c("static", "dynamic"),
   stopping_rule = c("none", "patience", "sma", "ema", "h"),
-  val_ratio = 0.3,
-  patience = 100L,
-  min_delta = 1e-04,
-  sma_window = 5L,
+  negative_slope = 0.01,
+  val_ratio = 0.33,
+  patience = 3L,
+  min_delta = 0,
+  sma_window = 30L,
   ema_alpha = 0.2,
   test_window = 30L,
-  p_value = 0.05
+  p_value = 0.05,
+  reshuffle_freq = 1
 )
 }
 \arguments{
@@ -27,7 +32,7 @@ autoenc_conv_ed(
 
 \item{encoding_size}{Integer. Size of the latent (bottleneck) representation.}
 
-\item{batch_size}{Integer. Mini-batch size used during training. Default is 32.}
+\item{batch_size}{Integer. Mini-batch size used during training. Default is 1.}
 
 \item{epochs}{Integer. Maximum number of training epochs. Default is 100.}
 
@@ -35,23 +40,33 @@ autoenc_conv_ed(
 
 \item{learning_rate}{Numeric. Optimizer learning rate. Default is 0.001.}
 
+\item{hidden_channels}{Integer. Number of channels in the first (encoder) and last (decoder) conv layers. Default is 16.}
+
+\item{bottleneck_channels}{Integer. Number of channels in the deepest conv layer. Default is 32.}
+
+\item{kernel_size}{Integer. Size of the 1D conv kernel (must be odd). Default is 3.}
+
 \item{validation_strategy}{Character. One of \code{static} or \code{dynamic}.}
 
 \item{stopping_rule}{Character. One of \code{none}, \code{patience}, \code{sma}, \code{ema}, or \code{h}.}
 
-\item{val_ratio}{Numeric. Validation fraction used when validation is enabled. Default is 0.3.}
+\item{negative_slope}{Numeric. Negative slope of the LeakyReLU activation. Default is 0.01.}
 
-\item{patience}{Integer. Early stopping patience. Default is 100.}
+\item{val_ratio}{Numeric. Validation fraction used when validation is enabled. Default is 0.33.}
 
-\item{min_delta}{Numeric. Minimum improvement to reset early stopping. Default is 1e-4.}
+\item{patience}{Integer. Early stopping patience. Default is 3.}
 
-\item{sma_window}{Integer. Window size used by \code{sma}. Default is 5.}
+\item{min_delta}{Numeric. Minimum improvement to reset early stopping. Default is 0.}
+
+\item{sma_window}{Integer. Window size used by \code{sma}. Default is 30.}
 
 \item{ema_alpha}{Numeric. Smoothing factor used by \code{ema}. Default is 0.2.}
 
 \item{test_window}{Integer. Window size used by \code{h}. Default is 30.}
 
 \item{p_value}{Numeric. Significance threshold used by \code{h}. Default is 0.05.}
+
+\item{reshuffle_freq}{Integer. Epoch interval for resampling dynamic validation splits. Default is 1.}
 }
 \value{
 A \code{autoenc_conv_ed} object.
