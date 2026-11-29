@@ -27,7 +27,6 @@ URL: https://cefet-rj-dal.github.io/daltoolboxdp/, https://github.com/cefet-rj-d
 BugReports: https://github.com/cefet-rj-dal/daltoolboxdp/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 8.0.0
 Depends: R (>= 4.1.0)
 Imports: 
   tspredit,
@@ -42,3 +41,4 @@ Config/reticulate:
       list(package = "pydaltoolboxdp", version = ">=0.6.1")
     )
   )  
+Config/roxygen2/version: 8.1.1

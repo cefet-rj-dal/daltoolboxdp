@@ -62,8 +62,12 @@ export(ts_conv1d)
 export(ts_lstm)
 import(daltoolbox)
 import(reticulate)
-importFrom(daltoolbox,autoenc_base_e)
-importFrom(daltoolbox,autoenc_base_ed)
-importFrom(tspredit,do_fit)
-importFrom(tspredit,do_predict)
-importFrom(tspredit,ts_regsw)
+importFrom(daltoolbox,
+  autoenc_base_e,
+  autoenc_base_ed
+)
+importFrom(tspredit,
+  do_fit,
+  do_predict,
+  ts_regsw
+)

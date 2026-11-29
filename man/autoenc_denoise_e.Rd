@@ -45,8 +45,6 @@ If \code{NULL}, the decoder mirrors \code{encoder_hidden_sizes} in reverse order
 \item{output_activation}{Character. Output activation of the decoder. One of
 \code{"none"}, \code{"relu"}, \code{"sigmoid"}, \code{"tanh"}, or \code{"softplus"}.}
 
-\item{negative_slope}{Numeric. Negative slope used when \code{activation = "leaky_relu"}.}
-
 \item{batch_size}{Integer. Mini-batch size used during training. Default is 1.}
 
 \item{epochs}{Integer. Maximum number of training epochs. Default is 100.}
@@ -60,6 +58,8 @@ If \code{NULL}, the decoder mirrors \code{encoder_hidden_sizes} in reverse order
 \item{validation_strategy}{Character. One of \code{static} or \code{dynamic}.}
 
 \item{stopping_rule}{Character. One of \code{none}, \code{patience}, \code{sma}, \code{ema}, or \code{h}.}
+
+\item{negative_slope}{Numeric. Negative slope used when \code{activation = "leaky_relu"}.}
 
 \item{val_ratio}{Numeric. Validation fraction used when validation is enabled. Default is 0.33.}
 

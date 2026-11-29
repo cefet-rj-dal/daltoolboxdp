@@ -43,8 +43,6 @@ If \code{NULL}, the decoder mirrors \code{encoder_hidden_sizes} in reverse order
 \item{activation}{Character. Hidden activation function. One of
 \code{"leaky_relu"}, \code{"relu"}, \code{"elu"}, \code{"gelu"}, or \code{"tanh"}.}
 
-\item{negative_slope}{Numeric. Negative slope used when \code{activation = "leaky_relu"}.}
-
 \item{output_activation}{Character. Output activation of the decoder. One of
 \code{"sigmoid"}, \code{"none"}, \code{"relu"}, \code{"tanh"}, or \code{"softplus"}.}
 
@@ -62,6 +60,8 @@ If \code{NULL}, the decoder mirrors \code{encoder_hidden_sizes} in reverse order
 \item{validation_strategy}{Character. One of \code{static} or \code{dynamic}.}
 
 \item{stopping_rule}{Character. One of \code{none}, \code{patience}, \code{sma}, \code{ema}, or \code{h}.}
+
+\item{negative_slope}{Numeric. Negative slope used when \code{activation = "leaky_relu"}.}
 
 \item{val_ratio}{Numeric. Validation fraction used when validation is enabled. Default is 0.33.}
 
