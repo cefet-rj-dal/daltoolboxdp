@@ -12,7 +12,7 @@ Use this section when you want to see:
 New forecasting flexibility
 - `torch_ts_mlp` now exposes hidden activation, output activation, normalization (`"none"`, `"batch"`, `"layer"`), and initialization strategy.
 - `ts_lstm` and `ts_gru` support configurable `hidden_size`, `sequence_length`, recurrent depth, dropout, bidirectionality, and an optional dense head.
-- `ts_conv1d` now supports explicit channel/sequence reshaping, multiple convolutional blocks, optional pooling, and a configurable dense head.
+- `ts_conv1d` and `ts_tcn` support explicit channel/sequence reshaping, multi-layer convolutional/residual blocks, and configurable dense heads.
 
 Representation / preprocessing
 - [01_ts_encode.md](01_ts_encode.md) — Encodes windows (p->k) into compact latent vectors for downstream use.
@@ -23,6 +23,7 @@ Prediction
 - [12_ts_conv1d.md](12_ts_conv1d.md) — One-step-ahead forecasting with a PyTorch Conv1D model.
 - [13_ts_lstm.md](13_ts_lstm.md) — One-step-ahead forecasting with a PyTorch LSTM under the standard training flow.
 - [14_ts_gru.md](14_ts_gru.md) — One-step-ahead forecasting with a PyTorch GRU under the standard training flow.
+- [15_ts_tcn.md](15_ts_tcn.md) — One-step-ahead forecasting with a causal dilated PyTorch TCN.
 
 LSTM training regimes
 - [21_ts_lstm_static_patience.md](21_ts_lstm_static_patience.md) — LSTM forecasting with static validation and patience-based early stopping.

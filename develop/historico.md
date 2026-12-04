@@ -144,3 +144,17 @@
 - Corrigido também o `@param incremental` faltante em `R/autoenc_conv_ed.R` e regenerado
   `man/autoenc_conv_ed.Rd`; `R CMD check --no-manual` concluiu com status OK (0 warnings).
   Alterações integradas em `origin/main` com autorização explícita.
+
+## TCN (`ts_tcn`) — 1.5.707 (2026-12-04)
+
+- Adicionado o adaptador S3 fino `ts_tcn()` (`do_fit.ts_tcn`, `do_predict.ts_tcn`) em
+  `R/ts_tcn.R`, delegando via `reticulate` para `pydaltoolboxdp::TsTcn` com convoluções
+  causais dilatadas, blocos residuais e `incremental = TRUE` (padrão).
+- Atualizado `DESCRIPTION` (`Version: 1.5.707`, `pydaltoolboxdp >= 1.2.707`) e regenerados
+  `NAMESPACE` e `man/ts_tcn.Rd` via `roxygen2::roxygenise()`.
+- Atualizado o gate `develop/parity/timeseries_reticulate.R` (paridade exata a `1e-7`) e
+  `tests/testthat/test-incremental.R` (24/24 PASS).
+- Criados e renderizados os exemplos pareados `notebooks/timeseries/15_ts_tcn.Rmd` e
+  `notebooks/multivariate/20-stock-close-tcn-regression.Rmd` (além dos `README.Rmd` / `README.md`).
+- `R CMD check --no-manual` concluiu com status OK (0 warnings). Alterações integradas em
+  `origin/main` com autorização explícita.

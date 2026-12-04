@@ -145,3 +145,30 @@ test_that("ts_gru supports incremental = TRUE and FALSE", {
   gru_reset <- daltoolbox::fit(gru_reset, x = io$input, y = io$output)
   expect_false(identical(rid1, reticulate::py_id(gru_reset$model$network)))
 })
+
+test_that("ts_tcn supports incremental = TRUE and FALSE", {
+  skip_if_not(reticulate::py_module_available("pydaltoolboxdp"))
+
+  y <- sin(seq(0, 4 * pi, length.out = 30))
+  ts_mat <- tspredit::ts_data(y, 5)
+  io <- tspredit::ts_projection(ts_mat)
+
+  tcn_inc <- ts_tcn(
+    tspredit::ts_norm_gminmax(), input_size = 4L, num_channels = c(4L, 4L),
+    kernel_size = 2L, epochs = 2L, batch_size = 8L
+  )
+  expect_true(isTRUE(tcn_inc$incremental))
+  tcn_inc <- daltoolbox::fit(tcn_inc, x = io$input, y = io$output)
+  id1 <- reticulate::py_id(tcn_inc$model$network)
+  tcn_inc <- daltoolbox::fit(tcn_inc, x = io$input, y = io$output)
+  expect_identical(id1, reticulate::py_id(tcn_inc$model$network))
+
+  tcn_reset <- ts_tcn(
+    tspredit::ts_norm_gminmax(), input_size = 4L, num_channels = c(4L, 4L),
+    kernel_size = 2L, epochs = 2L, batch_size = 8L, incremental = FALSE
+  )
+  tcn_reset <- daltoolbox::fit(tcn_reset, x = io$input, y = io$output)
+  rid1 <- reticulate::py_id(tcn_reset$model$network)
+  tcn_reset <- daltoolbox::fit(tcn_reset, x = io$input, y = io$output)
+  expect_false(identical(rid1, reticulate::py_id(tcn_reset$model$network)))
+})

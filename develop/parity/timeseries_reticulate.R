@@ -64,5 +64,12 @@ check_model(
            epochs = 3L, lr = 0.01, batch_size = 2L),
   229L
 )
+check_model(
+  ts_tcn(tspredit::ts_norm_none(), input_size = 4L, num_channels = c(4L, 4L), kernel_size = 2L,
+         epochs = 3L, lr = 0.01, batch_size = 2L),
+  dp$TsTcn(input_size = 4L, num_channels = c(4L, 4L), kernel_size = 2L,
+           epochs = 3L, lr = 0.01, batch_size = 2L),
+  233L
+)
 
 message("time-series reticulate parity: exact (tolerance=1e-7)")
