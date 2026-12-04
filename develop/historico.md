@@ -158,3 +158,17 @@
   `notebooks/multivariate/20-stock-close-tcn-regression.Rmd` (além dos `README.Rmd` / `README.md`).
 - `R CMD check --no-manual` concluiu com status OK (0 warnings). Alterações integradas em
   `origin/main` com autorização explícita.
+
+## N-BEATS (`ts_nbeats`) — 1.6.707 (2026-12-04)
+
+- Adicionado o adaptador S3 fino `ts_nbeats()` (`do_fit.ts_nbeats`, `do_predict.ts_nbeats`) em
+  `R/ts_nbeats.R`, delegando via `reticulate` para `pydaltoolboxdp::TsNbeats` com pilhas
+  genéricas e interpretáveis (`trend`/`seasonality`), `share_weights` e `incremental = TRUE`.
+- Atualizado `DESCRIPTION` (`Version: 1.6.707`, `pydaltoolboxdp >= 1.3.707`) e regenerados
+  `NAMESPACE` e `man/ts_nbeats.Rd` via `roxygen2::roxygenise()`.
+- Atualizado o gate `develop/parity/timeseries_reticulate.R` (paridade exata a `1e-7`) e
+  `tests/testthat/test-incremental.R` (27/27 PASS).
+- Criados e renderizados os exemplos pareados `notebooks/timeseries/16_ts_nbeats.Rmd` e
+  `notebooks/multivariate/21-stock-close-nbeats-regression.Rmd` (além dos `README.Rmd` / `README.md`).
+- `R CMD check --no-manual` concluiu com status OK (0 warnings). Alterações integradas em
+  `origin/main` com autorização explícita.

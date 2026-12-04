@@ -71,5 +71,14 @@ check_model(
            epochs = 3L, lr = 0.01, batch_size = 2L),
   233L
 )
+check_model(
+  ts_nbeats(tspredit::ts_norm_none(), input_size = 4L, stack_types = c("trend", "seasonality"),
+            num_blocks = 2L, num_layers = 2L, hidden_size = 8L,
+            epochs = 3L, lr = 0.01, batch_size = 2L),
+  dp$TsNbeats(input_size = 4L, stack_types = list("trend", "seasonality"),
+              num_blocks = 2L, num_layers = 2L, hidden_size = 8L,
+              epochs = 3L, lr = 0.01, batch_size = 2L),
+  239L
+)
 
 message("time-series reticulate parity: exact (tolerance=1e-7)")

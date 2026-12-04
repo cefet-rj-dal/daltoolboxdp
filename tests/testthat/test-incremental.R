@@ -172,3 +172,31 @@ test_that("ts_tcn supports incremental = TRUE and FALSE", {
   tcn_reset <- daltoolbox::fit(tcn_reset, x = io$input, y = io$output)
   expect_false(identical(rid1, reticulate::py_id(tcn_reset$model$network)))
 })
+
+test_that("ts_nbeats supports incremental = TRUE and FALSE", {
+  skip_if_not(reticulate::py_module_available("pydaltoolboxdp"))
+
+  y <- sin(seq(0, 4 * pi, length.out = 30))
+  ts_mat <- tspredit::ts_data(y, 5)
+  io <- tspredit::ts_projection(ts_mat)
+
+  nb_inc <- ts_nbeats(
+    tspredit::ts_norm_gminmax(), input_size = 4L, stack_types = c("trend", "seasonality"),
+    num_blocks = 2L, num_layers = 2L, hidden_size = 8L, epochs = 2L, batch_size = 8L
+  )
+  expect_true(isTRUE(nb_inc$incremental))
+  nb_inc <- daltoolbox::fit(nb_inc, x = io$input, y = io$output)
+  id1 <- reticulate::py_id(nb_inc$model$network)
+  nb_inc <- daltoolbox::fit(nb_inc, x = io$input, y = io$output)
+  expect_identical(id1, reticulate::py_id(nb_inc$model$network))
+
+  nb_reset <- ts_nbeats(
+    tspredit::ts_norm_gminmax(), input_size = 4L, stack_types = c("trend", "seasonality"),
+    num_blocks = 2L, num_layers = 2L, hidden_size = 8L, epochs = 2L, batch_size = 8L,
+    incremental = FALSE
+  )
+  nb_reset <- daltoolbox::fit(nb_reset, x = io$input, y = io$output)
+  rid1 <- reticulate::py_id(nb_reset$model$network)
+  nb_reset <- daltoolbox::fit(nb_reset, x = io$input, y = io$output)
+  expect_false(identical(rid1, reticulate::py_id(nb_reset$model$network)))
+})

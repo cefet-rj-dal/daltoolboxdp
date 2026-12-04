@@ -24,6 +24,7 @@ Prediction
 - [13_ts_lstm.md](13_ts_lstm.md) — One-step-ahead forecasting with a PyTorch LSTM under the standard training flow.
 - [14_ts_gru.md](14_ts_gru.md) — One-step-ahead forecasting with a PyTorch GRU under the standard training flow.
 - [15_ts_tcn.md](15_ts_tcn.md) — One-step-ahead forecasting with a causal dilated PyTorch TCN.
+- [16_ts_nbeats.md](16_ts_nbeats.md) — One-step-ahead forecasting with an interpretable PyTorch N-BEATS model.
 
 LSTM training regimes
 - [21_ts_lstm_static_patience.md](21_ts_lstm_static_patience.md) — LSTM forecasting with static validation and patience-based early stopping.
