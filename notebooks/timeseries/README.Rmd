@@ -26,3 +26,4 @@ Prediction
 LSTM training regimes
 - [21_ts_lstm_static_patience.md](21_ts_lstm_static_patience.md) — LSTM forecasting with static validation and patience-based early stopping.
 - [22_ts_lstm_dynamic_patience.md](22_ts_lstm_dynamic_patience.md) — LSTM forecasting with dynamic validation and patience-based early stopping.
+- [23_ts_lstm_incremental.md](23_ts_lstm_incremental.md) — LSTM forecasting with incremental learning (`incremental = TRUE` vs `FALSE`).

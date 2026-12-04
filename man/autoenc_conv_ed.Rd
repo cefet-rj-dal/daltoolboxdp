@@ -24,7 +24,8 @@ autoenc_conv_ed(
   ema_alpha = 0.2,
   test_window = 30L,
   p_value = 0.05,
-  reshuffle_freq = 1
+  reshuffle_freq = 1,
+  incremental = TRUE
 )
 }
 \arguments{

@@ -112,3 +112,20 @@
   índices, artefatos e documentação de compatibilidade.
 - Removidos do rastreamento Git os artefatos de build `daltoolboxdp_1.3.767.tar.gz` e
   `daltoolboxdp.Rcheck/`, adicionando `*.tar.gz` e `*.Rcheck/` ao `.gitignore`.
+
+## Aprendizado incremental (`incremental = TRUE`) — 1.3.787 (2026-12-04)
+
+- Atualizadas as 20 classes R (`autoenc_*`, `skcla_gb`, `torch_cla_mlp`, `torch_reg_mlp`,
+  `torch_ts_mlp`, `ts_conv1d`, `ts_lstm`) para expor o parâmetro `incremental = TRUE`
+  (padrão), repassando-o para `pydaltoolboxdp >= 1.0.737`: `TRUE` preserva pesos/árvores
+  entre chamadas consecutivas de `fit()`, enquanto `FALSE` reinicializa o modelo do zero.
+- Atualizado `DESCRIPTION` (`Version: 1.3.787`, `pydaltoolboxdp >= 1.0.737`) e regenerada
+  toda a documentação `man/*.Rd` via `roxygen2::roxygenise()`.
+- Criados e renderizados 5 exemplos pareados com `pydaltoolboxdp` demonstrando aprendizado
+  incremental (`autoencoder/23`, `classification/06`, `classification/09`, `regression/04` e
+  `timeseries/23`), com atualização dos `README.Rmd` / `README.md` correspondentes.
+- Adicionados testes unitários em `tests/testthat/test-incremental.R` validando
+  `incremental = TRUE` vs `incremental = FALSE` via `reticulate` em autoencoders,
+  classificadores PyTorch e scikit-learn (`skcla_gb`), regressor PyTorch e `ts_lstm`.
+- Alterações enviadas ao GitHub, pacote reinstalado localmente via GitHub e validado com
+  `testthat` sobre `pydaltoolboxdp 1.0.737`.

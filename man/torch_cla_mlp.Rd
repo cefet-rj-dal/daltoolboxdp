@@ -30,7 +30,8 @@ torch_cla_mlp(
   test_window = 30L,
   p_value = 0.05,
   weight_decay = 0,
-  reshuffle_freq = 1
+  reshuffle_freq = 1,
+  incremental = TRUE
 )
 }
 \arguments{
@@ -86,6 +87,8 @@ One of \code{"none"}, \code{"batch"}, or \code{"layer"}.}
 \item{weight_decay}{Numeric. L2 regularization.}
 
 \item{reshuffle_freq}{Integer. Epoch interval for resampling dynamic validation splits. Default is 1.}
+
+\item{incremental}{Logical. Whether repeated calls to \code{fit()} continue training from existing weights (\code{TRUE}, default) or reinitialize the model from scratch (\code{FALSE}).}
 }
 \description{
 Classification model backed by a configurable PyTorch MLP with unified training strategies.

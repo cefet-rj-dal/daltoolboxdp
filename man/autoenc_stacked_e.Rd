@@ -27,7 +27,8 @@ autoenc_stacked_e(
   ema_alpha = 0.2,
   test_window = 30L,
   p_value = 0.05,
-  reshuffle_freq = 1
+  reshuffle_freq = 1,
+  incremental = TRUE
 )
 }
 \arguments{
@@ -81,6 +82,8 @@ vectors with one encoder architecture per stage.}
 \item{p_value}{Numeric. Significance threshold used by \code{h}. Default is 0.05.}
 
 \item{reshuffle_freq}{Integer. Epoch interval for resampling dynamic validation splits. Default is 1.}
+
+\item{incremental}{Logical. Whether repeated calls to \code{fit()} continue training from existing weights (\code{TRUE}, default) or reinitialize the model from scratch (\code{FALSE}).}
 }
 \value{
 A \code{autoenc_stacked_e} object.

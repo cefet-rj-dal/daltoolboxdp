@@ -10,3 +10,4 @@ PyTorch
 - [01_torch_reg_mlp.md](01_torch_reg_mlp.md) — Base PyTorch MLP regressor example for numeric prediction.
 - [02_torch_reg_mlp_static_patience.md](02_torch_reg_mlp_static_patience.md) — PyTorch MLP regressor with static validation and patience-based early stopping.
 - [03_torch_reg_mlp_dynamic_patience.md](03_torch_reg_mlp_dynamic_patience.md) — PyTorch MLP regressor with dynamic validation and patience-based early stopping.
+- [04_torch_reg_mlp_incremental.md](04_torch_reg_mlp_incremental.md) — PyTorch MLP regressor with incremental learning (`incremental = TRUE` vs `FALSE`).

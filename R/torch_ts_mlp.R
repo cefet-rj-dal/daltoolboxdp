@@ -35,6 +35,7 @@
 #' @param test_window Integer. Window size used by `h`.
 #' @param p_value Numeric. Significance threshold used by `h`.
 #' @param reshuffle_freq Integer. Epoch interval for resampling dynamic validation splits. Default is 1.
+#' @param incremental Logical. Whether repeated calls to `fit()` continue training from existing weights (`TRUE`, default) or reinitialize the model from scratch (`FALSE`).
 #' @return A `torch_ts_mlp` object.
 #' @examples
 #' \dontrun{
@@ -73,7 +74,8 @@ torch_ts_mlp <- function(preprocess = NA,
                          ema_alpha = 0.2,
                          test_window = 30L,
                          p_value = 0.05,
-                         reshuffle_freq = 1) {
+                         reshuffle_freq = 1,
+                         incremental = TRUE) {
   activation <- match.arg(activation)
   output_activation <- match.arg(output_activation)
   normalization <- match.arg(normalization)
@@ -102,6 +104,7 @@ torch_ts_mlp <- function(preprocess = NA,
   obj$test_window <- as.integer(test_window)
   obj$p_value <- as.numeric(p_value)
   obj$reshuffle_freq <- as.integer(reshuffle_freq)
+  obj$incremental <- as.logical(incremental)
   class(obj) <- append("torch_ts_mlp", class(obj))
 
   obj
@@ -134,7 +137,8 @@ do_fit.torch_ts_mlp <- function(obj, x, y) {
       ema_alpha = obj$ema_alpha,
       test_window = obj$test_window,
       p_value = obj$p_value,
-      reshuffle_freq = obj$reshuffle_freq
+      reshuffle_freq = obj$reshuffle_freq,
+      incremental = isTRUE(obj$incremental)
     )
   }
 

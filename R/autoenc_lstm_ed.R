@@ -45,7 +45,8 @@ autoenc_lstm_ed <- function(input_size, encoding_size,
                             ema_alpha = 0.2,
                             test_window = 30L,
                             p_value = 0.05,
-                            reshuffle_freq = 1) {
+                            reshuffle_freq = 1,
+                            incremental = TRUE) {
   validation_strategy <- match.arg(validation_strategy)
   stopping_rule <- match.arg(stopping_rule)
   obj <- daltoolbox::autoenc_base_ed(input_size, encoding_size)
@@ -69,6 +70,7 @@ autoenc_lstm_ed <- function(input_size, encoding_size,
   obj$test_window <- test_window
   obj$p_value <- p_value
   obj$reshuffle_freq <- reshuffle_freq
+  obj$incremental <- as.logical(incremental)
   class(obj) <- append("autoenc_lstm_ed", class(obj))
 
   obj
@@ -97,7 +99,8 @@ fit.autoenc_lstm_ed <- function(obj, data, ...) {
       ema_alpha = obj$ema_alpha,
       test_window = as.integer(obj$test_window),
       p_value = obj$p_value,
-      reshuffle_freq = as.integer(obj$reshuffle_freq)
+      reshuffle_freq = as.integer(obj$reshuffle_freq),
+      incremental = isTRUE(obj$incremental)
     )
   }
 

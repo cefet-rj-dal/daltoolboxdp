@@ -17,7 +17,9 @@ Use this section when you want to compare modeling behavior:
 
 Scikit-learn
 - [05_skcla_gb.md](05_skcla_gb.md) — Gradient Boosting: additive ensemble of trees fit to gradients of the loss.
+- [06_skcla_gb_incremental.md](06_skcla_gb_incremental.md) — Gradient Boosting with incremental learning (`warm_start = TRUE`).
 
 PyTorch
 - [07_torch_cla_mlp.md](07_torch_cla_mlp.md) — PyTorch MLP classifier: neural classification with configurable static/dynamic validation and stopping rules.
 - [08_torch_cla_mlp_dynamic_patience.md](08_torch_cla_mlp_dynamic_patience.md) — PyTorch MLP classifier with dynamic validation and patience-based early stopping.
+- [09_torch_cla_mlp_incremental.md](09_torch_cla_mlp_incremental.md) — PyTorch MLP classifier with incremental learning (`incremental = TRUE` vs `FALSE`).

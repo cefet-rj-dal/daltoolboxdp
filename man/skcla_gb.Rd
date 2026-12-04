@@ -13,7 +13,8 @@ skcla_gb(
   subsample = 1,
   min_samples_split = 2,
   min_samples_leaf = 1,
-  loss = c("log_loss", "exponential")
+  loss = c("log_loss", "exponential"),
+  incremental = TRUE
 )
 }
 \arguments{
@@ -34,6 +35,8 @@ skcla_gb(
 \item{min_samples_leaf}{Minimum number of samples required to be at a leaf node.}
 
 \item{loss}{Loss function to be optimized. One of \code{"log_loss"} or \code{"exponential"}.}
+
+\item{incremental}{Logical. Whether repeated calls to \code{fit()} append \code{n_estimators} boosting stages via \code{warm_start = TRUE} (\code{TRUE}, default) or retrain from scratch (\code{FALSE}).}
 }
 \value{
 A \code{skcla_gb} classifier object.

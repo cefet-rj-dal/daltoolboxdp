@@ -36,3 +36,4 @@ Encoder-decoder
 Training regimes for the simple encoder-decoder
 - [21_autoenc_ed_static_patience.md](21_autoenc_ed_static_patience.md) — Simple autoencoder with static validation and patience-based early stopping.
 - [22_autoenc_ed_dynamic_patience.md](22_autoenc_ed_dynamic_patience.md) — Simple autoencoder with dynamic validation and patience-based early stopping.
+- [23_autoenc_ed_incremental.md](23_autoenc_ed_incremental.md) — Simple autoencoder with incremental learning (`incremental = TRUE` vs `FALSE`).

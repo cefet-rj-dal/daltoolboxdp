@@ -30,6 +30,7 @@
 #' @param test_window Integer. Window size used by `h`. Default is 30.
 #' @param p_value Numeric. Significance threshold used by `h`. Default is 0.05.
 #' @param reshuffle_freq Integer. Epoch interval for resampling dynamic validation splits. Default is 1.
+#' @param incremental Logical. Whether repeated calls to `fit()` continue training from existing weights (`TRUE`, default) or reinitialize the model from scratch (`FALSE`).
 #' @return A `autoenc_lstm_e` object.
 #'
 #' @references
@@ -72,7 +73,8 @@ autoenc_lstm_e <- function(input_size, encoding_size,
                            ema_alpha = 0.2,
                            test_window = 30L,
                            p_value = 0.05,
-                           reshuffle_freq = 1) {
+                           reshuffle_freq = 1,
+                           incremental = TRUE) {
   validation_strategy <- match.arg(validation_strategy)
   stopping_rule <- match.arg(stopping_rule)
   obj <- daltoolbox::autoenc_base_e(input_size, encoding_size)
@@ -96,6 +98,7 @@ autoenc_lstm_e <- function(input_size, encoding_size,
   obj$test_window <- test_window
   obj$p_value <- p_value
   obj$reshuffle_freq <- reshuffle_freq
+  obj$incremental <- as.logical(incremental)
   class(obj) <- append("autoenc_lstm_e", class(obj))
 
   obj
@@ -124,7 +127,8 @@ fit.autoenc_lstm_e <- function(obj, data, ...) {
       ema_alpha = obj$ema_alpha,
       test_window = as.integer(obj$test_window),
       p_value = obj$p_value,
-      reshuffle_freq = as.integer(obj$reshuffle_freq)
+      reshuffle_freq = as.integer(obj$reshuffle_freq),
+      incremental = isTRUE(obj$incremental)
     )
   }
 

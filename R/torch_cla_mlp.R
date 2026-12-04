@@ -28,6 +28,7 @@
 #' @param p_value Numeric. Significance threshold used by `h`.
 #' @param weight_decay Numeric. L2 regularization.
 #' @param reshuffle_freq Integer. Epoch interval for resampling dynamic validation splits. Default is 1.
+#' @param incremental Logical. Whether repeated calls to `fit()` continue training from existing weights (`TRUE`, default) or reinitialize the model from scratch (`FALSE`).
 #' @examples
 #' \dontrun{
 #' library(daltoolboxdp)
@@ -68,7 +69,8 @@ torch_cla_mlp <- function(attribute,
                           test_window = 30L,
                           p_value = 0.05,
                           weight_decay = 0,
-                          reshuffle_freq = 1) {
+                          reshuffle_freq = 1,
+                          incremental = TRUE) {
   activation <- match.arg(activation)
   normalization <- match.arg(normalization)
   init_method <- match.arg(init_method)
@@ -100,6 +102,7 @@ torch_cla_mlp <- function(attribute,
     p_value = as.numeric(p_value),
     weight_decay = as.numeric(weight_decay),
     reshuffle_freq = as.integer(reshuffle_freq),
+    incremental = as.logical(incremental),
     model = NULL,
     classes_ = NULL
   )
@@ -137,7 +140,8 @@ fit.torch_cla_mlp <- function(obj, data, ...) {
       test_window = obj$test_window,
       p_value = obj$p_value,
       weight_decay = obj$weight_decay,
-      reshuffle_freq = obj$reshuffle_freq
+      reshuffle_freq = obj$reshuffle_freq,
+      incremental = isTRUE(obj$incremental)
     )
   }
 
