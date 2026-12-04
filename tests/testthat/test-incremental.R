@@ -81,15 +81,15 @@ test_that("skcla_gb supports incremental boosting via warm_start", {
   gb_inc <- skcla_gb("species_encoded", slevels, n_estimators = 10L)
   expect_true(isTRUE(gb_inc$incremental))
   gb_inc <- daltoolbox::fit(gb_inc, iris_enc)
-  expect_equal(length(gb_inc$model$model$estimators_), 10L)
+  expect_equal(nrow(gb_inc$model$model$estimators_), 10L)
   gb_inc <- daltoolbox::fit(gb_inc, iris_enc)
-  expect_equal(length(gb_inc$model$model$estimators_), 20L)
+  expect_equal(nrow(gb_inc$model$model$estimators_), 20L)
 
   gb_reset <- skcla_gb("species_encoded", slevels, n_estimators = 10L, incremental = FALSE)
   gb_reset <- daltoolbox::fit(gb_reset, iris_enc)
-  expect_equal(length(gb_reset$model$model$estimators_), 10L)
+  expect_equal(nrow(gb_reset$model$model$estimators_), 10L)
   gb_reset <- daltoolbox::fit(gb_reset, iris_enc)
-  expect_equal(length(gb_reset$model$model$estimators_), 10L)
+  expect_equal(nrow(gb_reset$model$model$estimators_), 10L)
 })
 
 test_that("ts_lstm supports incremental = TRUE and FALSE", {
