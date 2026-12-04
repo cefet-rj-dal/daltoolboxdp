@@ -68,6 +68,8 @@ autoenc_conv_ed(
 \item{p_value}{Numeric. Significance threshold used by \code{h}. Default is 0.05.}
 
 \item{reshuffle_freq}{Integer. Epoch interval for resampling dynamic validation splits. Default is 1.}
+
+\item{incremental}{Logical. Whether repeated calls to \code{fit()} continue training from existing weights (\code{TRUE}, default) or reinitialize the model from scratch (\code{FALSE}).}
 }
 \value{
 A \code{autoenc_conv_ed} object.

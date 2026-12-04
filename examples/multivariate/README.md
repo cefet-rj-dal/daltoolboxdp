@@ -6,3 +6,4 @@ target-centered `tspredit::ts_regsw_mv()` orchestration.
 - [16-stock-close-torch-ts-mlp-regression.md](16-stock-close-torch-ts-mlp-regression.md) — PyTorch MLP target and auxiliary learners.
 - [17-stock-close-conv1d-regression.md](17-stock-close-conv1d-regression.md) — Conv1D target and auxiliary learners.
 - [18-stock-close-lstm-regression.md](18-stock-close-lstm-regression.md) — LSTM target and auxiliary learners.
+- [19-stock-close-gru-regression.md](19-stock-close-gru-regression.md) — GRU target and auxiliary learners.

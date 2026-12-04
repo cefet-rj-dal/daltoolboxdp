@@ -57,5 +57,12 @@ check_model(
             epochs = 3L, lr = 0.01, batch_size = 2L),
   227L
 )
+check_model(
+  ts_gru(tspredit::ts_norm_none(), input_size = 4L, hidden_size = 3L, sequence_length = 4L,
+         epochs = 3L, lr = 0.01, batch_size = 2L),
+  dp$TsGru(input_size = 4L, hidden_size = 3L, sequence_length = 4L,
+           epochs = 3L, lr = 0.01, batch_size = 2L),
+  229L
+)
 
 message("time-series reticulate parity: exact (tolerance=1e-7)")

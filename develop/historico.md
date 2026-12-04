@@ -129,3 +129,18 @@
   classificadores PyTorch e scikit-learn (`skcla_gb`), regressor PyTorch e `ts_lstm`.
 - Alterações enviadas ao GitHub, pacote reinstalado localmente via GitHub e validado com
   `testthat` sobre `pydaltoolboxdp 1.0.737`.
+
+## GRU (`ts_gru`) — 1.4.707 (2026-12-04)
+
+- Adicionado o adaptador S3 fino `ts_gru()` (`do_fit.ts_gru`, `do_predict.ts_gru`) em
+  `R/ts_gru.R`, delegando via `reticulate` para `pydaltoolboxdp::TsGru` com suporte a
+  `incremental = TRUE` (padrão), múltiplas camadas, dropout, bidirecionalidade e cabeça densa.
+- Atualizado `DESCRIPTION` (`Version: 1.4.707`, `pydaltoolboxdp >= 1.1.707`) e regenerados
+  `NAMESPACE` e `man/ts_gru.Rd` via `roxygen2::roxygenise()`.
+- Atualizado o gate `develop/parity/timeseries_reticulate.R` (paridade exata a `1e-7`) e
+  `tests/testthat/test-incremental.R` (21/21 PASS).
+- Criados e renderizados os exemplos pareados `notebooks/timeseries/14_ts_gru.Rmd` e
+  `notebooks/multivariate/19-stock-close-gru-regression.Rmd` (além dos `README.Rmd` / `README.md`).
+- Corrigido também o `@param incremental` faltante em `R/autoenc_conv_ed.R` e regenerado
+  `man/autoenc_conv_ed.Rd`; `R CMD check --no-manual` concluiu com status OK (0 warnings).
+  Alterações integradas em `origin/main` com autorização explícita.
