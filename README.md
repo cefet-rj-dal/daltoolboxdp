@@ -58,16 +58,18 @@ Rendered examples are available in the
 collection, with thematic subcollections:
 
 - Autoencoders - autoencoders for time-series windows: simple,
-  convolutional, denoising, LSTM, stacked, and variational variants, in
-  both encode and encode-decode forms.
+  convolutional, denoising, LSTM, stacked, variational, and adversarial
+  variants, in both encode and encode-decode forms.
 - Classification - classification wrappers backed by Python libraries,
-  including scikit-learn and PyTorch neural models.
-- Regression - regression wrappers backed by Python libraries, currently
-  including the PyTorch MLP regressor.
+  including scikit-learn gradient boosting and PyTorch neural models
+  (MLP, tabular ResNet, and FT-Transformer).
+- Regression - regression wrappers backed by Python libraries, including
+  the PyTorch MLP, tabular ResNet, and FT-Transformer regressors.
 - Time Series - time-series examples for encoding, reconstruction, and
-  direct forecasting with PyTorch models.
-- Anomalies - LSTM/Conv1D residual detectors and seven autoencoder
-  reconstruction variants.
+  direct forecasting with PyTorch models (MLP, Conv1D, GRU, LSTM, TCN,
+  N-BEATS, and PatchTST).
+- Anomalies - LSTM/Conv1D residual detectors, seven autoencoder
+  reconstruction variants, and the TranAD transformer detector.
 - Change Points - adaptive Waypoint with dense, LSTM, and convolutional
   autoencoders.
 
@@ -84,8 +86,8 @@ install.packages("daltoolboxdp")
 To install the development version from GitHub:
 
 ``` r
-library(devtools)
-devtools::install_github("cefet-rj-dal/daltoolboxdp", force = TRUE, dependencies = FALSE, upgrade = "never")
+# install.packages("pak")
+pak::pak("cefet-rj-dal/daltoolboxdp")
 ```
 
 `daltoolboxdp` does not embed a Python backend. The environment selected
@@ -96,13 +98,30 @@ installation:
 reticulate::py_install("pydaltoolboxdp", pip = TRUE)
 ```
 
-| `pydaltoolboxdp` | Compatible R layer | Deep ++ coverage |
-|----|----|----|
-| 0.5.x | `daltoolboxdp` 1.3.767 from `main` | autoencoders, tabular models, and time-series forecasting |
-| 0.6.x | `daltoolboxdp` 1.3.767 from `main` | adds deep anomaly and Waypoint change-point detection |
+Each Python release is paired with the R layer that wraps it. Install a
+`pydaltoolboxdp` version at least as recent as the Python package listed
+for your `daltoolboxdp` build; the rightmost column lists what each
+pairing adds.
 
-`pydaltoolboxdp` 0.6.0 is available from PyPI and supplies the Python
-implementation used by the R adapters through `reticulate`.
+| `pydaltoolboxdp` | Paired `daltoolboxdp` | Deep ++ coverage added |
+|----|----|----|
+| 0.5.x | 1.3.767 | autoencoders, tabular classification/regression, and time-series forecasting |
+| 0.6.x | 1.3.767 | deep anomaly (`han_autoencoder`) and Waypoint change-point (`hcp_waypoint`) detection |
+| 1.0.x | 1.3.767 | incremental learning (`incremental = TRUE`, default) across every PyTorch model and `skcla_gb` |
+| 1.1.707 | 1.4.707 | `ts_gru` — GRU time-series forecaster |
+| 1.2.707 | 1.5.707 | `ts_tcn` — temporal convolutional network forecaster |
+| 1.3.707 | 1.6.707 | `ts_nbeats` — N-BEATS forecaster |
+| 1.4.707 | 1.7.707 | `ts_patchtst` — PatchTST transformer forecaster |
+| 1.5.707 | 1.8.707 | `torch_tab_resnet` — tabular ResNet classifier/regressor |
+| 1.6.707 | 1.9.707 | `torch_tab_fttransformer` — FT-Transformer classifier/regressor |
+| 1.7.707 | 1.10.717 | `han_tranad` — TranAD transformer anomaly detector |
+
+The current pairing is **`pydaltoolboxdp` 1.7.707 ↔ `daltoolboxdp`
+1.10.717**. `pydaltoolboxdp` 1.7.707 is available from PyPI and supplies
+the Python implementation used by the R adapters through `reticulate`.
+All PyTorch-backed models support incremental learning via
+`incremental = TRUE` (the default), preserving weights across successive
+`fit()` calls.
 
 ------------------------------------------------------------------------
 
