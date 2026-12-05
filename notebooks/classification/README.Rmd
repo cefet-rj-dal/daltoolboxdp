@@ -23,3 +23,4 @@ PyTorch
 - [07_torch_cla_mlp.md](07_torch_cla_mlp.md) — PyTorch MLP classifier: neural classification with configurable static/dynamic validation and stopping rules.
 - [08_torch_cla_mlp_dynamic_patience.md](08_torch_cla_mlp_dynamic_patience.md) — PyTorch MLP classifier with dynamic validation and patience-based early stopping.
 - [09_torch_cla_mlp_incremental.md](09_torch_cla_mlp_incremental.md) — PyTorch MLP classifier with incremental learning (`incremental = TRUE` vs `FALSE`).
+- [10_torch_tab_resnet.md](10_torch_tab_resnet.md) — PyTorch Tabular ResNet classifier with pre-normalized dense residual blocks.

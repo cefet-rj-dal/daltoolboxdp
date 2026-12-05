@@ -229,3 +229,39 @@ test_that("ts_patchtst supports incremental = TRUE and FALSE", {
   pt_reset <- daltoolbox::fit(pt_reset, x = io$input, y = io$output)
   expect_false(identical(rid1, reticulate::py_id(pt_reset$model$network)))
 })
+
+test_that("torch_tab_resnet supports incremental = TRUE and FALSE for cla and reg", {
+  skip_if_not(reticulate::py_module_available("pydaltoolboxdp"))
+
+  iris_df <- datasets::iris
+  slevels <- levels(iris_df$Species)
+  cla_inc <- torch_tab_resnet(
+    attribute = "Species", slevels = slevels, d_block = 8L, num_blocks = 2L,
+    dropout = 0, epochs = 2L, batch_size = 16L
+  )
+  expect_true(isTRUE(cla_inc$incremental))
+  cla_inc <- daltoolbox::fit(cla_inc, iris_df)
+  id1 <- reticulate::py_id(cla_inc$model$model)
+  cla_inc <- daltoolbox::fit(cla_inc, iris_df)
+  expect_identical(id1, reticulate::py_id(cla_inc$model$model))
+
+  cla_reset <- torch_tab_resnet(
+    attribute = "Species", slevels = slevels, d_block = 8L, num_blocks = 2L,
+    dropout = 0, epochs = 2L, batch_size = 16L, incremental = FALSE
+  )
+  cla_reset <- daltoolbox::fit(cla_reset, iris_df)
+  rid1 <- reticulate::py_id(cla_reset$model$model)
+  cla_reset <- daltoolbox::fit(cla_reset, iris_df)
+  expect_false(identical(rid1, reticulate::py_id(cla_reset$model$model)))
+
+  reg_df <- data.frame(x1 = rnorm(40), x2 = rnorm(40))
+  reg_df$y <- 2 * reg_df$x1 - reg_df$x2
+  reg_inc <- torch_tab_resnet(
+    attribute = "y", d_block = 8L, num_blocks = 2L,
+    dropout = 0, epochs = 2L, batch_size = 8L
+  )
+  reg_inc <- daltoolbox::fit(reg_inc, reg_df)
+  reg_id1 <- reticulate::py_id(reg_inc$model$model)
+  reg_inc <- daltoolbox::fit(reg_inc, reg_df)
+  expect_identical(reg_id1, reticulate::py_id(reg_inc$model$model))
+})

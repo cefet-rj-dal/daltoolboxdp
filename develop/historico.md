@@ -186,3 +186,18 @@
   `notebooks/multivariate/22-stock-close-patchtst-regression.Rmd` (além dos `README.Rmd` / `README.md`).
 - `R CMD check --no-manual` concluiu com status OK (0 warnings). Alterações integradas em
   `origin/main` com autorização explícita.
+
+## Tabular ResNet (`torch_tab_resnet`) — 1.8.707 (2026-12-05)
+
+- Adicionado o adaptador S3 fino `torch_tab_resnet()` (`fit.torch_tab_resnet`,
+  `predict.torch_tab_resnet`) em `R/torch_tab_resnet.R`, especializando `classification` quando
+  `slevels` é informado e `regression` quando `slevels = NULL`, delegando via `reticulate` para
+  `pydaltoolboxdp::TorchTabResnet` com `incremental = TRUE` (padrão).
+- Atualizado `DESCRIPTION` (`Version: 1.8.707`, `pydaltoolboxdp >= 1.5.707`) e regenerados
+  `NAMESPACE` e `man/torch_tab_resnet.Rd` via `roxygen2::roxygenise()`.
+- Atualizado o gate `develop/parity/supervised_reticulate.R` (paridade exata a `1e-7` em
+  classificação e regressão) e `tests/testthat/test-incremental.R` (34/34 PASS).
+- Criados e renderizados os exemplos pareados `notebooks/classification/10_torch_tab_resnet.Rmd`
+  e `notebooks/regression/05_torch_tab_resnet.Rmd` (além dos `README.Rmd` / `README.md`).
+- `R CMD check --no-manual` concluiu com status OK (0 warnings). Alterações integradas em
+  `origin/main` com autorização explícita.

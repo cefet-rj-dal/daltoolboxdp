@@ -52,12 +52,42 @@ py_reg <- dp$TorchRegMlp("target", 4L, input_size = 2L, dropout = 0,
 invisible(py_reg$fit(regression))
 py_reg_prediction <- py_reg$predict(regression)
 
+invisible(np$random$seed(109L)); invisible(torch$manual_seed(109L))
+r_res_cla <- torch_tab_resnet("class", c("yes", "no"), input_size = 2L,
+                              d_block = 8L, num_blocks = 2L, dropout = 0,
+                              epochs = 4L, lr = 0.01, batch_size = 4L)
+r_res_cla <- daltoolbox::fit(r_res_cla, classification)
+r_res_cla_prediction <- predict(r_res_cla, classification)
+invisible(np$random$seed(109L)); invisible(torch$manual_seed(109L))
+py_res_cla <- dp$TorchTabResnet("class", c("yes", "no"), input_size = 2L,
+                                d_block = 8L, num_blocks = 2L, dropout = 0,
+                                epochs = 4L, lr = 0.01, batch_size = 4L)
+invisible(py_res_cla$fit(classification))
+py_res_cla_prediction <- py_res_cla$predict(classification)
+
+invisible(np$random$seed(113L)); invisible(torch$manual_seed(113L))
+r_res_reg <- torch_tab_resnet("target", input_size = 2L,
+                              d_block = 8L, num_blocks = 2L, dropout = 0,
+                              epochs = 4L, lr = 0.01, batch_size = 4L)
+r_res_reg <- daltoolbox::fit(r_res_reg, regression)
+r_res_reg_prediction <- predict(r_res_reg, regression)
+invisible(np$random$seed(113L)); invisible(torch$manual_seed(113L))
+py_res_reg <- dp$TorchTabResnet("target", input_size = 2L,
+                                d_block = 8L, num_blocks = 2L, dropout = 0,
+                                epochs = 4L, lr = 0.01, batch_size = 4L)
+invisible(py_res_reg$fit(regression))
+py_res_reg_prediction <- py_res_reg$predict(regression)
+
 stopifnot(
   isTRUE(all.equal(r_gb_prediction, py_gb_prediction, tolerance = 1e-7)),
   isTRUE(all.equal(r_cla$train_loss_hist, as.numeric(py_cla$train_loss_), tolerance = 1e-7)),
   isTRUE(all.equal(r_cla_prediction, py_cla_prediction, tolerance = 1e-7)),
   isTRUE(all.equal(r_reg$train_loss_hist, as.numeric(py_reg$train_loss_), tolerance = 1e-7)),
-  isTRUE(all.equal(r_reg_prediction, as.numeric(py_reg_prediction), tolerance = 1e-7))
+  isTRUE(all.equal(r_reg_prediction, as.numeric(py_reg_prediction), tolerance = 1e-7)),
+  isTRUE(all.equal(r_res_cla$train_loss_hist, as.numeric(py_res_cla$train_loss_), tolerance = 1e-7)),
+  isTRUE(all.equal(r_res_cla_prediction, py_res_cla_prediction, tolerance = 1e-7)),
+  isTRUE(all.equal(r_res_reg$train_loss_hist, as.numeric(py_res_reg$train_loss_), tolerance = 1e-7)),
+  isTRUE(all.equal(r_res_reg_prediction, as.numeric(py_res_reg_prediction), tolerance = 1e-7))
 )
 
 message("supervised reticulate parity: exact (tolerance=1e-7)")
