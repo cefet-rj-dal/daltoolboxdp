@@ -201,3 +201,19 @@
   e `notebooks/regression/05_torch_tab_resnet.Rmd` (além dos `README.Rmd` / `README.md`).
 - `R CMD check --no-manual` concluiu com status OK (0 warnings). Alterações integradas em
   `origin/main` com autorização explícita.
+
+## Tabular FT-Transformer (`torch_tab_fttransformer`) — 1.9.707 (2026-12-05)
+
+- Adicionado o adaptador S3 fino `torch_tab_fttransformer()` (`fit.torch_tab_fttransformer`,
+  `predict.torch_tab_fttransformer`) em `R/torch_tab_fttransformer.R`, especializando
+  `classification` quando `slevels` é informado e `regression` quando `slevels = NULL`,
+  delegando via `reticulate` para `pydaltoolboxdp::TorchTabFtTransformer` com suporte a dados
+  mistos (numéricos + categóricos) e `incremental = TRUE` (padrão).
+- Atualizado `DESCRIPTION` (`Version: 1.9.707`, `pydaltoolboxdp >= 1.6.707`) e regenerados
+  `NAMESPACE` e `man/torch_tab_fttransformer.Rd` via `roxygen2::roxygenise()`.
+- Atualizado o gate `develop/parity/supervised_reticulate.R` (paridade exata a `1e-7` em
+  classificação e regressão mistas) e `tests/testthat/test-incremental.R` (38/38 PASS).
+- Criados e renderizados os exemplos pareados `notebooks/classification/11_torch_tab_fttransformer.Rmd`
+  e `notebooks/regression/06_torch_tab_fttransformer.Rmd` (além dos `README.Rmd` / `README.md`).
+- `R CMD check --no-manual` concluiu com status OK (0 warnings). Alterações integradas em
+  `origin/main` com autorização explícita.

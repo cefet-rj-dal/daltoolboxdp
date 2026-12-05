@@ -12,3 +12,5 @@ PyTorch
 - [03_torch_reg_mlp_dynamic_patience.md](03_torch_reg_mlp_dynamic_patience.md) — PyTorch MLP regressor with dynamic validation and patience-based early stopping.
 - [04_torch_reg_mlp_incremental.md](04_torch_reg_mlp_incremental.md) — PyTorch MLP regressor with incremental learning (`incremental = TRUE` vs `FALSE`).
 - [05_torch_tab_resnet.md](05_torch_tab_resnet.md) — PyTorch Tabular ResNet regressor with pre-normalized dense residual blocks.
+- [06_torch_tab_fttransformer.md](06_torch_tab_fttransformer.md) — PyTorch FT-Transformer regressor for mixed numerical and categorical tabular data.
+- [06_torch_tab_fttransformer.md](06_torch_tab_fttransformer.md) — PyTorch FT-Transformer regressor for mixed numerical and categorical tabular data.

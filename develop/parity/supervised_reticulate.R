@@ -78,6 +78,35 @@ py_res_reg <- dp$TorchTabResnet("target", input_size = 2L,
 invisible(py_res_reg$fit(regression))
 py_res_reg_prediction <- py_res_reg$predict(regression)
 
+mixed_cla <- transform(classification, region = ifelse(x1 > 0, "north", "south"))
+mixed_reg <- transform(regression, region = ifelse(x1 > 0, "north", "south"))
+
+invisible(np$random$seed(127L)); invisible(torch$manual_seed(127L))
+r_ft_cla <- torch_tab_fttransformer("class", c("yes", "no"), d_token = 8L,
+                                    nhead = 2L, num_layers = 1L, dim_feedforward = 16L,
+                                    dropout = 0, epochs = 4L, lr = 0.01, batch_size = 4L)
+r_ft_cla <- daltoolbox::fit(r_ft_cla, mixed_cla)
+r_ft_cla_prediction <- predict(r_ft_cla, mixed_cla)
+invisible(np$random$seed(127L)); invisible(torch$manual_seed(127L))
+py_ft_cla <- dp$TorchTabFtTransformer("class", c("yes", "no"), d_token = 8L,
+                                      nhead = 2L, num_layers = 1L, dim_feedforward = 16L,
+                                      dropout = 0, epochs = 4L, lr = 0.01, batch_size = 4L)
+invisible(py_ft_cla$fit(mixed_cla))
+py_ft_cla_prediction <- py_ft_cla$predict(mixed_cla)
+
+invisible(np$random$seed(131L)); invisible(torch$manual_seed(131L))
+r_ft_reg <- torch_tab_fttransformer("target", d_token = 8L, nhead = 2L,
+                                    num_layers = 1L, dim_feedforward = 16L,
+                                    dropout = 0, epochs = 4L, lr = 0.01, batch_size = 4L)
+r_ft_reg <- daltoolbox::fit(r_ft_reg, mixed_reg)
+r_ft_reg_prediction <- predict(r_ft_reg, mixed_reg)
+invisible(np$random$seed(131L)); invisible(torch$manual_seed(131L))
+py_ft_reg <- dp$TorchTabFtTransformer("target", d_token = 8L, nhead = 2L,
+                                      num_layers = 1L, dim_feedforward = 16L,
+                                      dropout = 0, epochs = 4L, lr = 0.01, batch_size = 4L)
+invisible(py_ft_reg$fit(mixed_reg))
+py_ft_reg_prediction <- py_ft_reg$predict(mixed_reg)
+
 stopifnot(
   isTRUE(all.equal(r_gb_prediction, py_gb_prediction, tolerance = 1e-7)),
   isTRUE(all.equal(r_cla$train_loss_hist, as.numeric(py_cla$train_loss_), tolerance = 1e-7)),
@@ -87,7 +116,11 @@ stopifnot(
   isTRUE(all.equal(r_res_cla$train_loss_hist, as.numeric(py_res_cla$train_loss_), tolerance = 1e-7)),
   isTRUE(all.equal(r_res_cla_prediction, py_res_cla_prediction, tolerance = 1e-7)),
   isTRUE(all.equal(r_res_reg$train_loss_hist, as.numeric(py_res_reg$train_loss_), tolerance = 1e-7)),
-  isTRUE(all.equal(r_res_reg_prediction, as.numeric(py_res_reg_prediction), tolerance = 1e-7))
+  isTRUE(all.equal(r_res_reg_prediction, as.numeric(py_res_reg_prediction), tolerance = 1e-7)),
+  isTRUE(all.equal(r_ft_cla$train_loss_hist, as.numeric(py_ft_cla$train_loss_), tolerance = 1e-7)),
+  isTRUE(all.equal(r_ft_cla_prediction, py_ft_cla_prediction, tolerance = 1e-7)),
+  isTRUE(all.equal(r_ft_reg$train_loss_hist, as.numeric(py_ft_reg$train_loss_), tolerance = 1e-7)),
+  isTRUE(all.equal(r_ft_reg_prediction, as.numeric(py_ft_reg_prediction), tolerance = 1e-7))
 )
 
 message("supervised reticulate parity: exact (tolerance=1e-7)")
