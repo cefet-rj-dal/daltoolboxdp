@@ -172,3 +172,17 @@
   `notebooks/multivariate/21-stock-close-nbeats-regression.Rmd` (além dos `README.Rmd` / `README.md`).
 - `R CMD check --no-manual` concluiu com status OK (0 warnings). Alterações integradas em
   `origin/main` com autorização explícita.
+
+## PatchTST (`ts_patchtst`) — 1.7.707 (2026-12-05)
+
+- Adicionado o adaptador S3 fino `ts_patchtst()` (`do_fit.ts_patchtst`, `do_predict.ts_patchtst`)
+  em `R/ts_patchtst.R`, delegando via `reticulate` para `pydaltoolboxdp::TsPatchTst` com patches
+  temporais, independência de canais e `incremental = TRUE` (padrão).
+- Atualizado `DESCRIPTION` (`Version: 1.7.707`, `pydaltoolboxdp >= 1.4.707`) e regenerados
+  `NAMESPACE` e `man/ts_patchtst.Rd` via `roxygen2::roxygenise()`.
+- Atualizado o gate `develop/parity/timeseries_reticulate.R` (paridade exata a `1e-7`) e
+  `tests/testthat/test-incremental.R` (30/30 PASS).
+- Criados e renderizados os exemplos pareados `notebooks/timeseries/17_ts_patchtst.Rmd` e
+  `notebooks/multivariate/22-stock-close-patchtst-regression.Rmd` (além dos `README.Rmd` / `README.md`).
+- `R CMD check --no-manual` concluiu com status OK (0 warnings). Alterações integradas em
+  `origin/main` com autorização explícita.

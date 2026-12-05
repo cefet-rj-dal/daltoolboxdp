@@ -80,5 +80,14 @@ check_model(
               epochs = 3L, lr = 0.01, batch_size = 2L),
   239L
 )
+check_model(
+  ts_patchtst(tspredit::ts_norm_none(), input_size = 4L, patch_len = 2L, stride = 1L,
+              d_model = 8L, nhead = 2L, num_layers = 1L, dim_feedforward = 16L,
+              epochs = 3L, lr = 0.01, batch_size = 2L),
+  dp$TsPatchTst(input_size = 4L, patch_len = 2L, stride = 1L,
+                d_model = 8L, nhead = 2L, num_layers = 1L, dim_feedforward = 16L,
+                epochs = 3L, lr = 0.01, batch_size = 2L),
+  241L
+)
 
 message("time-series reticulate parity: exact (tolerance=1e-7)")

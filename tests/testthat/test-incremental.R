@@ -200,3 +200,32 @@ test_that("ts_nbeats supports incremental = TRUE and FALSE", {
   nb_reset <- daltoolbox::fit(nb_reset, x = io$input, y = io$output)
   expect_false(identical(rid1, reticulate::py_id(nb_reset$model$network)))
 })
+
+test_that("ts_patchtst supports incremental = TRUE and FALSE", {
+  skip_if_not(reticulate::py_module_available("pydaltoolboxdp"))
+
+  y <- sin(seq(0, 4 * pi, length.out = 30))
+  ts_mat <- tspredit::ts_data(y, 5)
+  io <- tspredit::ts_projection(ts_mat)
+
+  pt_inc <- ts_patchtst(
+    tspredit::ts_norm_gminmax(), input_size = 4L, patch_len = 2L, stride = 1L,
+    d_model = 8L, nhead = 2L, num_layers = 1L, dim_feedforward = 16L,
+    epochs = 2L, batch_size = 8L
+  )
+  expect_true(isTRUE(pt_inc$incremental))
+  pt_inc <- daltoolbox::fit(pt_inc, x = io$input, y = io$output)
+  id1 <- reticulate::py_id(pt_inc$model$network)
+  pt_inc <- daltoolbox::fit(pt_inc, x = io$input, y = io$output)
+  expect_identical(id1, reticulate::py_id(pt_inc$model$network))
+
+  pt_reset <- ts_patchtst(
+    tspredit::ts_norm_gminmax(), input_size = 4L, patch_len = 2L, stride = 1L,
+    d_model = 8L, nhead = 2L, num_layers = 1L, dim_feedforward = 16L,
+    epochs = 2L, batch_size = 8L, incremental = FALSE
+  )
+  pt_reset <- daltoolbox::fit(pt_reset, x = io$input, y = io$output)
+  rid1 <- reticulate::py_id(pt_reset$model$network)
+  pt_reset <- daltoolbox::fit(pt_reset, x = io$input, y = io$output)
+  expect_false(identical(rid1, reticulate::py_id(pt_reset$model$network)))
+})
