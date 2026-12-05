@@ -217,3 +217,18 @@
   e `notebooks/regression/06_torch_tab_fttransformer.Rmd` (além dos `README.Rmd` / `README.md`).
 - `R CMD check --no-manual` concluiu com status OK (0 warnings). Alterações integradas em
   `origin/main` com autorização explícita.
+
+## TranAD (`han_tranad`) — 1.10.707 (2026-12-05)
+
+- Adicionado o adaptador S3 fino `han_tranad()` (`fit.han_tranad`, `detect.han_tranad`
+  registrado em `harbinger::detect`) em `R/han_tranad.R`, delegando via `reticulate` para
+  `pydaltoolboxdp::HanTranAd` com reconstrução Transformer em duas fases condicionada ao foco
+  de erro e `incremental = TRUE` (padrão).
+- Atualizado `DESCRIPTION` (`Version: 1.10.707`, `Suggests: harbinger`, `pydaltoolboxdp >=
+  1.7.707`) e regenerados `NAMESPACE` e `man/han_tranad.Rd` via `roxygen2::roxygenise()`.
+- Criado o gate `develop/parity/tranad_reticulate.R` (paridade exata a `1e-7` em loss,
+  resíduos, limiar e eventos) e atualizado `tests/testthat/test-incremental.R` (41/41 PASS).
+- Criado e renderizado o exemplo pareado `notebooks/anomalies/87-transformer-han_tranad.Rmd`
+  (além de `notebooks/anomalies/README.Rmd` / `README.md`).
+- `R CMD check --no-manual` concluiu com status OK (0 warnings). Alterações integradas em
+  `origin/main` com autorização explícita.

@@ -304,3 +304,27 @@ test_that("torch_tab_fttransformer supports incremental = TRUE and FALSE for cla
   reg_inc <- daltoolbox::fit(reg_inc, reg_df)
   expect_identical(reg_id1, reticulate::py_id(reg_inc$model$model))
 })
+
+test_that("han_tranad supports incremental = TRUE and FALSE", {
+  skip_if_not(reticulate::py_module_available("pydaltoolboxdp"))
+
+  serie <- sin(seq(0, 4 * pi, length.out = 50))
+  tr_inc <- han_tranad(
+    input_size = 6L, d_model = 8L, nhead = 2L, num_layers = 1L,
+    dim_feedforward = 16L, epochs = 2L, batch_size = 8L
+  )
+  expect_true(isTRUE(tr_inc$incremental))
+  tr_inc <- daltoolbox::fit(tr_inc, serie)
+  id1 <- reticulate::py_id(tr_inc$model$model)
+  tr_inc <- daltoolbox::fit(tr_inc, serie)
+  expect_identical(id1, reticulate::py_id(tr_inc$model$model))
+
+  tr_reset <- han_tranad(
+    input_size = 6L, d_model = 8L, nhead = 2L, num_layers = 1L,
+    dim_feedforward = 16L, epochs = 2L, batch_size = 8L, incremental = FALSE
+  )
+  tr_reset <- daltoolbox::fit(tr_reset, serie)
+  rid1 <- reticulate::py_id(tr_reset$model$model)
+  tr_reset <- daltoolbox::fit(tr_reset, serie)
+  expect_false(identical(rid1, reticulate::py_id(tr_reset$model$model)))
+})

@@ -1,0 +1,65 @@
+## Objective
+
+This Rmd demonstrates deep Transformer anomaly detection via TranAD (`han_tranad()`). TranAD performs two-phase focus-conditioned reconstruction over sliding windows; high combined reconstruction error indicates anomalies under the Harbinger contract.
+
+```{r}
+source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/examples/seed.R"))
+library(daltoolbox)
+library(daltoolboxdp)
+library(harbinger)
+```
+
+```{r}
+# Load example datasets bundled with harbinger
+data(examples_anomalies)
+dataset <- examples_anomalies$simple
+head(dataset)
+```
+
+```{r}
+# Plot the time series
+har_plot(harbinger(), dataset$serie)
+```
+
+```{r}
+# Define and fit TranAD detector
+model <- han_tranad(
+  input_size = 6L,
+  d_model = 16L,
+  nhead = 2L,
+  num_layers = 1L,
+  dim_feedforward = 32L,
+  epochs = 10L,
+  batch_size = 8L,
+  lr = 0.01
+)
+set_example_seed()
+model <- fit(model, dataset$serie)
+```
+
+```{r}
+# Detect anomalies
+detection <- detect(model, dataset$serie)
+print(detection |> dplyr::filter(event == TRUE))
+```
+
+```{r}
+# Evaluate detections against ground-truth labels
+evaluation <- evaluate(model, detection$event, dataset$event)
+print(evaluation$confMatrix)
+```
+
+```{r}
+# Plot detections over the series
+har_plot(model, dataset$serie, detection, dataset$event)
+```
+
+```{r}
+# Plot residual scores and threshold
+har_plot(model, attr(detection, "res"), detection, dataset$event, yline = attr(detection, "threshold"))
+```
+
+## References
+
+- Tuli, S., Casale, G., & Jennings, N. R. (2022). TranAD: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series Data. PVLDB, 15(6), 1201-1214.
+- Vaswani, A., et al. (2017). Attention Is All You Need. NeurIPS 2017, 30.

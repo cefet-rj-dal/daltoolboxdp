@@ -17,3 +17,7 @@ forecasting and autoencoder models implemented by `pydaltoolboxdp`.
 - [84-autoencoder-han_autoenc_stacked_ed.md](84-autoencoder-han_autoenc_stacked_ed.md) — stacked autoencoder.
 - [85-autoencoder-han_autoenc_variational_ed.md](85-autoencoder-han_autoenc_variational_ed.md) — variational autoencoder.
 - [86-autoencoder-han_autoenc_adv_ed.md](86-autoencoder-han_autoenc_adv_ed.md) — adversarial autoencoder.
+
+## Transformer reconstruction
+
+- [87-transformer-han_tranad.md](87-transformer-han_tranad.md) — TranAD focus-conditioned Transformer anomaly detector.
