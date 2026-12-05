@@ -1,6 +1,6 @@
 Package: daltoolboxdp
 Title: Deep ++ Extensions for 'daltoolbox'
-Version: 1.10.707
+Version: 1.10.717
 Authors@R: 
   c(    person(given = "Eduardo", family = "Ogasawara", role = c("aut", "ths", "cre"), 
                email = "eogasawara@ieee.org", comment = c(ORCID = "0000-0002-0466-0626")),
@@ -10,7 +10,7 @@ Authors@R:
         person(given = "Joao", family = "Kongevold", role = c("aut"), email = "joao.kongevold@eic.cefet-rj.br"),
         person(given = "Lucas", family = "Tavares", role = c("aut"), email = "lucas.tavares@eic.cefet-rj.br"),
         person(given = "Eduardo", family = "Bezerra", role = c("ctb"), email = "ebezerra@cefet-rj.br"),
-        person(given = "CEFET/RJ", role = "cph")        
+        person(given = "UFCIRJ", role = "cph")        
   )
 Description: 
   Provides the Deep ++ extension layer for 'daltoolbox', with components for deep learning,
