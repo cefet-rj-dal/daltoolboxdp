@@ -232,3 +232,16 @@
   (além de `notebooks/anomalies/README.Rmd` / `README.md`).
 - `R CMD check --no-manual` concluiu com status OK (0 warnings). Alterações integradas em
   `origin/main` com autorização explícita.
+
+## Padrão de instalação `pak` e matriz de compatibilidade (2026-12-05)
+
+- Migrado o padrão de instalação a partir do GitHub de `devtools` para `pak`: `pak::pak(...)`
+  em `README.Rmd` / `README.md` (commit `1376b9e`) e `pak::local_install(dependencies = TRUE)`
+  em `package.R` (commit `0ad29b4`).
+- Atualizada a matriz de compatibilidade R↔Python no `README` (0.5.x → `pydaltoolboxdp 1.7.707`
+  ↔ `daltoolboxdp 1.10.717`), incluindo os 7 modelos pós-`1.0.0` e `incremental = TRUE`, além
+  das descrições das coleções de exemplos.
+- `R CMD check --as-cran` (R 4.5.0, Windows) concluiu com status OK, sem ERROR nem WARNING;
+  NOTE residual apenas de prazo de submissão ao CRAN (`Days since last update`).
+- `develop/planejamento.md` enxugado para o padrão de entrega de adaptadores e as regras
+  permanentes, sem itens de migração pendentes.

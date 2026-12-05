@@ -1,18 +1,27 @@
 # Migração Deep ++ — daltoolboxdp
 
 Este pacote R preserva os contratos S3 e delega a implementação Python pública ao
-`pydaltoolboxdp` por `reticulate`. A migração ocorre família por família; nenhum backend
-embarcado é removido antes dos gates legado↔novo e Python direto↔R ficarem verdes.
+`pydaltoolboxdp` por `reticulate`. Nenhum backend Python é embarcado: novas implementações
+nascem em `pydaltoolboxdp` e aqui entram apenas adaptadores finos.
 
-## Pendente
+Não há itens de migração pendentes: as famílias Deep ++ e os 7 modelos pós-`1.0.0`
+(`ts_gru`, `ts_tcn`, `ts_nbeats`, `ts_patchtst`, `torch_tab_resnet`, `torch_tab_fttransformer`,
+`han_tranad`) foram migrados, `inst/python` foi removido e o pacote está em `1.10.717`
+pareado com `pydaltoolboxdp 1.7.707`. Ver `historico.md`.
 
-- definir o escopo do próximo marco; a migração Deep ++ e a reestruturação dos notebooks
-  estão concluídas, e `pydaltoolboxdp==0.6.0` está publicado.
+## Padrão de entrega — novo adaptador Deep ++
 
-Os exemplos concretos Deep ++ ficam em `daltoolboxdp` e `pydaltoolboxdp`. Se forem encontrados
-em daltoolbox, tspredit ou harbinger, serão transferidos no marco da respectiva família.
+A cada modelo novo em `pydaltoolboxdp`, adicionar aqui o adaptador S3 fino (`fit` / `predict` /
+`encode` / `detect` conforme a família) via `reticulate`, com documentação `.Rd` regenerada por
+`roxygen2::roxygenise()`, `NAMESPACE` e `DESCRIPTION` atualizados (versão no padrão Boeing e
+mínimo de `pydaltoolboxdp`), gate `reticulate` exato a `1e-7` em `develop/parity/`, testes
+`testthat`, exemplos R pareados e `R CMD check` limpo.
 
-As famílias previstas foram migradas e `inst/python` foi removido. Novas implementações
-Python devem nascer em `pydaltoolboxdp`, mantendo aqui somente adaptadores reticulate.
+## Regras permanentes
 
-Não publicar, commitar ou fazer push sem autorização explícita do Eduardo.
+- Os exemplos concretos Deep ++ ficam em `daltoolboxdp` e `pydaltoolboxdp`; se aparecerem em
+  `daltoolbox`, `tspredit` ou `harbinger`, são transferidos no marco da respectiva família.
+- Implementações Python nascem em `pydaltoolboxdp`; aqui ficam apenas adaptadores `reticulate`.
+- Bug em qualquer lado: localizar nos dois; pedir confirmação antes de corrigir.
+- Mesma entrada/split/seed nos dois lados; gate exato a `1e-7`, com evidência.
+- Não publicar, commitar ou fazer push sem autorização explícita do Eduardo.
