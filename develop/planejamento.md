@@ -24,4 +24,12 @@ mínimo de `pydaltoolboxdp`), gate `reticulate` exato a `1e-7` em `develop/parit
 - Implementações Python nascem em `pydaltoolboxdp`; aqui ficam apenas adaptadores `reticulate`.
 - Bug em qualquer lado: localizar nos dois; pedir confirmação antes de corrigir.
 - Mesma entrada/split/seed nos dois lados; gate exato a `1e-7`, com evidência.
+- **Autoridade de documentação e paridade:** a documentação normativa de paridade
+  (`../../pydaltoolbox/develop/parity.md` + `../../pydaltoolboxdp/develop/parity.md`) e de
+  documentação/auditoria (`../../pydaltoolboxdp/develop/documentation_authority.md`) é governada
+  pela versão em Python.
+- **Versionamento conduzido pelo Python (Boeing):** o pacote Python (`pydaltoolboxdp`) lidera a
+  sequência Boeing (sempre ao menos uma sequência à frente do R, salvo quando já adiante). A cada
+  atualização do R no CRAN, a versão R sobe para igualar a versão Python vigente; o próximo avanço
+  volta a iniciar no Python.
 - Não publicar, commitar ou fazer push sem autorização explícita do Eduardo.
