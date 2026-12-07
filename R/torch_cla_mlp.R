@@ -29,6 +29,9 @@
 #' @param weight_decay Numeric. L2 regularization.
 #' @param reshuffle_freq Integer. Epoch interval for resampling dynamic validation splits. Default is 1.
 #' @param incremental Logical. Whether repeated calls to `fit()` continue training from existing weights (`TRUE`, default) or reinitialize the model from scratch (`FALSE`).
+#' @references
+#' Goodfellow, I., Bengio, Y., & Courville, A. (2016). Deep Learning. MIT Press, chapter 6.
+#' Paszke, A., et al. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. NeurIPS 32.
 #' @examples
 #' \dontrun{
 #' library(daltoolboxdp)

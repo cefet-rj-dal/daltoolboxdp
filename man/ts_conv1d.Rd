@@ -126,3 +126,8 @@ model <- ts_conv1d(
 )
 }
 }
+\references{
+Bai, S., Kolter, J. Z., & Koltun, V. (2018). An Empirical Evaluation of Generic Convolutional and Recurrent
+Networks for Sequence Modeling. arXiv:1803.01271.
+Paszke, A., et al. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. NeurIPS 32.
+}

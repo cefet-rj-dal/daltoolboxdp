@@ -91,3 +91,8 @@ mean((X - X_hat)^2)
 # See:
 # https://github.com/cefet-rj-dal/daltoolbox/blob/main/autoencoder/autoenc_conv_ed.md
 }
+\references{
+Masci, J., Meier, U., Ciresan, D., & Schmidhuber, J. (2011). Stacked Convolutional Auto-Encoders
+for Hierarchical Feature Extraction. ICANN 2011.
+Paszke, A., et al. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. NeurIPS 32.
+}

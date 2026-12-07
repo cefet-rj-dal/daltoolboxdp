@@ -47,6 +47,10 @@
 #' @param reshuffle_freq Integer. Epoch interval for resampling dynamic validation splits. Default is 1.
 #' @param incremental Logical. Whether repeated calls to `fit()` continue training from existing weights (`TRUE`, default) or reinitialize the model from scratch (`FALSE`).
 #' @return A `ts_conv1d` object.
+#' @references
+#' Bai, S., Kolter, J. Z., & Koltun, V. (2018). An Empirical Evaluation of Generic Convolutional and Recurrent
+#' Networks for Sequence Modeling. arXiv:1803.01271.
+#' Paszke, A., et al. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. NeurIPS 32.
 #' @examples
 #' \dontrun{
 #' library(daltoolboxdp)
