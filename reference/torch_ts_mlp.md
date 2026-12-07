@@ -157,6 +157,13 @@ receives supervised lag matrices and
 numeric vector, even when upstream time-series wrappers attach auxiliary
 metadata to forecast objects.
 
+## References
+
+Zhang, G., Patuwo, B. E., & Hu, M. Y. (1998). Forecasting with
+artificial neural networks: The state of the art. International Journal
+of Forecasting, 14(1), 35-62. Paszke, A., et al. (2019). PyTorch: An
+Imperative Style, High-Performance Deep Learning Library. NeurIPS 32.
+
 ## Examples
 
 ``` r
