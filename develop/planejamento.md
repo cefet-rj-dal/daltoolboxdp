@@ -26,7 +26,7 @@ mínimo de `pydaltoolboxdp`), gate `reticulate` exato a `1e-7` em `develop/parit
 - Mesma entrada/split/seed nos dois lados; gate exato a `1e-7`, com evidência.
 - **Autoridade de documentação e paridade:** a documentação normativa de paridade
   (`../../pydaltoolbox/develop/parity.md` + `../../pydaltoolboxdp/develop/parity.md`) e de
-  documentação/auditoria (`../../pydaltoolboxdp/develop/documentation_authority.md`) é governada
+  documentação/auditoria (`../../pydaltoolboxdp/develop/parity.md` (§4)) é governada
   pela versão em Python.
 - **Versionamento conduzido pelo Python (Boeing):** o pacote Python (`pydaltoolboxdp`) lidera a
   sequência Boeing (sempre ao menos uma sequência à frente do R, salvo quando já adiante). A cada
