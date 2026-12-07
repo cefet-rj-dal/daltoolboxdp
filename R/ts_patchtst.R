@@ -173,6 +173,8 @@ do_fit.ts_patchtst <- function(obj, x, y) {
       reshuffle_freq = obj$reshuffle_freq,
       incremental = isTRUE(obj$incremental)
     )
+  } else {
+    obj <- .sync_py_model(obj)
   }
 
   obj$model$fit(as.data.frame(x), as.vector(y))

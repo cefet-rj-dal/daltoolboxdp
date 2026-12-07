@@ -140,6 +140,8 @@ fit.han_tranad <- function(obj, data, ...) {
       reshuffle_freq = obj$reshuffle_freq,
       incremental = isTRUE(obj$incremental)
     )
+  } else {
+    obj <- .sync_py_model(obj)
   }
 
   obj$model$fit(as.numeric(data))

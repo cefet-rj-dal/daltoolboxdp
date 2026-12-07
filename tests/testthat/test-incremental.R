@@ -328,3 +328,79 @@ test_that("han_tranad supports incremental = TRUE and FALSE", {
   tr_reset <- daltoolbox::fit(tr_reset, serie)
   expect_false(identical(rid1, reticulate::py_id(tr_reset$model$model)))
 })
+
+test_that("mutated R training parameters propagate to Python on repeated fit()", {
+  skip_if_not(reticulate::py_module_available("pydaltoolboxdp"))
+
+  # MLP: 20 epochs -> mutate epochs to 5 (double, as heimdall does) + batch_size + incremental
+  iris_df <- datasets::iris
+  slevels <- levels(iris_df$Species)
+  mlp <- torch_cla_mlp(
+    attribute = "Species", slevels = slevels, input_size = 4L,
+    hidden_sizes = 8L, dropout = 0, epochs = 20L, batch_size = 32L
+  )
+  mlp <- daltoolbox::fit(mlp, iris_df)
+  net_id <- reticulate::py_id(mlp$model$model)
+  expect_equal(as.integer(mlp$epochs_done), 20L)
+  expect_length(mlp$train_loss_hist, 20L)
+
+  mlp$epochs <- 5
+  mlp$batch_size <- 16
+  mlp <- daltoolbox::fit(mlp, iris_df)
+  expect_identical(reticulate::py_id(mlp$model$model), net_id)
+  expect_equal(as.integer(mlp$epochs_done), 5L)
+  expect_length(mlp$train_loss_hist, 5L)
+  expect_equal(as.integer(mlp$model$batch_size), 16L)
+
+  mlp$incremental <- FALSE
+  mlp$epochs <- 3
+  mlp <- daltoolbox::fit(mlp, iris_df)
+  expect_false(identical(reticulate::py_id(mlp$model$model), net_id))
+  expect_equal(as.integer(mlp$epochs_done), 3L)
+
+  # Autoencoder: 20 epochs -> mutate epochs & num_epochs to 5 (heimdall slct_ae pattern)
+  set.seed(42)
+  X <- matrix(runif(120, 0.1, 0.9), nrow = 20, ncol = 6)
+  ae <- autoenc_ed(6L, 2L, encoder_hidden_sizes = 8L, epochs = 20L, batch_size = 8L)
+  ae <- daltoolbox::fit(ae, X)
+  ae_id <- reticulate::py_id(ae$model$model)
+  expect_length(ae$train_loss, 20L)
+
+  ae$epochs <- ae$num_epochs <- 5
+  ae <- daltoolbox::fit(ae, X)
+  expect_identical(reticulate::py_id(ae$model$model), ae_id)
+  expect_length(ae$train_loss, 5L)
+
+  # Mutating only epochs on a subsequent fit must still work and stay consistent
+  ae$epochs <- 3
+  ae <- daltoolbox::fit(ae, X)
+  expect_identical(reticulate::py_id(ae$model$model), ae_id)
+  expect_length(ae$train_loss, 3L)
+
+  # Gradient boosting: mutating n_estimators between incremental fits
+  iris_enc <- iris_df
+  iris_enc$species_encoded <- as.integer(as.factor(iris_enc$Species))
+  iris_enc <- iris_enc[, !names(iris_enc) %in% "Species"]
+  gb <- skcla_gb("species_encoded", slevels, n_estimators = 10L)
+  gb <- daltoolbox::fit(gb, iris_enc)
+  expect_equal(nrow(gb$model$model$estimators_), 10L)
+  gb$n_estimators <- 5
+  gb <- daltoolbox::fit(gb, iris_enc)
+  expect_equal(nrow(gb$model$model$estimators_), 15L)
+
+  # Time series: mutating epochs between incremental fits
+  y <- sin(seq(0, 4 * pi, length.out = 30))
+  ts_mat <- tspredit::ts_data(y, 5)
+  io <- tspredit::ts_projection(ts_mat)
+  lstm <- ts_lstm(
+    tspredit::ts_norm_gminmax(), input_size = 4L, hidden_size = 4L,
+    epochs = 6L, batch_size = 8L
+  )
+  lstm <- daltoolbox::fit(lstm, x = io$input, y = io$output)
+  lstm_id <- reticulate::py_id(lstm$model$network)
+  expect_equal(as.integer(lstm$epochs_done), 6L)
+  lstm$epochs <- 2
+  lstm <- daltoolbox::fit(lstm, x = io$input, y = io$output)
+  expect_identical(reticulate::py_id(lstm$model$network), lstm_id)
+  expect_equal(as.integer(lstm$epochs_done), 2L)
+})

@@ -208,6 +208,8 @@ fit.torch_tab_resnet <- function(obj, data, ...) {
         reshuffle_freq = obj$reshuffle_freq,
         incremental = isTRUE(obj$incremental)
       )
+    } else {
+      obj <- .sync_py_model(obj)
     }
 
     obj$model$fit(df_train)
@@ -262,6 +264,8 @@ fit.torch_tab_resnet <- function(obj, data, ...) {
         reshuffle_freq = obj$reshuffle_freq,
         incremental = isTRUE(obj$incremental)
       )
+    } else {
+      obj <- .sync_py_model(obj)
     }
 
     train_data <- cbind(x_train, df_train[, obj$attribute, drop = FALSE])

@@ -1,6 +1,6 @@
 Package: daltoolboxdp
 Title: Deep ++ Extensions for 'daltoolbox'
-Version: 1.10.717
+Version: 1.10.737
 Authors@R: 
   c(    person(given = "Eduardo", family = "Ogasawara", role = c("aut", "ths", "cre"), 
                email = "eogasawara@ieee.org", comment = c(ORCID = "0000-0002-0466-0626")),
@@ -39,7 +39,7 @@ Config/testthat/edition: 3
 Config/reticulate:
   list(
     packages = list(
-      list(package = "pydaltoolboxdp", version = ">=1.7.707")
+      list(package = "pydaltoolboxdp", version = ">=1.10.737")
     )
   )  
 Config/roxygen2/version: 8.1.1

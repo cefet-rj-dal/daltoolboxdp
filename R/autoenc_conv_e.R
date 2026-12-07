@@ -103,6 +103,8 @@ fit.autoenc_conv_e <- function(obj, data, return_loss = FALSE, ...) {
       reshuffle_freq = as.integer(obj$reshuffle_freq),
       incremental = isTRUE(obj$incremental)
     )
+  } else {
+    obj <- .sync_py_model(obj)
   }
 
   obj$model$fit(data)

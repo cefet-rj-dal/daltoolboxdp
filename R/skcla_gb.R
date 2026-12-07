@@ -77,6 +77,8 @@ fit.skcla_gb <- function(obj, data, ...) {
       loss = obj$loss,
       incremental = isTRUE(obj$incremental)
     )
+  } else {
+    obj <- .sync_py_model(obj)
   }
 
   prepared <- prepare_skcla_fit(obj, data)
