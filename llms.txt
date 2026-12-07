@@ -1,0 +1,157 @@
+# ![Logo do pacote daltoolboxdp](https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/master/inst/logo.png) DAL Toolbox Deep ++
+
+daltoolboxdp provides the **Deep ++** extension layer for `daltoolbox`,
+with emphasis on deep learning and advanced modeling. In the package
+name, `dp` stands for **Deep ++**.
+
+It currently focuses on:
+
+- Deep learning models backed by `torch`
+- Scikit-learn classifiers exposed through the `daltoolbox` API
+- Time-series forecasting models backed by Python
+- Integration of Python model objects into the `daltoolbox` architecture
+
+These capabilities rely on the `reticulate` bridge. The algorithms are
+implemented once in the companion Python package `pydaltoolboxdp`; this
+R package preserves the object and workflow conventions of `daltoolbox`
+while delegating training, encoding, and prediction to those public
+Python classes.
+
+The architecture is inspired by the **Experiment Lines** approach, which
+promotes modularity, extensibility, and interoperability across tools.  
+More information on Experiment Lines is available in [Ogasawara et
+al. (2009)](https://doi.org/10.1007/978-3-642-02279-1_20).
+
+------------------------------------------------------------------------
+
+# Examples
+
+The example set is organized by topic and generated from the source
+files under `notebooks/`. If you are exploring the package for the first
+time, start from the rendered indexes under `examples/`.
+
+The current topics are organized around these questions:
+
+- Which Python-backed autoencoder should I use to compress time-series
+  windows?
+- How do gradient boosting and PyTorch classification fit the
+  `daltoolbox` architecture?
+- Which Python-backed regression wrappers are available for numeric
+  prediction?
+- How do the time-series examples cover both representation learning and
+  direct forecasting?
+- How do Deep ++ predictors and autoencoders detect anomalies and regime
+  changes?
+
+Rendered examples are available in the
+[examples](https://github.com/cefet-rj-dal/daltoolboxdp/tree/main/examples/)
+collection, with thematic subcollections:
+
+- Autoencoders - autoencoders for time-series windows: simple,
+  convolutional, denoising, LSTM, stacked, variational, and adversarial
+  variants, in both encode and encode-decode forms.
+- Classification - classification wrappers backed by Python libraries,
+  including scikit-learn gradient boosting and PyTorch neural models
+  (MLP, tabular ResNet, and FT-Transformer).
+- Regression - regression wrappers backed by Python libraries, including
+  the PyTorch MLP, tabular ResNet, and FT-Transformer regressors.
+- Time Series - time-series examples for encoding, reconstruction, and
+  direct forecasting with PyTorch models (MLP, Conv1D, GRU, LSTM, TCN,
+  N-BEATS, and PatchTST).
+- Anomalies - LSTM/Conv1D residual detectors, seven autoencoder
+  reconstruction variants, and the TranAD transformer detector.
+- Change Points - adaptive Waypoint with dense, LSTM, and convolutional
+  autoencoders.
+
+------------------------------------------------------------------------
+
+# Installation
+
+You can install the latest stable version from CRAN:
+
+``` r
+
+install.packages("daltoolboxdp")
+```
+
+To install the development version from GitHub:
+
+``` r
+
+# install.packages("pak")
+pak::pak("cefet-rj-dal/daltoolboxdp")
+```
+
+`daltoolboxdp` delegates its Python backend to
+[`pydaltoolboxdp`](https://pypi.org/project/pydaltoolboxdp/) through
+`reticulate`. All PyTorch-backed models support incremental learning via
+`incremental = TRUE` (the default), preserving weights across successive
+`fit()` calls.
+
+------------------------------------------------------------------------
+
+# Bug reports and feature requests
+
+Please report issues or suggest new features via:
+
+- [GitHub Issues](https://github.com/cefet-rj-dal/daltoolboxdp/issues)
+
+# Package index
+
+## All functions
+
+- [`autoenc_adv_e()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_adv_e.md)
+  : Adversarial Autoencoder - Encode
+- [`autoenc_adv_ed()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_adv_ed.md)
+  : Adversarial Autoencoder - Encode-Decode
+- [`autoenc_conv_e()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_conv_e.md)
+  : Convolutional Autoencoder - Encode
+- [`autoenc_conv_ed()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_conv_ed.md)
+  : Convolutional Autoencoder - Encode-Decode
+- [`autoenc_denoise_e()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_denoise_e.md)
+  : Denoising Autoencoder - Encode
+- [`autoenc_denoise_ed()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_denoise_ed.md)
+  : Denoising Autoencoder - Encode-Decode
+- [`autoenc_e()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_e.md)
+  : Autoencoder - Encode
+- [`autoenc_ed()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_ed.md)
+  : Autoencoder - Encode-Decode
+- [`autoenc_lstm_e()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_lstm_e.md)
+  : LSTM Autoencoder - Encode
+- [`autoenc_lstm_ed()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_lstm_ed.md)
+  : LSTM Autoencoder - Encode-Decode
+- [`autoenc_stacked_e()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_stacked_e.md)
+  : Stacked Autoencoder - Encode
+- [`autoenc_stacked_ed()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_stacked_ed.md)
+  : Stacked Autoencoder - Encode-Decode
+- [`autoenc_variational_e()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_variational_e.md)
+  : Variational Autoencoder - Encode
+- [`autoenc_variational_ed()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_variational_ed.md)
+  : Variational Autoencoder - Encode-Decode
+- [`han_tranad()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/han_tranad.md)
+  : TranAD Anomaly Detector
+- [`skcla_gb()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/skcla_gb.md)
+  : Gradient Boosting Classifier
+- [`torch_cla_mlp()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/torch_cla_mlp.md)
+  : PyTorch MLP Classifier
+- [`torch_reg_mlp()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/torch_reg_mlp.md)
+  : PyTorch MLP Regressor
+- [`torch_tab_fttransformer()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/torch_tab_fttransformer.md)
+  : PyTorch Tabular FT-Transformer
+- [`torch_tab_resnet()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/torch_tab_resnet.md)
+  : PyTorch Tabular ResNet
+- [`torch_ts_mlp()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/torch_ts_mlp.md)
+  : PyTorch Time-Series MLP
+- [`ts_conv1d()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/ts_conv1d.md)
+  : Conv1D
+- [`ts_gru()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/ts_gru.md)
+  : GRU
+- [`ts_lstm()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/ts_lstm.md)
+  : LSTM
+- [`ts_nbeats()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/ts_nbeats.md)
+  : N-BEATS
+- [`ts_patchtst()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/ts_patchtst.md)
+  : PatchTST
+- [`ts_tcn()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/ts_tcn.md)
+  : TCN
+
