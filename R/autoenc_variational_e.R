@@ -38,8 +38,8 @@
 #' @return A `autoenc_variational_e` object.
 #'
 #' @references
-#' Kingma, D. P., & Welling, M. (2014). Auto-Encoding Variational Bayes.
-#'
+#' Kingma, D. P., and Welling, M. (2014). Auto-Encoding Variational Bayes.
+#' ICLR.
 #' @examples
 #' \dontrun{
 #' X <- matrix(rnorm(1000), nrow = 50, ncol = 20)

@@ -92,5 +92,7 @@ Z  <- daltoolbox::transform(ae, X)   # 50 x 5 encodings
 # https://github.com/cefet-rj-dal/daltoolbox/blob/main/autoencoder/autoenc_conv_e.md
 }
 \references{
-Masci, J., Meier, U., Ciresan, D., & Schmidhuber, J. (2011). Stacked Convolutional Auto-Encoders.
+Masci, J., Meier, U., Ciresan, D., and Schmidhuber, J. (2011). Stacked
+Convolutional Auto-Encoders for Hierarchical Feature Extraction. ICANN 2011,
+52-59.
 }

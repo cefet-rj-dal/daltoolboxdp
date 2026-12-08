@@ -44,8 +44,8 @@
 #' @param incremental Logical. Whether repeated calls to `fit()` continue training from existing weights (`TRUE`, default) or reinitialize the model from scratch (`FALSE`).
 #' @return A `ts_lstm` object.
 #' @references
-#' Hochreiter, S., & Schmidhuber, J. (1997). Long Short-Term Memory. Neural Computation, 9(8), 1735-1780.
-#' Paszke, A., et al. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. NeurIPS 32.
+#' Hochreiter, S., and Schmidhuber, J. (1997). Long Short-Term Memory. Neural
+#' Computation, 9(8):1735-1780. Paszke, A., et al. (2019). PyTorch. NeurIPS 32.
 #' @examples
 #' \dontrun{
 #' library(daltoolboxdp)

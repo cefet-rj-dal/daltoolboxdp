@@ -120,6 +120,7 @@ model <- ts_tcn(
 }
 }
 \references{
-Bai, S., Kolter, J. Z., & Koltun, V. (2018). An Empirical Evaluation of Generic Convolutional
-and Recurrent Networks for Sequence Modeling. \emph{arXiv:1803.01271}.
+Bai, S., Kolter, J. Z., & Koltun, V. (2018). An Empirical Evaluation of
+Generic Convolutional and Recurrent Networks for Sequence Modeling.
+arXiv:1803.01271. Paszke, A., et al. (2019). PyTorch. NeurIPS 32.
 }

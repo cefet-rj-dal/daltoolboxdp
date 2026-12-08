@@ -41,8 +41,8 @@
 #' @return A `autoenc_adv_e` object.
 #'
 #' @references
-#' Makhzani, A., Shlens, J., Jaitly, N., Goodfellow, I., & Frey, B. (2016). Adversarial Autoencoders.
-#'
+#' Makhzani, A., Shlens, J., Jaitly, N., Goodfellow, I., and Frey, B. (2016).
+#' Adversarial Autoencoders. ICLR Workshop.
 #' @examples
 #' \dontrun{
 #' X <- matrix(rnorm(1000), nrow = 50, ncol = 20)

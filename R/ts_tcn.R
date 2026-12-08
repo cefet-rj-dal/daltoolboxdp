@@ -17,9 +17,9 @@
 #' objects.
 #'
 #' @references
-#' Bai, S., Kolter, J. Z., & Koltun, V. (2018). An Empirical Evaluation of Generic Convolutional
-#' and Recurrent Networks for Sequence Modeling. *arXiv:1803.01271*.
-#'
+#' Bai, S., Kolter, J. Z., & Koltun, V. (2018). An Empirical Evaluation of
+#' Generic Convolutional and Recurrent Networks for Sequence Modeling.
+#' arXiv:1803.01271. Paszke, A., et al. (2019). PyTorch. NeurIPS 32.
 #' @param preprocess Optional preprocessing/normalization object.
 #' @param input_size Integer. Number of lagged inputs per training example.
 #' @param input_map Lag-selection strategy object, typically created by

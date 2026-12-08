@@ -104,5 +104,6 @@ dim(Z)
 
 }
 \references{
-Hochreiter, S., & Schmidhuber, J. (1997). Long Short-Term Memory.
+Hochreiter, S., and Schmidhuber, J. (1997). Long Short-Term Memory. Neural
+Computation, 9(8), 1735-1780.
 }

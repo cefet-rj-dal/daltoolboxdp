@@ -34,8 +34,8 @@
 #' @return A `autoenc_lstm_e` object.
 #'
 #' @references
-#' Hochreiter, S., & Schmidhuber, J. (1997). Long Short-Term Memory.
-#'
+#' Hochreiter, S., and Schmidhuber, J. (1997). Long Short-Term Memory. Neural
+#' Computation, 9(8), 1735-1780.
 #' @examples
 #' \dontrun{
 #' X <- matrix(rnorm(1000), nrow = 50, ncol = 20)

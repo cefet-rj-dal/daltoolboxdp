@@ -117,5 +117,6 @@ X_hat <- daltoolbox::transform(ae, X)
 
 }
 \references{
-Makhzani, A. et al. (2016). Adversarial Autoencoders.
+Makhzani, A., Shlens, J., Jaitly, N., Goodfellow, I., and Frey, B. (2016).
+Adversarial Autoencoders. ICLR Workshop.
 }

@@ -123,5 +123,6 @@ Z <- daltoolbox::transform(ae, X)
 
 }
 \references{
-Makhzani, A., Shlens, J., Jaitly, N., Goodfellow, I., & Frey, B. (2016). Adversarial Autoencoders.
+Makhzani, A., Shlens, J., Jaitly, N., Goodfellow, I., and Frey, B. (2016).
+Adversarial Autoencoders. ICLR Workshop.
 }

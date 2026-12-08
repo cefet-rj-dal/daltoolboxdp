@@ -15,7 +15,8 @@
 #' @return A `skcla_gb` classifier object.
 #'
 #' @references
-#' Friedman, J. H. (2001). Greedy Function Approximation: A Gradient Boosting Machine.
+#' Friedman, J. H. (2001). Greedy Function Approximation: A Gradient Boosting
+#' Machine. Annals of Statistics, 29(5):1189-1232.
 #' @examples
 #' \dontrun{
 #' data(iris)

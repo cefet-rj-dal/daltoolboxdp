@@ -25,8 +25,10 @@
 #'@param incremental Logical. Whether repeated calls to `fit()` continue training from existing weights (`TRUE`, default) or reinitialize the model from scratch (`FALSE`).
 #'@return A `autoenc_conv_e` object.
 #'
-#'@references
-#' Masci, J., Meier, U., Ciresan, D., & Schmidhuber, J. (2011). Stacked Convolutional Auto-Encoders.
+#' @references
+#' Masci, J., Meier, U., Ciresan, D., and Schmidhuber, J. (2011). Stacked
+#' Convolutional Auto-Encoders for Hierarchical Feature Extraction. ICANN 2011,
+#' 52-59.
 #'@examples
 #'\dontrun{
 #'# Conv1D-based encoder expects data reshaped internally to (n, 1, input_size)

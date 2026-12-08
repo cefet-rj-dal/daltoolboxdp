@@ -141,10 +141,10 @@ reg <- torch_tab_fttransformer(
 }
 }
 \references{
-Gorishniy, Y., Rubachev, I., Khrulkov, V., & Babenko, A. (2021). Revisiting Deep Learning
-Models for Tabular Data. \emph{Advances in Neural Information Processing Systems (NeurIPS 2021)}, 34.
-
-Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., &
-Polosukhin, I. (2017). Attention Is All You Need. \emph{Advances in Neural Information Processing
-Systems (NeurIPS 2017)}, 30.
+Gorishniy, Y., Rubachev, I., Khrulkov, V., & Babenko, A. (2021). Revisiting
+Deep Learning Models for Tabular Data. Advances in Neural Information
+Processing Systems (NeurIPS 2021), 34. Vaswani, A., Shazeer, N., Parmar, N.,
+Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017).
+Attention Is All You Need. Advances in Neural Information Processing Systems
+(NeurIPS 2017), 30. Paszke, A., et al. (2019). PyTorch. NeurIPS 32.
 }

@@ -108,5 +108,7 @@ dim(Z)
 
 }
 \references{
-Vincent, P., Larochelle, H., Bengio, Y., & Manzagol, P. A. (2008). Extracting and Composing Robust Features with Denoising Autoencoders.
+Vincent, P., Larochelle, H., Bengio, Y., and Manzagol, P. A. (2008).
+Extracting and Composing Robust Features with Denoising Autoencoders.
+Proceedings of ICML 2008, 1096-1103.
 }

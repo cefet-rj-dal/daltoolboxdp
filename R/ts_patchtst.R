@@ -17,14 +17,13 @@
 #' objects.
 #'
 #' @references
-#' Nie, Y., Nguyen, N. H., Sinthong, P., & Kalagnanam, J. (2023). A Time Series is Worth 64
-#' Words: Long-term Forecasting with Transformers. *International Conference on Learning
-#' Representations (ICLR 2023)*.
-#'
-#' Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., &
-#' Polosukhin, I. (2017). Attention Is All You Need. *Advances in Neural Information Processing
-#' Systems (NeurIPS 2017)*, 30.
-#'
+#' Nie, Y., Nguyen, N. H., Sinthong, P., & Kalagnanam, J. (2023). A Time Series
+#' is Worth 64 Words: Long-term Forecasting with Transformers. International
+#' Conference on Learning Representations (ICLR 2023). Vaswani, A., Shazeer,
+#' N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &
+#' Polosukhin, I. (2017). Attention Is All You Need. Advances in Neural
+#' Information Processing Systems (NeurIPS 2017), 30. Paszke, A., et al.
+#' (2019). PyTorch. NeurIPS 32.
 #' @param preprocess Optional preprocessing/normalization object.
 #' @param input_size Integer. Number of lagged inputs per training example.
 #' @param input_map Lag-selection strategy object, typically created by

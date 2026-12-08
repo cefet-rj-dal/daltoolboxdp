@@ -11,13 +11,12 @@
 #' vector.
 #'
 #' @references
-#' Gorishniy, Y., Rubachev, I., Khrulkov, V., & Babenko, A. (2021). Revisiting Deep Learning
-#' Models for Tabular Data. *Advances in Neural Information Processing Systems (NeurIPS 2021)*, 34.
-#'
-#' He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep Residual Learning for Image Recognition.
-#' *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2016)*,
-#' pp. 770-778.
-#'
+#' Gorishniy, Y., Rubachev, I., Khrulkov, V., & Babenko, A. (2021). Revisiting
+#' Deep Learning Models for Tabular Data. Advances in Neural Information
+#' Processing Systems (NeurIPS 2021), 34. He, K., Zhang, X., Ren, S., & Sun, J.
+#' (2016). Deep Residual Learning for Image Recognition. Proceedings of the
+#' IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2016),
+#' pp. 770–778. Paszke, A., et al. (2019). PyTorch. NeurIPS 32.
 #' @param attribute Target attribute name.
 #' @param slevels Optional vector with valid class labels. When provided, creates a classification
 #'   model; when `NULL`, creates a regression model.

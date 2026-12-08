@@ -16,14 +16,14 @@
 #' objects.
 #'
 #' @references
-#' Cho, K., van Merriënboer, B., Gulcehre, C., Bahdanau, D., Bougares, F., Schwenk, H., &
-#' Bengio, Y. (2014). Learning Phrase Representations using RNN Encoder-Decoder for Statistical
-#' Machine Translation. *Proceedings of EMNLP 2014*, pp. 1724-1734.
-#'
-#' Chung, J., Gulcehre, C., Cho, K., & Bengio, Y. (2014). Empirical Evaluation of Gated
-#' Recurrent Neural Networks on Sequence Modeling. *NeurIPS 2014 Workshop on Deep Learning*
-#' (arXiv:1412.3555).
-#'
+#' Cho, K., van Merriënboer, B., Gulcehre, C., Bahdanau, D., Bougares, F.,
+#' Schwenk, H., & Bengio, Y. (2014). Learning Phrase Representations using RNN
+#' Encoder–Decoder for Statistical Machine Translation. Proceedings of the 2014
+#' Conference on Empirical Methods in Natural Language Processing (EMNLP), pp.
+#' 1724–1734. Chung, J., Gulcehre, C., Cho, K., & Bengio, Y. (2014). Empirical
+#' Evaluation of Gated Recurrent Neural Networks on Sequence Modeling. NeurIPS
+#' 2014 Workshop on Deep Learning (arXiv:1412.3555). Paszke, A., et al. (2019).
+#' PyTorch. NeurIPS 32.
 #' @param preprocess Optional preprocessing/normalization object.
 #' @param input_size Integer. Number of lagged inputs per training example.
 #' @param input_map Lag-selection strategy object, typically created by

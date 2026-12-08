@@ -16,10 +16,10 @@
 #' objects.
 #'
 #' @references
-#' Oreshkin, B. N., Carpov, D., Chapados, N., & Bengio, Y. (2020). N-BEATS: Neural basis
-#' expansion analysis for interpretable time series forecasting. *International Conference on
-#' Learning Representations (ICLR 2020)*.
-#'
+#' Oreshkin, B. N., Carpov, D., Chapados, N., & Bengio, Y. (2020). N-BEATS:
+#' Neural basis expansion analysis for interpretable time series forecasting.
+#' International Conference on Learning Representations (ICLR 2020). Paszke,
+#' A., et al. (2019). PyTorch. NeurIPS 32.
 #' @param preprocess Optional preprocessing/normalization object.
 #' @param input_size Integer. Number of lagged inputs per training example.
 #' @param input_map Lag-selection strategy object, typically created by

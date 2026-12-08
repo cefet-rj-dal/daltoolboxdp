@@ -127,7 +127,8 @@ model <- ts_nbeats(
 }
 }
 \references{
-Oreshkin, B. N., Carpov, D., Chapados, N., & Bengio, Y. (2020). N-BEATS: Neural basis
-expansion analysis for interpretable time series forecasting. \emph{International Conference on
-Learning Representations (ICLR 2020)}.
+Oreshkin, B. N., Carpov, D., Chapados, N., & Bengio, Y. (2020). N-BEATS:
+Neural basis expansion analysis for interpretable time series forecasting.
+International Conference on Learning Representations (ICLR 2020). Paszke,
+A., et al. (2019). PyTorch. NeurIPS 32.
 }

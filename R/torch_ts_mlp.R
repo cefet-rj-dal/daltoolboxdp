@@ -38,9 +38,9 @@
 #' @param incremental Logical. Whether repeated calls to `fit()` continue training from existing weights (`TRUE`, default) or reinitialize the model from scratch (`FALSE`).
 #' @return A `torch_ts_mlp` object.
 #' @references
-#' Zhang, G., Patuwo, B. E., & Hu, M. Y. (1998). Forecasting with artificial neural networks: The state of the art.
-#' International Journal of Forecasting, 14(1), 35-62.
-#' Paszke, A., et al. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. NeurIPS 32.
+#' Zhang, G., Patuwo, B. E., and Hu, M. Y. (1998). Forecasting with artificial
+#' neural networks: The state of the art. International Journal of Forecasting,
+#' 14(1):35-62. Paszke, A., et al. (2019). PyTorch. NeurIPS 32.
 #' @examples
 #' \dontrun{
 #' library(daltoolboxdp)
