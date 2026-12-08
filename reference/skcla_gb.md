@@ -76,7 +76,7 @@ Tree Boosting
 ## References
 
 Friedman, J. H. (2001). Greedy Function Approximation: A Gradient
-Boosting Machine.
+Boosting Machine. Annals of Statistics, 29(5):1189-1232.
 
 ## Examples
 

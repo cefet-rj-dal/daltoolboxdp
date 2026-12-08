@@ -130,8 +130,9 @@ A `autoenc_conv_e` object.
 
 ## References
 
-Masci, J., Meier, U., Ciresan, D., & Schmidhuber, J. (2011). Stacked
-Convolutional Auto-Encoders.
+Masci, J., Meier, U., Ciresan, D., and Schmidhuber, J. (2011). Stacked
+Convolutional Auto-Encoders for Hierarchical Feature Extraction. ICANN
+2011, 52-59.
 
 ## Examples
 

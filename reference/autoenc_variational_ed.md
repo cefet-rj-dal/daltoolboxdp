@@ -143,7 +143,8 @@ A `autoenc_variational_ed` object.
 
 ## References
 
-Kingma, D. P., & Welling, M. (2014). Auto-Encoding Variational Bayes.
+Kingma, D. P., and Welling, M. (2014). Auto-Encoding Variational Bayes.
+ICLR.
 
 ## Examples
 

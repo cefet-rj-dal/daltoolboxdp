@@ -159,10 +159,10 @@ metadata to forecast objects.
 
 ## References
 
-Zhang, G., Patuwo, B. E., & Hu, M. Y. (1998). Forecasting with
+Zhang, G., Patuwo, B. E., and Hu, M. Y. (1998). Forecasting with
 artificial neural networks: The state of the art. International Journal
-of Forecasting, 14(1), 35-62. Paszke, A., et al. (2019). PyTorch: An
-Imperative Style, High-Performance Deep Learning Library. NeurIPS 32.
+of Forecasting, 14(1):35-62. Paszke, A., et al. (2019). PyTorch. NeurIPS
+32.
 
 ## Examples
 

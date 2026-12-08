@@ -26,12 +26,12 @@ Source:
 
 Ogasawara E, Salles D, Carvalho E, Lima J, Kongevold J, Tavares L
 (2026). *daltoolboxdp: Deep ++ Extensions for 'daltoolbox'*. R package
-version 1.10.737, <https://cefet-rj-dal.github.io/daltoolboxdp/>.
+version 1.10.747, <https://cefet-rj-dal.github.io/daltoolboxdp/>.
 
     @Manual{,
       title = {daltoolboxdp: Deep ++ Extensions for 'daltoolbox'},
       author = {Eduardo Ogasawara and Diego Salles and Erich Carvalho and Janio Lima and Joao Kongevold and Lucas Tavares},
       year = {2026},
-      note = {R package version 1.10.737},
+      note = {R package version 1.10.747},
       url = {https://cefet-rj-dal.github.io/daltoolboxdp/},
     }

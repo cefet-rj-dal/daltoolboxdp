@@ -175,8 +175,8 @@ defaults of the Python implementation.
 
 ## References
 
-Makhzani, A., Shlens, J., Jaitly, N., Goodfellow, I., & Frey, B. (2016).
-Adversarial Autoencoders.
+Makhzani, A., Shlens, J., Jaitly, N., Goodfellow, I., and Frey, B.
+(2016). Adversarial Autoencoders. ICLR Workshop.
 
 ## Examples
 

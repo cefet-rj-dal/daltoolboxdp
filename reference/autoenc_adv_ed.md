@@ -168,7 +168,8 @@ A `autoenc_adv_ed` object.
 
 ## References
 
-Makhzani, A. et al. (2016). Adversarial Autoencoders.
+Makhzani, A., Shlens, J., Jaitly, N., Goodfellow, I., and Frey, B.
+(2016). Adversarial Autoencoders. ICLR Workshop.
 
 ## Examples
 

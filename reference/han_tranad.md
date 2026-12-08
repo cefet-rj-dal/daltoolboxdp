@@ -145,11 +145,12 @@ and selection pipeline. Supports incremental learning
 
 Tuli, S., Casale, G., & Jennings, N. R. (2022). TranAD: Deep Transformer
 Networks for Anomaly Detection in Multivariate Time Series Data.
-*Proceedings of the VLDB Endowment*, 15(6), 1201-1214.
-
-Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez,
-A. N., Kaiser, L., & Polosukhin, I. (2017). Attention Is All You Need.
-*Advances in Neural Information Processing Systems (NeurIPS 2017)*, 30.
+Proceedings of the VLDB Endowment, 15(6), 1201–1214. Vaswani, A.,
+Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser,
+Ł., & Polosukhin, I. (2017). Attention Is All You Need. Advances in
+Neural Information Processing Systems (NeurIPS 2017), 30. Salles, R., et
+al. (2020). Harbinger: Um framework para integração e análise de métodos
+de detecção de eventos em séries temporais. SBBD.
 
 ## Examples
 

@@ -171,9 +171,9 @@ metadata to forecast objects.
 
 ## References
 
-Hochreiter, S., & Schmidhuber, J. (1997). Long Short-Term Memory. Neural
-Computation, 9(8), 1735-1780. Paszke, A., et al. (2019). PyTorch: An
-Imperative Style, High-Performance Deep Learning Library. NeurIPS 32.
+Hochreiter, S., and Schmidhuber, J. (1997). Long Short-Term Memory.
+Neural Computation, 9(8):1735-1780. Paszke, A., et al. (2019). PyTorch.
+NeurIPS 32.
 
 ## Examples
 

@@ -185,8 +185,8 @@ metadata to forecast objects.
 
 Oreshkin, B. N., Carpov, D., Chapados, N., & Bengio, Y. (2020). N-BEATS:
 Neural basis expansion analysis for interpretable time series
-forecasting. *International Conference on Learning Representations (ICLR
-2020)*.
+forecasting. International Conference on Learning Representations (ICLR
+2020). Paszke, A., et al. (2019). PyTorch. NeurIPS 32.
 
 ## Examples
 

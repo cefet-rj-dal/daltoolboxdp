@@ -149,7 +149,11 @@ A `autoenc_stacked_ed` object.
 
 ## References
 
-Vincent, P. et al. (2010). Stacked Denoising Autoencoders.
+Bengio, Y., Lamblin, P., Popovici, D., and Larochelle, H. (2007). Greedy
+Layer-Wise Training of Deep Networks. NeurIPS 19. Vincent, P.,
+Larochelle, H., Lajoie, I., Bengio, Y., and Manzagol, P.-A. (2010).
+Stacked Denoising Autoencoders: Learning Useful Representations in a
+Deep Network with a Local Denoising Criterion. JMLR, 11:3371-3408.
 
 ## Examples
 

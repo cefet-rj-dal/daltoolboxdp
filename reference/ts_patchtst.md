@@ -192,11 +192,11 @@ metadata to forecast objects.
 
 Nie, Y., Nguyen, N. H., Sinthong, P., & Kalagnanam, J. (2023). A Time
 Series is Worth 64 Words: Long-term Forecasting with Transformers.
-*International Conference on Learning Representations (ICLR 2023)*.
-
+International Conference on Learning Representations (ICLR 2023).
 Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez,
-A. N., Kaiser, L., & Polosukhin, I. (2017). Attention Is All You Need.
-*Advances in Neural Information Processing Systems (NeurIPS 2017)*, 30.
+A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention Is All You Need.
+Advances in Neural Information Processing Systems (NeurIPS 2017), 30.
+Paszke, A., et al. (2019). PyTorch. NeurIPS 32.
 
 ## Examples
 

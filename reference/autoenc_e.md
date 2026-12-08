@@ -145,9 +145,10 @@ deeper asymmetric encoder/decoder stacks such as
 
 ## References
 
-Hinton, G. E., & Salakhutdinov, R. R. (2006). Reducing the
-Dimensionality of Data with Neural Networks. Paszke, A., et al. (2019).
-PyTorch: An Imperative Style, High-Performance Deep Learning Library.
+Hinton, G. E., and Salakhutdinov, R. R. (2006). Reducing the
+Dimensionality of Data with Neural Networks. Science, 313(5786):504-507.
+Paszke, A., et al. (2019). PyTorch: An Imperative Style,
+High-Performance Deep Learning Library. NeurIPS 32.
 
 ## Examples
 
