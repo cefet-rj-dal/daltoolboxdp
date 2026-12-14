@@ -132,6 +132,16 @@ Please report issues or suggest new features via:
   : TranAD Anomaly Detector
 - [`skcla_gb()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/skcla_gb.md)
   : Gradient Boosting Classifier
+- [`skclu_spectral()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/skclu_spectral.md)
+  : Spectral Clustering
+- [`skfs_kbest()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/skfs_kbest.md)
+  : Univariate Statistical Feature Selection (SelectKBest)
+- [`skfs_model()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/skfs_model.md)
+  : Model-Based Feature Selection
+- [`skfs_rfe()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/skfs_rfe.md)
+  : Recursive Feature Elimination
+- [`skimp_knn()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/skimp_knn.md)
+  : K-Nearest Neighbors Imputation
 - [`torch_cla_mlp()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/torch_cla_mlp.md)
   : PyTorch MLP Classifier
 - [`torch_reg_mlp()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/torch_reg_mlp.md)
