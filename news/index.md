@@ -1,5 +1,23 @@
 # Changelog
 
+## daltoolboxdp 1.12.767
+
+### New Features
+
+- **Analytic PCA Autoencoder
+  ([`autoenc_pca_e()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_pca_e.md),
+  [`autoenc_pca_ed()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_pca_ed.md)):**
+  added tied linear PCA autoencoders fitted analytically via SVD
+  ([`stats::prcomp`](https://rdrr.io/r/stats/prcomp.html)) and
+  synchronized with `pydaltoolboxdp::AutoencPcaE` / `AutoencPcaEd`,
+  achieving the global minimum of squared reconstruction error without
+  iterative epochs.
+- Added `testthat` suite (`tests/testthat/test-autoenc-pca.R`),
+  `reticulate` parity gate (`develop/parity/pca_reticulate.R`),
+  executable examples (`08_autoenc_pca_e`, `18_autoenc_pca_ed`), and
+  roxygen2 documentation with scientific references (Baldi & Hornik
+  1989; Jolliffe 2002).
+
 ## daltoolboxdp 1.11.757
 
 ### New Features

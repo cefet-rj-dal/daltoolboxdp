@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">daltoolboxdp</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.11.757</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.12.767</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,15 @@
       <small>Source: <a href="https://github.com/cefet-rj-dal/daltoolboxdp/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.12.767" id="daltoolboxdp-112767">daltoolboxdp 1.12.767<a class="anchor" aria-label="anchor" href="#daltoolboxdp-112767"></a></h2>
+<div class="section level3">
+<h3 id="new-features-1-12-767">New Features<a class="anchor" aria-label="anchor" href="#new-features-1-12-767"></a></h3>
+<ul><li>
+<strong>Analytic PCA Autoencoder (<code><a href="../reference/autoenc_pca_e.html">autoenc_pca_e()</a></code>, <code><a href="../reference/autoenc_pca_ed.html">autoenc_pca_ed()</a></code>):</strong> added tied linear PCA autoencoders fitted analytically via SVD (<code><a href="https://rdrr.io/r/stats/prcomp.html" class="external-link">stats::prcomp</a></code>) and synchronized with <code>pydaltoolboxdp::AutoencPcaE</code> / <code>AutoencPcaEd</code>, achieving the global minimum of squared reconstruction error without iterative epochs.</li>
+<li>Added <code>testthat</code> suite (<code>tests/testthat/test-autoenc-pca.R</code>), <code>reticulate</code> parity gate (<code>develop/parity/pca_reticulate.R</code>), executable examples (<code>08_autoenc_pca_e</code>, <code>18_autoenc_pca_ed</code>), and roxygen2 documentation with scientific references (Baldi &amp; Hornik 1989; Jolliffe 2002).</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.11.757" id="daltoolboxdp-111757">daltoolboxdp 1.11.757<a class="anchor" aria-label="anchor" href="#daltoolboxdp-111757"></a></h2>
 <div class="section level3">
