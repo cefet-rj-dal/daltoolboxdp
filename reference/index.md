@@ -22,6 +22,10 @@
   : LSTM Autoencoder - Encode
 - [`autoenc_lstm_ed()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_lstm_ed.md)
   : LSTM Autoencoder - Encode-Decode
+- [`autoenc_pca_e()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_pca_e.md)
+  : PCA Autoencoder - Encode
+- [`autoenc_pca_ed()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_pca_ed.md)
+  : PCA Autoencoder - Encode-Decode
 - [`autoenc_stacked_e()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_stacked_e.md)
   : Stacked Autoencoder - Encode
 - [`autoenc_stacked_ed()`](https://cefet-rj-dal.github.io/daltoolboxdp/reference/autoenc_stacked_ed.md)
