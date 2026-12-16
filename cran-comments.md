@@ -1,7 +1,8 @@
-## Release summary (daltoolboxdp 1.11.757)
+## Release summary (daltoolboxdp 1.12.767)
 
-This is a minor feature release adding five thin S3 `reticulate` adapters backed by `pydaltoolboxdp 1.11.757`:
+This is a minor feature release aligned with `pydaltoolboxdp 1.12.767` adding analytic PCA autoencoders and five thin S3 `reticulate` adapters:
 
+- `autoenc_pca_e()` and `autoenc_pca_ed()`: analytically fitted tied linear PCA autoencoders (`pydaltoolboxdp::AutoencPcaE` / `AutoencPcaEd`).
 - `skclu_spectral()`: spectral clustering (`pydaltoolboxdp::SkcluSpectral`).
 - `skimp_knn()`: k-nearest neighbors numeric imputation (`pydaltoolboxdp::SkimpKnn`).
 - `skfs_kbest()`: univariate statistical feature selection (`pydaltoolboxdp::SkfsKbest`).

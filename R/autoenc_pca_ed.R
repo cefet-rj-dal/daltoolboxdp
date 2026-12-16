@@ -4,6 +4,12 @@
 #'
 #' @inheritParams autoenc_pca_e
 #' @return An `autoenc_pca_ed` object.
+#' @references
+#' Baldi, P., & Hornik, K. (1989). Neural networks and principal
+#' component analysis: Learning from examples without local minima.
+#' Neural Networks, 2(1), 53-58. doi:10.1016/0893-6080(89)90014-2.
+#' Jolliffe, I. T. (2002). Principal Component Analysis (2nd ed.).
+#' Springer. doi:10.1007/b98835.
 #' @importFrom daltoolbox autoenc_base_ed
 #' @import reticulate
 #' @export
@@ -28,25 +34,46 @@ autoenc_pca_ed <- function(input_size, encoding_size, ...) {
 
 #' @exportS3Method fit autoenc_pca_ed
 fit.autoenc_pca_ed <- function(obj, data, ...) {
+  matrix_data <- as.matrix(data)
+  obj$pca <- stats::prcomp(
+    matrix_data, center = TRUE, scale. = FALSE, rank. = obj$encoding_size
+  )
+  obj$center <- as.numeric(obj$pca$center)
+  obj$components <- as.matrix(
+    obj$pca$rotation[, seq_len(obj$encoding_size), drop = FALSE]
+  )
+  obj$explained_variance <- obj$pca$sdev[seq_len(obj$encoding_size)]^2
+  obj$explained_variance_ratio <- obj$explained_variance /
+    sum(obj$pca$sdev^2)
+  scores <- stats::predict(obj$pca, newdata = matrix_data)[
+    , seq_len(obj$encoding_size), drop = FALSE
+  ]
+  reconstructed <- sweep(
+    scores %*% t(obj$components), 2L, obj$center, "+"
+  )
+  loss <- mean((matrix_data - reconstructed)^2)
   dp <- .pydaltoolboxdp_module()
   obj$model <- dp$AutoencPcaEd(
     input_size = as.integer(obj$input_size),
     encoding_size = as.integer(obj$encoding_size)
   )
-  obj$model$fit(data)
-  obj$center <- as.numeric(obj$model$mean_)
-  obj$components <- as.matrix(obj$model$components_)
-  obj$explained_variance <- as.numeric(obj$model$explained_variance_)
-  obj$explained_variance_ratio <- as.numeric(
-    obj$model$explained_variance_ratio_
+  obj$model$set_fitted_parameters(
+    mean = obj$center,
+    components = obj$components,
+    explained_variance = obj$explained_variance,
+    explained_variance_ratio = obj$explained_variance_ratio,
+    train_loss = loss
   )
-  obj$train_loss <- as.numeric(obj$model$train_loss_)
+  obj$train_loss <- loss
   obj$val_loss <- numeric(0)
   obj
 }
 
 #' @exportS3Method transform autoenc_pca_ed
 transform.autoenc_pca_ed <- function(obj, data, ...) {
-  if (is.null(obj$model)) return(NULL)
-  obj$model$transform(data)
+  if (is.null(obj$pca)) return(NULL)
+  scores <- stats::predict(obj$pca, newdata = as.matrix(data))[
+    , seq_len(obj$encoding_size), drop = FALSE
+  ]
+  sweep(scores %*% t(obj$components), 2L, obj$center, "+")
 }

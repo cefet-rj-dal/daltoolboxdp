@@ -1,0 +1,88 @@
+## PCA Autoencoder (Encode-Decode) - Overview
+
+`autoenc_pca_ed()` fits a tied linear autoencoder analytically via SVD and reconstructs inputs back to the original dimensionality (`p -> k -> p`), achieving the global minimum of squared reconstruction error for a linear bottleneck of rank `k`.
+
+Prerequisites
+- Reticulate configured and Python with `pydaltoolboxdp` installed
+- R packages: daltoolbox, tspredit, daltoolboxdp
+
+Steps
+1) Build time-series windows
+2) Normalize data
+3) Split into train and test
+4) Fit the analytic PCA autoencoder (5 -> 3 -> 5)
+5) Reconstruct test windows and compute metrics (R2, MAPE)
+
+```{r}
+source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/examples/seed.R"))
+# PCA autoencoder transformation (encode-decode)
+```
+
+```{r}
+# Loading packages
+library(daltoolbox)
+library(tspredit)
+library(daltoolboxdp)
+```
+
+```{r}
+# Example dataset (series -> windows)
+data(tsd)
+
+sw_size <- 5
+ts <- ts_data(tsd$y, sw_size)
+
+ts_head(ts)
+```
+
+```{r}
+# Normalization (min-max by group)
+preproc <- ts_norm_gminmax()
+set_example_seed()
+preproc <- fit(preproc, ts)
+ts <- transform(preproc, ts)
+
+ts_head(ts)
+```
+
+```{r}
+# Train / test split
+samp <- ts_sample(ts, test_size = 10)
+train <- as.data.frame(samp$train)
+test <- as.data.frame(samp$test)
+```
+
+```{r}
+# Fitting the analytic PCA autoencoder (5 -> 3 -> 5)
+auto <- autoenc_pca_ed(5, 3)
+auto <- fit(auto, train)
+print(paste("Train MSE:", auto$train_loss))
+print(paste("Cumulative explained variance ratio:", sum(auto$explained_variance_ratio)))
+```
+
+```{r}
+# Testing: reconstruction of the test set
+print(head(test))
+result <- transform(auto, test)
+print(head(result))
+```
+
+```{r}
+# Evaluating reconstruction quality: R2 and MAPE per attribute
+result <- as.data.frame(result)
+names(result) <- names(test)
+r2 <- c()
+mape <- c()
+for (col in names(test)) {
+  r2_col <- cor(test[col], result[col])^2
+  r2 <- append(r2, r2_col)
+  mape_col <- mean((abs((result[col] - test[col])) / test[col])[[col]])
+  mape <- append(mape, mape_col)
+  print(paste(col, "R2 test:", r2_col, "MAPE:", mape_col))
+}
+print(paste("Means R2 test:", mean(r2), "MAPE:", mean(mape)))
+```
+
+References
+- Baldi, P., & Hornik, K. (1989). Neural networks and principal component analysis: Learning from examples without local minima. Neural Networks, 2(1), 53-58. https://doi.org/10.1016/0893-6080(89)90014-2
+- Jolliffe, I. T. (2002). Principal Component Analysis (2nd ed.). Springer. https://doi.org/10.1007/b98835

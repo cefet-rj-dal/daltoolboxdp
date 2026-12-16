@@ -23,6 +23,7 @@ Encoder only
 - [05_autoenc_stacked_e.md](05_autoenc_stacked_e.md) — Stacked autoencoder (encode) for gradual nonlinear compression through multiple stages.
 - [06_autoenc_variational_e.md](06_autoenc_variational_e.md) — Variational autoencoder (encode) for probabilistic latent representations with KL regularization.
 - [07_autoenc_adv_e.md](07_autoenc_adv_e.md) — Adversarial autoencoder (encode) for latent spaces regularized against a chosen prior.
+- [08_autoenc_pca_e.md](08_autoenc_pca_e.md) — Analytic PCA autoencoder (encode) projecting onto the leading principal components without iterative epochs.
 
 Encoder-decoder
 - [11_autoenc_ed.md](11_autoenc_ed.md) — Simple autoencoder (encode-decode) when reconstruction error itself is part of the analysis.
@@ -32,6 +33,7 @@ Encoder-decoder
 - [15_autoenc_stacked_ed.md](15_autoenc_stacked_ed.md) — Stacked autoencoder (encode-decode) for deeper reconstruction pipelines.
 - [16_autoenc_variational_ed.md](16_autoenc_variational_ed.md) — Variational autoencoder (encode-decode) optimizing the ELBO for smooth latent spaces and reconstruction.
 - [17_autoenc_adv_ed.md](17_autoenc_adv_ed.md) — Adversarial autoencoder (encode-decode) combining reconstruction with adversarial latent regularization.
+- [18_autoenc_pca_ed.md](18_autoenc_pca_ed.md) — Analytic PCA autoencoder (encode-decode) providing the globally optimal linear reconstruction baseline.
 
 Training regimes for the simple encoder-decoder
 - [21_autoenc_ed_static_patience.md](21_autoenc_ed_static_patience.md) — Simple autoencoder with static validation and patience-based early stopping.

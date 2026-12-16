@@ -14,7 +14,9 @@ test_that("PCA autoencoder exposes analytic latent scores and reconstruction", {
 
   expect_equal(dim(daltoolbox::transform(encoder, x)), c(40L, 3L))
   expect_equal(daltoolbox::transform(decoder, x), expected, tolerance = 1e-10)
-  expect_equal(crossprod(encoder$components), diag(3), tolerance = 1e-10)
+  expect_equal(
+    unname(crossprod(encoder$components)), diag(3), tolerance = 1e-10
+  )
   expect_identical(encoder$epochs, 0L)
   expect_length(encoder$train_loss, 1L)
 })
