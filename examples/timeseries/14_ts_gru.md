@@ -22,27 +22,9 @@ We start by loading the packages used throughout this example.
 ``` r
 # Loading the packages
 library(daltoolbox)
-```
-
-```
-## 
-## Attaching package: 'daltoolbox'
-```
-
-```
-## The following object is masked from 'package:base':
-## 
-##     transform
-```
-
-``` r
 library(daltoolboxdp)
 library(tspredit)
 library(ggplot2)
-```
-
-```
-## Warning: package 'ggplot2' was built under R version 4.5.3
 ```
 
 We load the example series that will be used throughout the demonstration.
@@ -129,7 +111,7 @@ ev_adjust$mse
 ```
 
 ```
-## [1] 0.0005815788
+## [1] 0.01324068
 ```
 
 We now forecast the test set and compare the predicted values with the observed ones.
@@ -150,7 +132,7 @@ print(sprintf("%.2f, %.2f", output, prediction))
 ```
 
 ```
-## [1] "0.41, 0.43"   "0.17, 0.19"   "-0.08, -0.06" "-0.32, -0.32" "-0.54, -0.56"
+## [1] "0.41, 0.28"   "0.17, 0.03"   "-0.08, -0.23" "-0.32, -0.49" "-0.54, -0.73"
 ```
 
 This chunk evaluates the custom component on the held-out test segment.
@@ -164,8 +146,8 @@ print(head(ev_test$metrics))
 ```
 
 ```
-##            mse      smape        R2
-## 1 0.0001825424 0.06749442 0.9984234
+##         mse     smape        R2
+## 1 0.0250432 0.6947412 0.7837006
 ```
 
 ``` r
@@ -173,7 +155,7 @@ print(sprintf("smape: %.2f", 100 * ev_test$metrics$smape))
 ```
 
 ```
-## [1] "smape: 6.75"
+## [1] "smape: 69.47"
 ```
 
 This final plot summarizes the result of the transformation so the effect can be interpreted visually.

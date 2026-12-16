@@ -16,20 +16,6 @@ source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/exa
 
 ``` r
 library(daltoolbox)
-```
-
-```
-## 
-## Attaching package: 'daltoolbox'
-```
-
-```
-## The following object is masked from 'package:base':
-## 
-##     transform
-```
-
-``` r
 library(daltoolboxdp)
 ```
 

@@ -11,10 +11,6 @@ library(daltoolboxdp)
 library(MASS)
 ```
 
-```
-## Warning: package 'MASS' was built under R version 4.5.3
-```
-
 
 ``` r
 # Dataset and sequential training batches
@@ -83,9 +79,9 @@ print(c(
 
 ```
 ##       mse_after_batch_1   mse_after_batch_2_inc mse_after_batch_2_reset 
-##                18.95208                23.97093                38.84373 
+##                18.95207                23.97084                38.84351 
 ##   stage2_first_loss_inc stage2_first_loss_reset 
-##                49.55616               565.96948
+##                49.55612               565.96948
 ```
 
 References

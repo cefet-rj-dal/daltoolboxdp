@@ -22,27 +22,9 @@ We start by loading the packages used throughout this example.
 ``` r
 # Loading the packages
 library(daltoolbox)
-```
-
-```
-## 
-## Attaching package: 'daltoolbox'
-```
-
-```
-## The following object is masked from 'package:base':
-## 
-##     transform
-```
-
-``` r
 library(daltoolboxdp)
 library(tspredit)
 library(ggplot2)
-```
-
-```
-## Warning: package 'ggplot2' was built under R version 4.5.3
 ```
 
 We load the example series that will be used throughout the demonstration.
@@ -130,7 +112,7 @@ ev_adjust$mse
 ```
 
 ```
-## [1] 0.0002194377
+## [1] 0.0002240396
 ```
 
 We now forecast the test set and compare the predicted values with the observed ones.
@@ -165,8 +147,8 @@ print(head(ev_test$metrics))
 ```
 
 ```
-##            mse     smape       R2
-## 1 0.0005986981 0.0934755 0.994829
+##           mse      smape        R2
+## 1 0.000639197 0.09576954 0.9944792
 ```
 
 ``` r
@@ -174,7 +156,7 @@ print(sprintf("smape: %.2f", 100 * ev_test$metrics$smape))
 ```
 
 ```
-## [1] "smape: 9.35"
+## [1] "smape: 9.58"
 ```
 
 This final plot summarizes the result of the transformation so the effect can be interpreted visually.

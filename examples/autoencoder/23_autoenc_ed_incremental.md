@@ -18,27 +18,9 @@ source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/exa
 ``` r
 # Loading packages
 library(daltoolbox)
-```
-
-```
-## 
-## Attaching package: 'daltoolbox'
-```
-
-```
-## The following object is masked from 'package:base':
-## 
-##     transform
-```
-
-``` r
 library(tspredit)
 library(daltoolboxdp)
 library(ggplot2)
-```
-
-```
-## Warning: package 'ggplot2' was built under R version 4.5.3
 ```
 
 
@@ -87,7 +69,7 @@ print(c(mse_after_batch_1 = mse_after_batch_1, mse_after_batch_2 = mse_after_bat
 
 ```
 ## mse_after_batch_1 mse_after_batch_2 
-##       0.005519704       0.026414473
+##       0.005519703       0.026414472
 ```
 
 
@@ -128,7 +110,7 @@ print(c(
 
 ```
 ##         incremental_mse               reset_mse   stage2_first_loss_inc 
-##              0.02641447              0.06543768              0.08087092 
+##              0.02641447              0.06543770              0.08087093 
 ## stage2_first_loss_reset 
 ##              0.15247648
 ```

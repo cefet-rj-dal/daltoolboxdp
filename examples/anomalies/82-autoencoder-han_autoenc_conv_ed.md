@@ -39,7 +39,7 @@ source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/exa
 # Load required packages
 library(daltoolbox)
 library(daltoolboxdp)
-library(harbinger)
+library(harbinger) 
 ```
 
 
@@ -161,9 +161,9 @@ The evaluation asks whether the reconstruction-based anomaly flags produced by `
 ```
 
 ```
-##           event
+##           event      
 ## detection TRUE  FALSE
-## TRUE      1     0
+## TRUE      1     0    
 ## FALSE     0     100
 ```
 

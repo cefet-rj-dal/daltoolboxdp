@@ -154,9 +154,9 @@ print(detection |> dplyr::filter(event == TRUE))
 ##   idx event        type
 ## 1 117  TRUE changepoint
 ## 2 201  TRUE changepoint
-## 3 303  TRUE changepoint
-## 4 356  TRUE changepoint
-## 5 412  TRUE changepoint
+## 3 304  TRUE changepoint
+## 4 357  TRUE changepoint
+## 5 414  TRUE changepoint
 ```
 
 ### Evaluate What Was Found

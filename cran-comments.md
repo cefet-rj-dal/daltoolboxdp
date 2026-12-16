@@ -1,4 +1,4 @@
-## Release summary (daltoolboxdp 1.11.747)
+## Release summary (daltoolboxdp 1.11.757)
 
 This is a minor feature release adding five thin S3 `reticulate` adapters backed by `pydaltoolboxdp 1.11.757`:
 
@@ -10,8 +10,8 @@ This is a minor feature release adding five thin S3 `reticulate` adapters backed
 
 ## Test environments
 
-- Windows (local), R 4.5.0
+- Windows 11 x64 (local), R 4.5.0 (ucrt)
 
 ## R CMD check results
 
-- Please run `R CMD check --as-cran` before submission and record final `0 errors | 0 warnings | 0 notes` here.
+- `R CMD check --as-cran`: **0 errors | 0 warnings | 0 notes** (`Status: OK`; `.ruff_cache` removed and added to `.Rbuildignore`).

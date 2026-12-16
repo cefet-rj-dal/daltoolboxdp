@@ -44,18 +44,18 @@ library(daltoolbox)
 ```
 
 ```
-##
+## 
 ## Anexando pacote: 'daltoolbox'
 ```
 
 ```
 ## O seguinte objeto é mascarado por 'package:base':
-##
+## 
 ##     transform
 ```
 
 ``` r
-library(harbinger)
+library(harbinger) 
 ```
 
 ```
@@ -67,13 +67,17 @@ library(tspredit)
 ```
 
 ```
-##
+## Warning: pacote 'tspredit' foi compilado no R versão 4.5.3
+```
+
+```
+## 
 ## Anexando pacote: 'tspredit'
 ```
 
 ```
 ## O seguinte objeto é mascarado por 'package:harbinger':
-##
+## 
 ##     loadfulldata
 ```
 
@@ -201,9 +205,9 @@ The evaluation asks whether the anomaly flags produced by `hanr_ml + ts_lstm` ma
 ```
 
 ```
-##           event
+##           event      
 ## detection TRUE  FALSE
-## TRUE      1     0
+## TRUE      1     0    
 ## FALSE     0     100
 ```
 

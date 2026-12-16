@@ -16,13 +16,6 @@ library(daltoolboxdp)
 ``` r
 # Dataset for regression analysis
 library(MASS)
-```
-
-```
-## Warning: package 'MASS' was built under R version 4.5.3
-```
-
-``` r
 data(Boston)
 Boston <- as.matrix(Boston)
 
@@ -59,8 +52,8 @@ print(train_eval$metrics)
 ```
 
 ```
-##        mse     smape        R2
-## 1 14.71343 0.1280287 0.8365324
+##        mse    smape        R2
+## 1 15.67999 0.130018 0.8257939
 ```
 
 
@@ -73,7 +66,7 @@ print(test_eval$metrics)
 
 ```
 ##        mse     smape        R2
-## 1 25.03783 0.1555709 0.5839194
+## 1 26.40472 0.1581522 0.5612043
 ```
 
 

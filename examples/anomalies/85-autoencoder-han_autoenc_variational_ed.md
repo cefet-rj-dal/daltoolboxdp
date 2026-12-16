@@ -28,7 +28,7 @@ This setup anchors the notebook in the specific series used to examine `han_auto
 source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/examples/seed.R"))
 # Load required packages
 library(daltoolbox)
-library(harbinger)
+library(harbinger) 
 library(daltoolboxdp)
 ```
 
@@ -153,9 +153,9 @@ The evaluation asks whether the reconstruction-based anomaly flags produced by `
 ```
 
 ```
-##           event
+##           event      
 ## detection TRUE  FALSE
-## TRUE      0     3
+## TRUE      0     3    
 ## FALSE     1     97
 ```
 

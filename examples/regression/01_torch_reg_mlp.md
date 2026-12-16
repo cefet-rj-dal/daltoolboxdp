@@ -36,9 +36,9 @@ print(t(sapply(Boston, class)))
 ```
 
 ```
-##      crim      zn        indus     chas      nox       rm        age
+##      crim      zn        indus     chas      nox       rm        age      
 ## [1,] "numeric" "numeric" "numeric" "integer" "numeric" "numeric" "numeric"
-##      dis       rad       tax       ptratio   black     lstat     medv
+##      dis       rad       tax       ptratio   black     lstat     medv     
 ## [1,] "numeric" "integer" "numeric" "numeric" "numeric" "numeric" "numeric"
 ```
 
@@ -90,7 +90,7 @@ model <- torch_reg_mlp(
   attribute = "medv",
   input_size = sum(colnames(boston_train) != "medv"),
   hidden_sizes = c(16L, 8L),
-  epochs = 1000L
+  epochs = 1000L  
 )
 set_example_seed()
 model <- fit(model, boston_train)

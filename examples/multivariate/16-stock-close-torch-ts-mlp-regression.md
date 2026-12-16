@@ -127,16 +127,16 @@ pred_1
 ## attr(,"prediction_x")
 ## attr(,"prediction_x")$open
 ## [1] 64.85309
-##
+## 
 ## attr(,"prediction_x")$high
 ## [1] 65.15943
-##
+## 
 ## attr(,"prediction_x")$low
 ## [1] 60.69888
-##
+## 
 ## attr(,"prediction_x")$volume
 ## [1] 14965380
-##
+## 
 ## attr(,"system")
 ##      close     open     high      low   volume
 ## 1 58.30467 64.85309 65.15943 60.69888 14965380
@@ -163,16 +163,16 @@ pred_5
 ## attr(,"prediction_x")
 ## attr(,"prediction_x")$open
 ## [1] 64.85309 64.51955 62.61875 59.04196 59.15737
-##
+## 
 ## attr(,"prediction_x")$high
 ## [1] 65.15943 63.84009 59.38117 58.62451 58.07489
-##
+## 
 ## attr(,"prediction_x")$low
 ## [1] 60.69888 60.11022 59.56538 59.30127 58.86342
-##
+## 
 ## attr(,"prediction_x")$volume
 ## [1] 14965380 13270841 11399303  9747213  8921232
-##
+## 
 ## attr(,"system")
 ##      close     open     high      low   volume
 ## 1 58.30467 64.85309 65.15943 60.69888 14965380

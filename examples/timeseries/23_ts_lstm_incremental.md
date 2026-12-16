@@ -80,7 +80,7 @@ print(c(
 
 ```
 ##                 mse_inc               mse_reset   stage2_first_loss_inc 
-##               1.1368082               0.1835094               0.1357596 
+##               1.1368081               0.1835094               0.1357596 
 ## stage2_first_loss_reset 
 ##               0.6974331
 ```

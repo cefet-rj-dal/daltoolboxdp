@@ -14,13 +14,6 @@ library(daltoolboxdp)
 ``` r
 # Dataset for mixed tabular regression analysis
 library(MASS)
-```
-
-```
-## Warning: package 'MASS' was built under R version 4.5.3
-```
-
-``` r
 data(Boston)
 boston_df <- as.data.frame(Boston)
 boston_df$chas_band <- ifelse(boston_df$chas > 0, "river", "inland")
@@ -60,7 +53,7 @@ print(train_eval$metrics)
 
 ```
 ##        mse     smape        R2
-## 1 29.63523 0.1928907 0.6707498
+## 1 29.73091 0.1979654 0.6696868
 ```
 
 
@@ -73,7 +66,7 @@ print(test_eval$metrics)
 
 ```
 ##        mse     smape        R2
-## 1 30.24048 0.2112637 0.4974612
+## 1 30.61865 0.2117799 0.4911767
 ```
 
 

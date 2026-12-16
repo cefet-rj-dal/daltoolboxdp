@@ -26,10 +26,6 @@ library(tspredit)
 library(ggplot2)
 ```
 
-```
-## Warning: pacote 'ggplot2' foi compilado no R versão 4.5.3
-```
-
 We load the example series that will be used throughout the demonstration.
 
 

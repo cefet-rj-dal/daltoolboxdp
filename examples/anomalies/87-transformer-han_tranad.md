@@ -6,20 +6,6 @@ This Rmd demonstrates deep Transformer anomaly detection via TranAD (`han_tranad
 ``` r
 source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/examples/seed.R"))
 library(daltoolbox)
-```
-
-```
-## 
-## Attaching package: 'daltoolbox'
-```
-
-```
-## The following object is masked from 'package:base':
-## 
-##     transform
-```
-
-``` r
 library(daltoolboxdp)
 library(harbinger)
 ```
@@ -105,17 +91,6 @@ har_plot(model, dataset$serie, detection, dataset$event)
 ``` r
 # Plot residual scores and threshold
 har_plot(model, attr(detection, "res"), detection, dataset$event, yline = attr(detection, "threshold"))
-```
-
-```
-## Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
-## ℹ Please use `linewidth` instead.
-## ℹ The deprecated feature was likely used in the harbinger package.
-##   Please report the issue at
-##   <https://github.com/cefet-rj-dal/harbinger/issues>.
-## This warning is displayed once per session.
-## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
-## generated.
 ```
 
 ![plot of chunk unnamed-chunk-8](fig/87-transformer-han_tranad/unnamed-chunk-8-1.png)
