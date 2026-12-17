@@ -28,7 +28,8 @@ autoenc_e(
   test_window = 30L,
   p_value = 0.05,
   reshuffle_freq = 1,
-  incremental = TRUE
+  incremental = TRUE,
+  device = NULL
 )
 ```
 
@@ -130,6 +131,11 @@ autoenc_e(
   Logical. Whether repeated calls to `fit()` continue training from
   existing weights (`TRUE`, default) or reinitialize the model from
   scratch (`FALSE`).
+
+- device:
+
+  Optional character. PyTorch device such as `"cpu"` or `"cuda"`. When
+  `NULL`, the Python backend uses its default device.
 
 ## Value
 

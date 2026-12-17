@@ -64,7 +64,8 @@ for a sequence of observations through a Python/PyTorch backend.</p>
 <span>  test_window <span class="op">=</span> <span class="fl">30L</span>,</span>
 <span>  p_value <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  reshuffle_freq <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  incremental <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  incremental <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  device <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -162,6 +163,11 @@ decoder. If <code>NULL</code>, the decoder mirrors <code>encoder_hidden_sizes</c
 
 <dt id="arg-incremental">incremental<a class="anchor" aria-label="anchor" href="#arg-incremental"></a></dt>
 <dd><p>Logical. Whether repeated calls to <code>fit()</code> continue training from existing weights (<code>TRUE</code>, default) or reinitialize the model from scratch (<code>FALSE</code>).</p></dd>
+
+
+<dt id="arg-device">device<a class="anchor" aria-label="anchor" href="#arg-device"></a></dt>
+<dd><p>Optional character. PyTorch device such as <code>"cpu"</code> or
+<code>"cuda"</code>. When <code>NULL</code>, the Python backend uses its default device.</p></dd>
 
 </dl></div>
     <div class="section level2">
