@@ -4,12 +4,25 @@
 \alias{autoenc_pca_e}
 \title{PCA Autoencoder - Encode}
 \usage{
-autoenc_pca_e(input_size, encoding_size, ...)
+autoenc_pca_e(
+  input_size,
+  encoding_size,
+  dtype = "float32",
+  device = "cpu",
+  ...
+)
 }
 \arguments{
 \item{input_size}{Integer. Number of input features per observation.}
 
-\item{encoding_size}{Integer. Number of retained principal components.}
+\item{encoding_size}{Integer. Number of retained principal components
+(\verb{1 <= encoding_size <= input_size}).}
+
+\item{dtype}{Character. PyTorch floating-point precision for forward passes,
+either \code{"float32"} (default) or \code{"float64"}.}
+
+\item{device}{Character. PyTorch execution device, e.g. \code{"cpu"} (default) or
+\code{"cuda"}.}
 
 \item{...}{Compatibility arguments accepted and ignored, allowing this
 analytic encoder to be used by pipelines that also configure iterative
@@ -25,11 +38,17 @@ analytically to the principal-component subspace.
 \details{
 The encoder computes \verb{(x - center) W} and the tied decoder computes
 \verb{z W' + center}, where the columns of \code{W} are the leading right singular
-vectors of the training data. This is the global minimum of squared
-reconstruction error for a linear bottleneck of the requested size. No
-gradient epochs are required.
+vectors of the centered training matrix (computed via \code{stats::prcomp()}).
+The fitted weights are loaded into frozen PyTorch \code{nn.Linear} layers in
+\code{pydaltoolboxdp::AutoencPcaE}, which execute every forward pass using the
+configured \code{dtype} and \code{device}. This achieves the global minimum of squared
+reconstruction error for a linear bottleneck of rank \code{encoding_size} with
+zero gradient epochs.
 }
 \references{
+Bourlard, H., & Kamp, Y. (1988). Auto-association by multilayer
+perceptrons and singular value decomposition. Biological Cybernetics,
+59(4-5), 291-294. doi:10.1007/BF00332918.
 Baldi, P., & Hornik, K. (1989). Neural networks and principal
 component analysis: Learning from examples without local minima.
 Neural Networks, 2(1), 53-58. doi:10.1016/0893-6080(89)90014-2.

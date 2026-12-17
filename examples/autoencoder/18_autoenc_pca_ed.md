@@ -1,17 +1,17 @@
 ## PCA Autoencoder (Encode-Decode) - Overview
 
-`autoenc_pca_ed()` fits a tied linear autoencoder analytically via SVD and reconstructs inputs back to the original dimensionality (`p -> k -> p`), achieving the global minimum of squared reconstruction error for a linear bottleneck of rank `k`.
+`autoenc_pca_ed()` fits a tied linear autoencoder analytically via SVD (`stats::prcomp()`) and loads the weights into frozen PyTorch `nn.Linear` encoder and decoder layers in `pydaltoolboxdp::AutoencPcaEd`. It maps observations through a rank-`k` bottleneck (`p -> k -> p`), achieving the global minimum of squared reconstruction error among all linear autoencoders of that bottleneck dimension (Bourlard & Kamp, 1988; Baldi & Hornik, 1989).
 
 Prerequisites
-- Reticulate configured and Python with `pydaltoolboxdp` installed
-- R packages: daltoolbox, tspredit, daltoolboxdp
+- Reticulate configured and Python with `pydaltoolboxdp` and PyTorch installed
+- R packages: `daltoolbox`, `tspredit`, `daltoolboxdp`
 
 Steps
-1) Build time-series windows
-2) Normalize data
+1) Build sliding windows from a time series (`tsd`)
+2) Normalize data (min-max by group)
 3) Split into train and test
 4) Fit the analytic PCA autoencoder (5 -> 3 -> 5)
-5) Reconstruct test windows and compute metrics (R2, MAPE)
+5) Reconstruct test windows and compute per-attribute quality metrics (R2, MAPE)
 
 
 ``` r
@@ -80,21 +80,20 @@ test <- as.data.frame(samp$test)
 
 ``` r
 # Fitting the analytic PCA autoencoder (5 -> 3 -> 5)
-auto <- autoenc_pca_ed(5, 3)
+# Optional parameters: dtype = "float32" (or "float64"), device = "cpu" (or "cuda")
+auto <- autoenc_pca_ed(5, 3, dtype = "float32", device = "cpu")
 auto <- fit(auto, train)
-print(paste("Train MSE:", auto$train_loss))
+
+print(data.frame(
+  train_mse = auto$train_loss,
+  cumulative_var_ratio = sum(auto$explained_variance_ratio),
+  epochs = auto$epochs
+))
 ```
 
 ```
-## [1] "Train MSE: 3.08403129767067e-32"
-```
-
-``` r
-print(paste("Cumulative explained variance ratio:", sum(auto$explained_variance_ratio)))
-```
-
-```
-## [1] "Cumulative explained variance ratio: 1"
+##      train_mse cumulative_var_ratio epochs
+## 1 3.084031e-32                    1      0
 ```
 
 
@@ -119,13 +118,13 @@ print(head(result))
 ```
 
 ```
-##             t4        t3        t2        t1        t0
-## [1,] 0.7258342 0.8294719 0.9126527 0.9702046 0.9985496
-## [2,] 0.8294719 0.9126527 0.9702046 0.9985496 0.9959251
-## [3,] 0.9126527 0.9702046 0.9985496 0.9959251 0.9624944
-## [4,] 0.9702046 0.9985496 0.9959251 0.9624944 0.9003360
-## [5,] 0.9985496 0.9959251 0.9624944 0.9003360 0.8133146
-## [6,] 0.9959251 0.9624944 0.9003360 0.8133146 0.7068409
+##           [,1]      [,2]      [,3]      [,4]      [,5]
+## [1,] 0.7258341 0.8294719 0.9126527 0.9702046 0.9985496
+## [2,] 0.8294719 0.9126527 0.9702047 0.9985496 0.9959251
+## [3,] 0.9126526 0.9702046 0.9985495 0.9959251 0.9624944
+## [4,] 0.9702047 0.9985496 0.9959251 0.9624944 0.9003360
+## [5,] 0.9985496 0.9959251 0.9624944 0.9003359 0.8133146
+## [6,] 0.9959251 0.9624943 0.9003359 0.8133146 0.7068409
 ```
 
 
@@ -145,11 +144,11 @@ for (col in names(test)) {
 ```
 
 ```
-## [1] "t4 R2 test: 1 MAPE: 8.65157107040658e-17"
-## [1] "t3 R2 test: 1 MAPE: 2.23929377491879e-16"
-## [1] "t2 R2 test: 1 MAPE: 1.04295853572531e-16"
-## [1] "t1 R2 test: 1 MAPE: 2.34835716855179e-16"
-## [1] "t0 R2 test: 1 MAPE: 2.76336936409722e-16"
+## [1] "t4 R2 test: 0.999999999999767 MAPE: 5.34432409654964e-08"
+## [1] "t3 R2 test: 0.999999999999917 MAPE: 3.77502983706538e-08"
+## [1] "t2 R2 test: 0.999999999999968 MAPE: 2.94054525390629e-08"
+## [1] "t1 R2 test: 0.999999999999973 MAPE: 4.30337560719442e-08"
+## [1] "t0 R2 test: 0.999999999999995 MAPE: 3.12921672633607e-08"
 ```
 
 ``` r
@@ -157,9 +156,15 @@ print(paste("Means R2 test:", mean(r2), "MAPE:", mean(mape)))
 ```
 
 ```
-## [1] "Means R2 test: 1 MAPE: 1.85182719006675e-16"
+## [1] "Means R2 test: 0.999999999999924 MAPE: 3.89849830421036e-08"
 ```
 
+What to observe
+- `autoenc_pca_ed()` achieves the optimal linear reconstruction MSE for bottleneck size `k` in zero gradient epochs.
+- Use `dtype = "float64"` for double-precision PyTorch forward passes or `device = "cuda"` when running on GPU.
+- Because it implements `autoenc_base_ed`, it works as a deterministic linear baseline inside reconstruction-based anomaly and change-point detectors.
+
 References
+- Bourlard, H., & Kamp, Y. (1988). Auto-association by multilayer perceptrons and singular value decomposition. Biological Cybernetics, 59(4-5), 291-294. https://doi.org/10.1007/BF00332918
 - Baldi, P., & Hornik, K. (1989). Neural networks and principal component analysis: Learning from examples without local minima. Neural Networks, 2(1), 53-58. https://doi.org/10.1016/0893-6080(89)90014-2
 - Jolliffe, I. T. (2002). Principal Component Analysis (2nd ed.). Springer. https://doi.org/10.1007/b98835

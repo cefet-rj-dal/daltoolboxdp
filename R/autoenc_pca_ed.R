@@ -2,9 +2,20 @@
 #' @description Creates the reconstruction form of the analytically fitted,
 #'   tied linear PCA autoencoder.
 #'
+#' @details
+#' Fits the leading `encoding_size` principal components via `stats::prcomp()`
+#' and loads the tied weights into frozen PyTorch `nn.Linear` layers inside
+#' `pydaltoolboxdp::AutoencPcaEd`. Calling `transform()` projects inputs onto
+#' the principal subspace and decodes them back to `input_size` dimensions,
+#' achieving the global minimum of squared reconstruction error for a linear
+#' bottleneck of rank `encoding_size`.
+#'
 #' @inheritParams autoenc_pca_e
 #' @return An `autoenc_pca_ed` object.
 #' @references
+#' Bourlard, H., & Kamp, Y. (1988). Auto-association by multilayer
+#' perceptrons and singular value decomposition. Biological Cybernetics,
+#' 59(4-5), 291-294. doi:10.1007/BF00332918.
 #' Baldi, P., & Hornik, K. (1989). Neural networks and principal
 #' component analysis: Learning from examples without local minima.
 #' Neural Networks, 2(1), 53-58. doi:10.1016/0893-6080(89)90014-2.
@@ -13,10 +24,13 @@
 #' @importFrom daltoolbox autoenc_base_ed
 #' @import reticulate
 #' @export
-autoenc_pca_ed <- function(input_size, encoding_size, ...) {
+autoenc_pca_ed <- function(input_size, encoding_size,
+                           dtype = "float32", device = "cpu", ...) {
   obj <- daltoolbox::autoenc_base_ed(input_size, encoding_size)
   obj$input_size <- as.integer(input_size)
   obj$encoding_size <- as.integer(encoding_size)
+  obj$dtype <- as.character(dtype)
+  obj$device <- as.character(device)
   obj$encoder_hidden_sizes <- integer(0)
   obj$decoder_hidden_sizes <- integer(0)
   obj$activation <- "linear"
@@ -55,7 +69,9 @@ fit.autoenc_pca_ed <- function(obj, data, ...) {
   dp <- .pydaltoolboxdp_module()
   obj$model <- dp$AutoencPcaEd(
     input_size = as.integer(obj$input_size),
-    encoding_size = as.integer(obj$encoding_size)
+    encoding_size = as.integer(obj$encoding_size),
+    dtype = obj$dtype,
+    device = obj$device
   )
   obj$model$set_fitted_parameters(
     mean = obj$center,
@@ -71,9 +87,6 @@ fit.autoenc_pca_ed <- function(obj, data, ...) {
 
 #' @exportS3Method transform autoenc_pca_ed
 transform.autoenc_pca_ed <- function(obj, data, ...) {
-  if (is.null(obj$pca)) return(NULL)
-  scores <- stats::predict(obj$pca, newdata = as.matrix(data))[
-    , seq_len(obj$encoding_size), drop = FALSE
-  ]
-  sweep(scores %*% t(obj$components), 2L, obj$center, "+")
+  if (is.null(obj$model)) return(NULL)
+  as.matrix(obj$model$transform(as.matrix(data)))
 }

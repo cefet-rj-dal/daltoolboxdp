@@ -26,7 +26,8 @@ autoenc_ed(
   test_window = 30L,
   p_value = 0.05,
   reshuffle_freq = 1,
-  incremental = TRUE
+  incremental = TRUE,
+  device = NULL
 )
 }
 \arguments{
@@ -77,6 +78,9 @@ decoder. If \code{NULL}, the decoder mirrors \code{encoder_hidden_sizes} in reve
 \item{reshuffle_freq}{Integer. Epoch interval for resampling dynamic validation splits. Default is 1.}
 
 \item{incremental}{Logical. Whether repeated calls to \code{fit()} continue training from existing weights (\code{TRUE}, default) or reinitialize the model from scratch (\code{FALSE}).}
+
+\item{device}{Optional character. PyTorch device such as \code{"cpu"} or
+\code{"cuda"}. When \code{NULL}, the Python backend uses its default device.}
 }
 \value{
 A \code{autoenc_ed} object.

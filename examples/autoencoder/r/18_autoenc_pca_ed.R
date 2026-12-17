@@ -28,10 +28,15 @@ train <- as.data.frame(samp$train)
 test <- as.data.frame(samp$test)
 
 # Fitting the analytic PCA autoencoder (5 -> 3 -> 5)
-auto <- autoenc_pca_ed(5, 3)
+# Optional parameters: dtype = "float32" (or "float64"), device = "cpu" (or "cuda")
+auto <- autoenc_pca_ed(5, 3, dtype = "float32", device = "cpu")
 auto <- fit(auto, train)
-print(paste("Train MSE:", auto$train_loss))
-print(paste("Cumulative explained variance ratio:", sum(auto$explained_variance_ratio)))
+
+print(data.frame(
+  train_mse = auto$train_loss,
+  cumulative_var_ratio = sum(auto$explained_variance_ratio),
+  epochs = auto$epochs
+))
 
 # Testing: reconstruction of the test set
 print(head(test))

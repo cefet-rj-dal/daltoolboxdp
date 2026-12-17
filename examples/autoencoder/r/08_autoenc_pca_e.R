@@ -28,14 +28,21 @@ train <- as.data.frame(samp$train)
 test <- as.data.frame(samp$test)
 
 # Creating and fitting the analytic PCA encoder (reduce from 5 to 3 dimensions)
-auto <- autoenc_pca_e(5, 3)
+# Optional parameters: dtype = "float32" (or "float64"), device = "cpu" (or "cuda")
+auto <- autoenc_pca_e(5, 3, dtype = "float32", device = "cpu")
 auto <- fit(auto, train)
+
 print(data.frame(
+  component = paste0("PC", seq_len(auto$encoding_size)),
   explained_variance = auto$explained_variance,
   explained_variance_ratio = auto$explained_variance_ratio
 ))
+
+# Verifying orthonormality of the principal-component encoder weights (W'W = I)
+print(round(crossprod(auto$components), 6))
 
 # Testing the encoder: projecting test windows onto the 3 principal components
 print(head(test))
 result <- transform(auto, test)
 print(head(result))
+print(dim(result))

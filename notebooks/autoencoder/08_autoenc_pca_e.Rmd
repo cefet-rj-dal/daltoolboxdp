@@ -1,17 +1,17 @@
 ## PCA Autoencoder (Encode) - Overview
 
-A tied linear autoencoder trained under squared reconstruction error spans the principal-component subspace. `autoenc_pca_e()` fits this bottleneck analytically via SVD without iterative gradient epochs, returning orthogonal latent scores of dimension `encoding_size`.
+A tied linear autoencoder trained under squared reconstruction error has no suboptimal local minima and spans the leading principal-component subspace (Bourlard & Kamp, 1988; Baldi & Hornik, 1989). `autoenc_pca_e()` fits the bottleneck analytically via SVD (`stats::prcomp()`) with zero gradient epochs and loads the tied weights into frozen PyTorch `nn.Linear` layers in `pydaltoolboxdp::AutoencPcaE`, which execute every forward pass on the configured `dtype` (`"float32"` or `"float64"`) and `device` (`"cpu"` or `"cuda"`).
 
 Prerequisites
-- Reticulate configured and Python with `pydaltoolboxdp` installed
-- R packages: daltoolbox, tspredit, daltoolboxdp
+- Reticulate configured and Python with `pydaltoolboxdp` and PyTorch installed
+- R packages: `daltoolbox`, `tspredit`, `daltoolboxdp`
 
 Steps
-1) Prepare the dataset (series windows)
+1) Build sliding windows from a time series (`tsd`)
 2) Normalize data (min-max by group)
 3) Split into train and test
 4) Fit the analytic PCA encoder (reduce from 5 to 3 dimensions)
-5) Inspect explained variance and transform test windows into latent scores
+5) Inspect explained variance, weight orthonormality, and encoded test scores
 
 ```{r}
 source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/examples/seed.R"))
@@ -54,12 +54,20 @@ test <- as.data.frame(samp$test)
 
 ```{r}
 # Creating and fitting the analytic PCA encoder (reduce from 5 to 3 dimensions)
-auto <- autoenc_pca_e(5, 3)
+# Optional parameters: dtype = "float32" (or "float64"), device = "cpu" (or "cuda")
+auto <- autoenc_pca_e(5, 3, dtype = "float32", device = "cpu")
 auto <- fit(auto, train)
+
 print(data.frame(
+  component = paste0("PC", seq_len(auto$encoding_size)),
   explained_variance = auto$explained_variance,
   explained_variance_ratio = auto$explained_variance_ratio
 ))
+```
+
+```{r}
+# Verifying orthonormality of the principal-component encoder weights (W'W = I)
+print(round(crossprod(auto$components), 6))
 ```
 
 ```{r}
@@ -67,8 +75,15 @@ print(data.frame(
 print(head(test))
 result <- transform(auto, test)
 print(head(result))
+print(dim(result))
 ```
 
+What to observe
+- `fit()` is analytic (`auto$epochs == 0L`) and deterministic, requiring no learning-rate tuning.
+- `transform()` executes the frozen PyTorch linear layer using `dtype` and `device`, returning an `n x encoding_size` matrix.
+- `autoenc_pca_e()` shares the `autoenc_base_e` contract, so it can be swapped directly with iterative encoders such as `autoenc_e()`.
+
 References
+- Bourlard, H., & Kamp, Y. (1988). Auto-association by multilayer perceptrons and singular value decomposition. Biological Cybernetics, 59(4-5), 291-294. https://doi.org/10.1007/BF00332918
 - Baldi, P., & Hornik, K. (1989). Neural networks and principal component analysis: Learning from examples without local minima. Neural Networks, 2(1), 53-58. https://doi.org/10.1016/0893-6080(89)90014-2
 - Jolliffe, I. T. (2002). Principal Component Analysis (2nd ed.). Springer. https://doi.org/10.1007/b98835
