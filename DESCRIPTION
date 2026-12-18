@@ -39,7 +39,7 @@ Config/testthat/edition: 3
 Config/reticulate:
   list(
     packages = list(
-      list(package = "pydaltoolboxdp", version = ">=1.10.747")
+      list(package = "pydaltoolboxdp", pip = TRUE)
     )
   )  
 Config/roxygen2/version: 8.1.1
