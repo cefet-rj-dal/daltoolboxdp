@@ -1,5 +1,14 @@
 # Changelog
 
+## daltoolboxdp 1.12.767.1
+
+### Bug Fixes
+
+- Fixed `Config/reticulate` in `DESCRIPTION` by replacing the invalid
+  `version = ">=1.10.747"` specification with
+  `list(package = "pydaltoolboxdp", pip = TRUE)`, restoring automatic
+  Python dependency resolution for `pydaltoolboxdp`.
+
 ## daltoolboxdp 1.12.767
 
 CRAN release: 2026-12-17
