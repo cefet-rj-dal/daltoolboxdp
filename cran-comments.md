@@ -1,13 +1,12 @@
-## Release summary (daltoolboxdp 1.12.767)
+## Release summary (daltoolboxdp 1.12.767.1)
 
-This is a minor feature release aligned with `pydaltoolboxdp 1.12.767` adding analytic PCA autoencoders and five thin S3 `reticulate` adapters:
-
-- `autoenc_pca_e()` and `autoenc_pca_ed()`: analytically fitted tied linear PCA autoencoders (`pydaltoolboxdp::AutoencPcaE` / `AutoencPcaEd`).
-- `skclu_spectral()`: spectral clustering (`pydaltoolboxdp::SkcluSpectral`).
-- `skimp_knn()`: k-nearest neighbors numeric imputation (`pydaltoolboxdp::SkimpKnn`).
-- `skfs_kbest()`: univariate statistical feature selection (`pydaltoolboxdp::SkfsKbest`).
-- `skfs_rfe()`: recursive feature elimination (`pydaltoolboxdp::SkfsRfe`).
-- `skfs_model()`: model-based feature selection (`pydaltoolboxdp::SkfsModel`).
+This is an urgent bug-fix resubmission shortly after `1.12.767`. The
+`Config/reticulate` entry in `DESCRIPTION` of `1.12.767` used
+`version = ">=1.10.747"`, which fails `reticulate`'s dependency resolution and
+prevents users from loading the companion Python package `pydaltoolboxdp` in
+practice. This release only fixes `Config/reticulate` in `DESCRIPTION` to
+`list(package = "pydaltoolboxdp", pip = TRUE)` so that the package works as
+intended.
 
 ## Test environments
 
@@ -15,4 +14,4 @@ This is a minor feature release aligned with `pydaltoolboxdp 1.12.767` adding an
 
 ## R CMD check results
 
-- `R CMD check --as-cran`: **0 errors | 0 warnings | 0 notes** (`Status: OK`; `.ruff_cache` removed and added to `.Rbuildignore`).
+- `R CMD check --as-cran`: **0 errors | 0 warnings | 0 notes** (`Status: OK`).
