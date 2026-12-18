@@ -2,6 +2,8 @@
 
 ## daltoolboxdp 1.12.767
 
+CRAN release: 2026-12-17
+
 ### New Features
 
 - **Analytic PCA Autoencoder
