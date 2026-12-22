@@ -29,6 +29,8 @@
 #' @param weight_decay Numeric. L2 regularization.
 #' @param reshuffle_freq Integer. Epoch interval for resampling dynamic validation splits. Default is 1.
 #' @param incremental Logical. Whether repeated calls to `fit()` continue training from existing weights (`TRUE`, default) or reinitialize the model from scratch (`FALSE`).
+#' @param stratify Logical. Whether the train/validation resampling preserves the class proportions (`TRUE`), so that minority classes are represented in the validation partition at every resampling, or draws at random (`FALSE`, default).
+#' @param device Character. Torch device for training and prediction: `"cpu"` (default) or `"cuda"` for GPU acceleration when available.
 #' @references
 #' Goodfellow, I., Bengio, Y., and Courville, A. (2016). Deep Learning. MIT
 #' Press, chapter 6. Paszke, A., et al. (2019). PyTorch: An Imperative Style,
@@ -74,7 +76,9 @@ torch_cla_mlp <- function(attribute,
                           p_value = 0.05,
                           weight_decay = 0,
                           reshuffle_freq = 1,
-                          incremental = TRUE) {
+                          incremental = TRUE,
+                          stratify = FALSE,
+                          device = "cpu") {
   activation <- match.arg(activation)
   normalization <- match.arg(normalization)
   init_method <- match.arg(init_method)
@@ -107,6 +111,8 @@ torch_cla_mlp <- function(attribute,
     weight_decay = as.numeric(weight_decay),
     reshuffle_freq = as.integer(reshuffle_freq),
     incremental = as.logical(incremental),
+    stratify = as.logical(stratify),
+    device = device,
     model = NULL,
     classes_ = NULL
   )
@@ -145,7 +151,9 @@ fit.torch_cla_mlp <- function(obj, data, ...) {
       p_value = obj$p_value,
       weight_decay = obj$weight_decay,
       reshuffle_freq = obj$reshuffle_freq,
-      incremental = isTRUE(obj$incremental)
+      incremental = isTRUE(obj$incremental),
+      stratify = isTRUE(obj$stratify),
+      device = obj$device
     )
   } else {
     obj <- .sync_py_model(obj)

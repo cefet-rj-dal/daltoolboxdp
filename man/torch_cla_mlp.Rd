@@ -31,7 +31,9 @@ torch_cla_mlp(
   p_value = 0.05,
   weight_decay = 0,
   reshuffle_freq = 1,
-  incremental = TRUE
+  incremental = TRUE,
+  stratify = FALSE,
+  device = "cpu"
 )
 }
 \arguments{
@@ -89,6 +91,10 @@ One of \code{"none"}, \code{"batch"}, or \code{"layer"}.}
 \item{reshuffle_freq}{Integer. Epoch interval for resampling dynamic validation splits. Default is 1.}
 
 \item{incremental}{Logical. Whether repeated calls to \code{fit()} continue training from existing weights (\code{TRUE}, default) or reinitialize the model from scratch (\code{FALSE}).}
+
+\item{stratify}{Logical. Whether the train/validation resampling preserves the class proportions (\code{TRUE}), so that minority classes are represented in the validation partition at every resampling, or draws at random (\code{FALSE}, default).}
+
+\item{device}{Character. Torch device for training and prediction: \code{"cpu"} (default) or \code{"cuda"} for GPU acceleration when available.}
 }
 \description{
 Classification model backed by a configurable PyTorch MLP with unified training strategies.
