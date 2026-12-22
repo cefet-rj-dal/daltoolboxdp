@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">daltoolboxdp</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.12.767.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.13.777</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,7 +66,9 @@
 <span>  p_value <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  weight_decay <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  reshuffle_freq <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  incremental <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  incremental <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  stratify <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  device <span class="op">=</span> <span class="st">"cpu"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -179,6 +181,14 @@ One of <code>"none"</code>, <code>"batch"</code>, or <code>"layer"</code>.</p></
 
 <dt id="arg-incremental">incremental<a class="anchor" aria-label="anchor" href="#arg-incremental"></a></dt>
 <dd><p>Logical. Whether repeated calls to <code><a href="https://rdrr.io/pkg/daltoolbox/man/fit.html" class="external-link">fit()</a></code> continue training from existing weights (<code>TRUE</code>, default) or reinitialize the model from scratch (<code>FALSE</code>).</p></dd>
+
+
+<dt id="arg-stratify">stratify<a class="anchor" aria-label="anchor" href="#arg-stratify"></a></dt>
+<dd><p>Logical. Whether the train/validation resampling preserves the class proportions (<code>TRUE</code>), so that minority classes are represented in the validation partition at every resampling, or draws at random (<code>FALSE</code>, default).</p></dd>
+
+
+<dt id="arg-device">device<a class="anchor" aria-label="anchor" href="#arg-device"></a></dt>
+<dd><p>Character. Torch device for training and prediction: <code>"cpu"</code> (default) or <code>"cuda"</code> for GPU acceleration when available.</p></dd>
 
 </dl></div>
     <div class="section level2">

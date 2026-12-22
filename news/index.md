@@ -2,6 +2,8 @@
 
 ## daltoolboxdp 1.12.767.1
 
+CRAN release: 2026-12-19
+
 ### Bug Fixes
 
 - Fixed `Config/reticulate` in `DESCRIPTION` by replacing the invalid

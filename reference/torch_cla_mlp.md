@@ -33,7 +33,9 @@ torch_cla_mlp(
   p_value = 0.05,
   weight_decay = 0,
   reshuffle_freq = 1,
-  incremental = TRUE
+  incremental = TRUE,
+  stratify = FALSE,
+  device = "cpu"
 )
 ```
 
@@ -150,6 +152,18 @@ torch_cla_mlp(
   [`fit()`](https://rdrr.io/pkg/daltoolbox/man/fit.html) continue
   training from existing weights (`TRUE`, default) or reinitialize the
   model from scratch (`FALSE`).
+
+- stratify:
+
+  Logical. Whether the train/validation resampling preserves the class
+  proportions (`TRUE`), so that minority classes are represented in the
+  validation partition at every resampling, or draws at random (`FALSE`,
+  default).
+
+- device:
+
+  Character. Torch device for training and prediction: `"cpu"` (default)
+  or `"cuda"` for GPU acceleration when available.
 
 ## References
 
