@@ -13,6 +13,7 @@ source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/exa
 
 library(daltoolbox)
 library(daltoolboxdp)
+library(tspredit)
 library(MASS)
 ```
 

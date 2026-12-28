@@ -12,7 +12,7 @@ library(daltoolboxdp)
 data(examples_anomalies)
 
 # Select a simple synthetic time series with labeled anomalies
-dataset <- examples_anomalies$simple
+dataset <- examples_anomalies$point_anomaly
 head(dataset)
 
 # Plot the time series

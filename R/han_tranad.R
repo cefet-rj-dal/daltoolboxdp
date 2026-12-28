@@ -48,7 +48,7 @@
 #' library(daltoolboxdp)
 #' library(harbinger)
 #' data(examples_anomalies)
-#' dataset <- examples_anomalies$simple
+#' dataset <- examples_anomalies$point_anomaly
 #' model <- han_tranad(input_size = 6L, epochs = 10L)
 #' model <- fit(model, dataset$serie)
 #' detection <- detect(model, dataset$serie)

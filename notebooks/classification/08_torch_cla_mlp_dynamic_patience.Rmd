@@ -15,6 +15,7 @@ source(url("https://raw.githubusercontent.com/cefet-rj-dal/daltoolboxdp/main/exa
 ```{r}
 library(daltoolbox)
 library(daltoolboxdp)
+library(tspredit)
 ```
 
 ```{r}
